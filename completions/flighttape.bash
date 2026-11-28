@@ -12,14 +12,14 @@ _flighttape() {
     sub_opts="-h --help"
     case "${sub}" in
         convert) sub_opts="-o --output -h --help" ;;
-        convert-dir) sub_opts="-o --output -h --help" ;;
+        convert-dir) sub_opts="-o --output-dir -h --help" ;;
         validate) sub_opts="-h --help" ;;
         digest) sub_opts="-h --help" ;;
         verify) sub_opts="-h --help" ;;
-        play) sub_opts="--from --to -h --help" ;;
+        play) sub_opts="-h --help" ;;
         compare) sub_opts="-h --help" ;;
         rollup) sub_opts="-h --help" ;;
-        slice) sub_opts="--from --to -o --output -h --help" ;;
+        slice) sub_opts="--from --to --kind -o --output -h --help" ;;
         screen) sub_opts="-o --output -h --help" ;;
     esac
     case "${cur}" in

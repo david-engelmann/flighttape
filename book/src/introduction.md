@@ -9,7 +9,7 @@
   <a href="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <a href="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg" alt="clean-install"></a>
   <a href="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg" alt="docs"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-amber.svg" alt="MIT License"></a>
+  <a href="https://github.com/david-engelmann/flighttape/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-amber.svg" alt="MIT License"></a>
 </p>
 
 # flighttape
@@ -36,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/ins
 # Prebuilt binary via cargo-binstall
 cargo binstall flighttape
 
-# Build from source (Rust 1.74+)
+# Build from source (Rust 1.78+)
 git clone https://github.com/david-engelmann/flighttape.git
 cd flighttape
 cargo install --path . --locked
@@ -118,7 +118,7 @@ Measured on Apple M3 Max (`--release`, median of 5 runs; full methodology in [do
 
 The tape format and all ten commands are built and run as a Rust binary, with the Python of the first ten rounds standing as the behavior reference the port is pinned against. The converter reads Claude Code session files. Converters for other harnesses are not built yet, and the format is the part that is meant to outlast any one harness.
 
-Closed perfection rounds, 49 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed.
+Closed perfection rounds, 51 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed.
 
 ## License
 

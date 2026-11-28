@@ -16,7 +16,7 @@ SHA-256 digests, playback, screening, slicing, comparison, and rollups.
 .BI "convert " "input.jsonl " "[\-o " "out.tape.json" "]"
 Convert a raw Claude Code JSONL log into a path-redacted 1.0 tape.
 .TP
-.BI "convert-dir " "in_dir " "[\-o " "out_dir" "]"
+.BI "convert-dir " "in_dir \-o " "out_dir"
 Convert every JSONL log in a directory into canonical flight tapes.
 .TP
 .BI "validate " "tape.json"
@@ -28,7 +28,7 @@ Print the 64-character lowercase Canonical Form 1 SHA-256 digest.
 .BI "verify " "tape.json expected_sha256"
 Verify that a tape matches an expected Canonical Form 1 SHA-256 digest.
 .TP
-.BI "play " "tape.json " "[\-\-from " "SEQ" "] [\-\-to " "SEQ" "]"
+.BI "play " "tape.json"
 Render a human-readable transcript of messages, calls, and totals.
 .TP
 .BI "compare " "first.tape.json second.tape.json"
@@ -41,6 +41,7 @@ Aggregate outcomes, token totals, and defects across a directory.
 Extract a contiguous event slice with provenance in run.slice_of
 .RB ( \-\-from ,
 .BR \-\-to ,
+.BR \-\-kind ,
 .BR \-o ).
 .TP
 .BI "screen " "tape.json " "[\-o " "report.json" "]"

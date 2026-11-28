@@ -13,11 +13,10 @@ complete -c flighttape -s h -l help -d 'Show help'
 complete -c flighttape -n '__fish_seen_subcommand_from convert' -s 'o' -r -F
 complete -c flighttape -n '__fish_seen_subcommand_from convert' -l 'output' -r -F
 complete -c flighttape -n '__fish_seen_subcommand_from convert-dir' -s 'o' -r -F
-complete -c flighttape -n '__fish_seen_subcommand_from convert-dir' -l 'output' -r -F
-complete -c flighttape -n '__fish_seen_subcommand_from play' -l 'from' -r
-complete -c flighttape -n '__fish_seen_subcommand_from play' -l 'to' -r
+complete -c flighttape -n '__fish_seen_subcommand_from convert-dir' -l 'output-dir' -r -F
 complete -c flighttape -n '__fish_seen_subcommand_from slice' -l 'from' -r
 complete -c flighttape -n '__fish_seen_subcommand_from slice' -l 'to' -r
+complete -c flighttape -n '__fish_seen_subcommand_from slice' -l 'kind' -r -a 'message tool_call tool_result diff note'
 complete -c flighttape -n '__fish_seen_subcommand_from slice' -s 'o' -r -F
 complete -c flighttape -n '__fish_seen_subcommand_from slice' -l 'output' -r -F
 complete -c flighttape -n '__fish_seen_subcommand_from screen' -s 'o' -r -F

@@ -83,13 +83,17 @@ def main() -> None:
         subprocess.run([str(bin_path), "convert", str(raw), "-o", str(tape_a)], check=True)
         subprocess.run([str(bin_path), "convert", str(raw), "-o", str(tape_b)], check=True)
 
+        events_count = args.turns * 2 + 1
+        validate_ms = measure([str(bin_path), "validate", str(tape_a)])
         results = {
-            "events": args.turns * 2 + 1,
+            "events": events_count,
+            "tape_kb": round(tape_a.stat().st_size / 1024.0, 1),
             "convert_ms": measure([str(bin_path), "convert", str(raw), "-o", str(tdir / "out.json")]),
-            "validate_ms": measure([str(bin_path), "validate", str(tape_a)]),
+            "validate_ms": validate_ms,
             "digest_ms": measure([str(bin_path), "digest", str(tape_a)]),
             "screen_ms": measure([str(bin_path), "screen", str(tape_a)]),
             "compare_ms": measure([str(bin_path), "compare", str(tape_a), str(tape_b)]),
+            "events_per_sec_validate": round(events_count / (max(validate_ms, 0.001) / 1000.0)),
         }
 
     if args.json:
