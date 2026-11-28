@@ -175,10 +175,10 @@ fn validate_structure(tape: &Value) -> Vec<String> {
     }
     let empty_object = Value::Object(Vec::new());
     let run = match tape.get("run") {
-        Some(run @ Value::Object(_)) => run.clone(),
+        Some(run @ Value::Object(_)) => run,
         _ => {
             defects.push("run is missing or is not an object".to_string());
-            empty_object.clone()
+            &empty_object
         }
     };
     for field in ["harness", "session_id"] {
@@ -270,7 +270,7 @@ fn validate_structure(tape: &Value) -> Vec<String> {
         _ => defects.push("outcome is missing or is not an object".to_string()),
     }
     let events = match tape.get("events") {
-        Some(Value::Array(items)) => items.clone(),
+        Some(Value::Array(items)) => items.as_slice(),
         _ => {
             defects.push("events is missing or is not a list".to_string());
             return defects;
@@ -279,7 +279,7 @@ fn validate_structure(tape: &Value) -> Vec<String> {
     if events.is_empty() {
         defects.push("events must hold at least one event".to_string());
     }
-    let mut seen_calls: HashSet<Text> = HashSet::new();
+    let mut seen_calls: HashSet<&[u16]> = HashSet::with_capacity(events.len());
     let mut last_ts: Option<i128> = None;
     for (want_seq, event) in events.iter().enumerate() {
         let where_ = format!("events[{}]", want_seq);
@@ -307,11 +307,10 @@ fn validate_structure(tape: &Value) -> Vec<String> {
             ));
         }
         let kind = event.get("kind");
-        let kind_text = match kind {
-            Some(Value::Str(text)) => Some(text.clone()),
+        let kind_name = match kind {
+            Some(Value::Str(text)) => text.as_str(),
             _ => None,
         };
-        let kind_name = kind_text.as_ref().and_then(|text| text.as_str());
         let kind_invalid = match &kind_name {
             None => true,
             Some(name) => !EVENT_KINDS.contains(&name.as_str()),
@@ -365,20 +364,18 @@ fn validate_structure(tape: &Value) -> Vec<String> {
             }
         }
         let call_text = match call_id {
-            Some(Value::Str(text)) => Some(text.clone()),
+            Some(Value::Str(text)) => Some(text),
             _ => None,
         };
         if kind_name.as_deref() == Some("tool_call") {
-            match &call_text {
+            match call_text {
                 Some(text) if !text.units().is_empty() => {
-                    if seen_calls.contains(text) {
+                    if !seen_calls.insert(text.units()) {
                         defects.push(format!(
                             "{}.call_id {} is used twice",
                             where_,
                             repr_of(call_id)
                         ));
-                    } else {
-                        seen_calls.insert(text.clone());
                     }
                 }
                 _ => defects.push(format!("{}.call_id must be a non-empty string", where_)),
@@ -392,8 +389,8 @@ fn validate_structure(tape: &Value) -> Vec<String> {
             }
         }
         if kind_name.as_deref() == Some("tool_result") {
-            let answers = match &call_text {
-                Some(text) => seen_calls.contains(text),
+            let answers = match call_text {
+                Some(text) => seen_calls.contains(text.units()),
                 None => false,
             };
             if !answers {
