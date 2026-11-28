@@ -26,3 +26,11 @@ Welcome to the documentation suite for `flighttape`, the canonical `1.0` run bun
 - JSON Schema (Draft 2020-12): [`../schema/tape.schema.json`](../schema/tape.schema.json)
 - Behavioral Contract: [`../CONTRACT.md`](../CONTRACT.md)
 - Shell Completions: [`../completions/`](../completions/) (`bash`, `zsh`, `fish`, `PowerShell`)
+
+## Distribution, Containers, Manual Page, and Reproducible Benchmarks
+
+- **Unix Installer**: [`../install.sh`](../install.sh) (`curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.sh | sh`)
+- **Windows PowerShell Installer**: [`../install.ps1`](../install.ps1) (`irm https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.ps1 | iex`)
+- **Manual Page**: [`../man/flighttape.1`](../man/flighttape.1) (`man ./man/flighttape.1`)
+- **Container Image**: [`../Dockerfile`](../Dockerfile) (`docker build -t flighttape:local .`)
+- **Reproducible Scale Benchmark**: [`../scripts/bench.py`](../scripts/bench.py) (`python3 scripts/bench.py`)

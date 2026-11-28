@@ -1,0 +1,66 @@
+.TH FLIGHTTAPE 1 "2026-11-27" "flighttape 1.0.0" "Retrospective Line"
+.SH NAME
+flighttape \- record, validate, digest, and compare agent session tapes
+.SH SYNOPSIS
+.B flighttape
+.I command
+.RI [ arguments ... ]
+.SH DESCRIPTION
+.B flighttape
+converts raw AI agent session logs into self-contained, path-redacted
+.B tape_version 1.0
+JSON bundles and provides deterministic validation, Canonical Form 1
+SHA-256 digests, playback, screening, slicing, comparison, and rollups.
+.SH COMMANDS
+.TP
+.BI "convert " "input.jsonl " "[\-o " "out.tape.json" "]"
+Convert a raw Claude Code JSONL log into a path-redacted 1.0 tape.
+.TP
+.BI "convert-dir " "in_dir " "[\-o " "out_dir" "]"
+Convert every JSONL log in a directory into canonical flight tapes.
+.TP
+.BI "validate " "tape.json"
+Check structural, pairing, timestamp, and finite-number invariants.
+.TP
+.BI "digest " "tape.json"
+Print the 64-character lowercase Canonical Form 1 SHA-256 digest.
+.TP
+.BI "verify " "tape.json expected_sha256"
+Verify that a tape matches an expected Canonical Form 1 SHA-256 digest.
+.TP
+.BI "play " "tape.json " "[\-\-from " "SEQ" "] [\-\-to " "SEQ" "]"
+Render a human-readable transcript of messages, calls, and totals.
+.TP
+.BI "compare " "first.tape.json second.tape.json"
+Emit a structured JSON diff of outcomes, totals, and changed events.
+.TP
+.BI "rollup " "dir"
+Aggregate outcomes, token totals, and defects across a directory.
+.TP
+.BI "slice " "tape.json " "[options]"
+Extract a contiguous event slice with provenance in run.slice_of
+.RB ( \-\-from ,
+.BR \-\-to ,
+.BR \-o ).
+.TP
+.BI "screen " "tape.json " "[\-o " "report.json" "]"
+Audit a tape for unredacted POSIX paths without echoing raw strings.
+.SH EXIT STATUS
+.TP
+.B 0
+Command succeeded and validation or verification passed.
+.TP
+.B 1
+Validation failure, digest mismatch, path hit, or I/O refusal.
+.TP
+.B 2
+Command-line usage error.
+.SH EXAMPLES
+.nf
+flighttape convert examples/session-a.jsonl -o run.tape.json
+flighttape validate run.tape.json
+flighttape screen run.tape.json
+flighttape digest run.tape.json
+.fi
+.SH SEE ALSO
+https://github.com/david-engelmann/flighttape

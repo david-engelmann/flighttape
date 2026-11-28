@@ -123,3 +123,7 @@ Closed perfection rounds, 49 of 100. A round counts only when a full cycle of wo
 ## License
 
 MIT. See [LICENSE](https://github.com/david-engelmann/flighttape/blob/main/LICENSE).
+
+## Rust Library API Reference
+
+Programmatic callers embedding `flighttape` as a Rust library crate can browse the hosted `rustdoc` reference at [`https://david-engelmann.github.io/flighttape/api/flighttape/index.html`](https://david-engelmann.github.io/flighttape/api/flighttape/index.html) (or run `cargo doc --no-deps --open` locally).
