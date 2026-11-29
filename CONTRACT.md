@@ -13749,3 +13749,105 @@ held to the standard of the surface it feeds.
   tokens, no cache creation tokens, 748,500
   cache read tokens, 1,500 tool calls, and
   4,500 messages.
+
+- FT-320. The round's machinery stands adapted
+  from Round 51's proven scripts, the
+  adaptation carrying Round 51's construction
+  forward: the execution campaign's runner
+  carries the bounded attempt discipline in
+  its own text, three attempts at most per
+  stage with each attempt disclosed on the
+  campaign's trail, and on exhaustion the
+  runner stops and reports rather than loops;
+  its window probe stands in the fresh-file
+  form, each probe step creating, verifying,
+  and unlinking a fresh file, so a certified
+  window is one a stage's own writes can land
+  in; the closure gate's two runs keep the
+  standing construction, each taking a clean
+  target directory of its own,
+  target-closure-v1 for the first assembly's
+  run and target-closure-final for the
+  contracted run on the final tree, so each
+  run compiles the gated tree's own sources
+  whole and no closing md5 stands compared
+  across build paths. The adaptation carried
+  slips, each found and repaired before
+  reliance: the first bulk copy of the drivers
+  hit the box's write fault with same-file
+  refusals, the copies redone one by one and
+  verified by size against their sources
+  before any reliance; and the push chain's
+  closure step carried its README count
+  assertion inverted by the ordered
+  replacement that adapted it, asserting the
+  parent README already at 52 of 100 before
+  the replacement that moves it there, found
+  by the completion lane's direct read and
+  repaired before any push. The execution
+  campaign launched twice. The first launch,
+  at 2026-11-28T17:55:24Z, queued on the build
+  slot for thirty-two minutes behind
+  verified-live progressing holds, banked
+  setup and the base gate each on attempt 0,
+  and banked the calibration, the digest, and
+  the identity families each on attempt 0; its
+  validate stage opened its window at
+  2026-11-28T18:43:34Z and stood mid-run when
+  a runtime restart at about 2026-11-28T18:43Z
+  killed the campaign process with every
+  detached process on the box, that validate
+  run executed partially and counted nowhere.
+  The second launch, seated at
+  2026-11-28T18:45:34Z, resumed at validate
+  with the five banked stages skipped by their
+  markers and banked validate, both batteries,
+  the differential, the volume piece, and the
+  golden each on attempt 0; its pin suite
+  queued on the build slot from
+  2026-11-28T19:05:05Z, acquired it at
+  2026-11-28T19:31:21Z, and banked on attempt
+  0, the whole campaign standing banked at
+  2026-11-28T19:38:19Z. The original lane then
+  ended without a final report, the remaining
+  items uncomposed and nothing pushed. The
+  completion lane, seated the next day,
+  verified the banked state whole at its own
+  hand from the markers, logs, and result
+  files before relying on any figure, and
+  executed the pieces the campaign does not
+  carry: the corpus guards counted at its own
+  hand, the oracle verification run whole, the
+  differential's verification re-run in the
+  campaign's own environment shape,
+  reproducing the banked figures with the
+  harness's exit measured at 1, and the
+  mutation bite executed once under the build
+  slot, standing exact. The closure gate ran
+  whole on the closure tree in two runs by
+  construction. The first assembly carries
+  this item with a placeholder where the
+  closing binary's md5 stands; run 1's first
+  launch, at 2026-11-29T11:27:00Z, queued on
+  the build slot and died unexecuted in the
+  runtime restart that cleared the box at
+  about 2026-11-29T12:51Z, counted nowhere,
+  and its second launch, at
+  2026-11-29T12:53:36Z in the cleared window,
+  took the slot and executed whole on that
+  assembly at the clean target-closure-v1
+  build path, returning build, test, clippy,
+  and fmt clean with its closing md5 standing
+  at ad209c4f058b99539a0a8c2110dabb68 at that
+  build path, the scan over the run's own
+  checkout counting it at 0 and 0, and FAIL
+  FLAG 0. This item stands finalized with run
+  1's closing md5, the tree re-assembled whole
+  from the final item texts, and run 2, the
+  contracted execution on the final tree at
+  the clean target-closure-final build path,
+  returned build, test, clippy, and fmt clean,
+  the scan over the run's own checkout
+  counting it at 0 and 0, and FAIL FLAG 0, its
+  closing md5 standing recorded on the pull
+  request with its build path named.
