@@ -24,6 +24,8 @@ Flighttape defines one bundle format for a finished agent run, and the tools tha
 
 ## Install
 
+No release has been published yet. The first follows the launch release sequence, and until it lands the source build below is the working route.
+
 ### Prebuilt Binary (Linux & macOS)
 
 ```sh
@@ -46,7 +48,7 @@ Shell completions for `bash`, `zsh`, `fish`, and `PowerShell` ship under [`compl
 
 ## Quickstart
 
-From a local checkout of this repository:
+From a local checkout of this repository.
 
 The repository ships a small synthetic Claude Code session for trying the tool. Convert it to a tape, then check the tape and print its digest.
 
@@ -66,7 +68,7 @@ cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
 
 ## Usage
 
-Copy `examples/session-a.jsonl` and `examples/session-b.jsonl` into a working directory (and into a `sessions/` subdirectory) to exercise all ten subcommands:
+Copy `examples/session-a.jsonl` and `examples/session-b.jsonl` into a working directory (and into a `sessions/` subdirectory) to exercise all ten subcommands.
 
 ```sh
 mkdir tapes
@@ -90,13 +92,13 @@ See the full walkthrough of every subcommand, JSON output payload, and exit code
   <img src="media/benchmark-chart.svg" alt="benchmark profile" width="900">
 </p>
 
-Measured on Apple M3 Max (`--release`, median of 5 runs; full methodology in [docs/PERFORMANCE.md](PERFORMANCE.md)):
+Measured on a hosted `ubuntu-latest` runner (AMD EPYC 7763, `--release`, median of 5 runs with no warmup, full methodology in [docs/PERFORMANCE.md](PERFORMANCE.md)).
 
-| Events (`pairs x 2`) | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
+| Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| `200` | `44.0 KiB` | `22.7 ms` | `23.1 ms` | `25.61 ms` | `8,658 events/s` |
-| `2,000` | `438.7 KiB` | `491.95 ms` | `97.49 ms` | `196.42 ms` | `20,515 events/s` |
-| `10,000` | `2204.3 KiB` | `2686.0 ms` | `406.06 ms` | `1006.73 ms` | `24,627 events/s` |
+| `201` | `45.5 KiB` | `4.31 ms` | `2.47 ms` | `2.76 ms` | `81,377 events/s` |
+| `1,001` | `226.8 KiB` | `16.06 ms` | `8.08 ms` | `9.45 ms` | `123,886 events/s` |
+| `2,001` | `454.3 KiB` | `30.18 ms` | `14.64 ms` | `17.64 ms` | `136,680 events/s` |
 
 ## Where `flighttape` Fits in the Retrospective Line
 
