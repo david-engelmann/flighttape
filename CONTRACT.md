@@ -14179,3 +14179,128 @@ held to the standard of the surface it feeds.
   tokens, no cache creation tokens, 748,500
   cache read tokens, 1,500 tool calls, and
   4,500 messages.
+
+- FT-326. The round's machinery stands adapted
+  from Round 52's proven scripts in two
+  passes. The first pass, by this round's
+  earlier lanes, carried the construction to
+  Round 53, its paths, its fresh seed, and its
+  campaign runner in the standing form; the
+  second pass, by this continuation lane,
+  re-pointed every script at this seating's
+  own scratch, its own worktree, and its own
+  lane lock by exact string pairs, each
+  adapted file verified free of stale path
+  markers before reliance, and the
+  re-adaptation carried no slip. The campaign
+  runner carries the bounded attempt
+  discipline in its own text, three attempts
+  at most per stage with each attempt
+  disclosed on the campaign's trail, and on
+  exhaustion the runner stops and reports
+  rather than loops; its window probe stands
+  in the fresh-file form, each probe step
+  creating, verifying, and unlinking a fresh
+  file, so a certified window is one a stage's
+  own writes can actually land in; the closure
+  gate's two runs keep the standing
+  construction, each taking a clean target
+  directory of its own, target-closure-v1 for
+  the first assembly's run and
+  target-closure-final for the contracted run
+  on the final tree, so each run compiles the
+  gated tree's own sources whole and no
+  closing md5 stands compared across build
+  paths. The execution campaign launched four
+  times across the round's three lanes. The
+  first launch, seated by the original lane at
+  2026-11-29T17:47:12Z, queued on the shared
+  build slot behind holds verified live and
+  progressing and died unexecuted in the
+  runtime restart at about 2026-11-29T18:41Z
+  with nothing banked, counted nowhere; the
+  original lane then errored on a database
+  write admission timeout at
+  2026-11-29T18:12:30Z with its recon banked
+  whole and nothing pushed. The completion
+  lane, seated the same day, adopted the
+  standing campaign, created the branch, and
+  pushed FT-322 first in the standing order.
+  Its second launch of the campaign, at
+  2026-11-29T18:43:49Z, queued a further
+  fifteen minutes behind reseated holds
+  verified live and progressing, and the lane
+  took the lane-lock switch on the IP-130
+  precedent, the wait standing bounded and the
+  queue deep and live rather than jammed, its
+  head a multi-hour realistic cycle: the
+  second launch stands stopped untouched,
+  counted nowhere, and the third launch, at
+  2026-11-29T18:58:02Z under the lane's own
+  lock, held its lock at once, banked the
+  setup stage on attempt 0 at
+  2026-11-29T18:59:41Z, and opened the base
+  gate's window at 2026-11-29T19:00:26Z. At
+  that point a system execution-risk notice
+  flagged an exec result of that lane carrying
+  its setup log's tail and git output from
+  inside its assembled worktree, and the lane
+  stopped under the owner's scoped execution
+  ruling, the campaign and its gate child
+  killed mid-build, the base gate counted
+  nowhere and no figure taken from it. The
+  continuation lane, seated under the owner's
+  express re-issued ruling, assembled its
+  worktree and every gate input fresh through
+  the API at its own target paths, the prior
+  worktree standing aside entirely, and
+  launched the campaign a fourth time at
+  2026-11-29T19:12:26Z under its own lane lock
+  from the start. Every stage banked on
+  attempt 0: setup, the base gate, the
+  calibration, the digest points, the identity
+  family, the validate points, both batteries,
+  the differential, the volume piece, and the
+  golden, the pin suite closing the campaign
+  with all stages banked at
+  2026-11-29T20:02:54Z. The pieces the
+  campaign does not carry stand executed at
+  this lane's own hand: the oracle
+  verification run whole, the differential's
+  verification re-run in the campaign's own
+  environment shape with the harness's exit
+  measured at 1 and its figures reproducing
+  exactly, the mutation bite executed once
+  under the lane lock standing exact, and the
+  corpus guards counted from the assembled
+  base tree's own fixtures. The takeover fold
+  stands unlanded at this gate: pull requests
+  69 and 70 stand open and unmerged, pull
+  request 69's head advanced from
+  5353eb743a1674cd439a2bee81b8bdb840449c7a to
+  10fa0558c30556d940596f896eb6d534c6f6da87 by
+  the fold's own repair commit during this
+  round, FT-322's read standing as read, and
+  the fold's record falls to Round 54's
+  settlement as FT-322 states. The closure
+  gate ran whole on the closure tree in two
+  runs by construction. The first assembly
+  carries this item with a placeholder where
+  the closing binary's md5 stands; run 1
+  executed whole on that assembly at the clean
+  target-closure-v1 build path on its single
+  launch, returning build, test, clippy, and
+  fmt clean with its closing md5 standing at
+  52e766c56a60c4b1e1f8b2b8620f95b7 at that
+  build path, the scan over the run's own
+  checkout counting it at 0 and 0, and FAIL
+  FLAG 0. This item stands finalized with run
+  1's closing md5, the tree re-assembled whole
+  from the final item texts, and run 2, the
+  contracted execution on the final tree at
+  the clean target-closure-final build path,
+  returned build, test, clippy, and fmt clean,
+  the scan over the run's own checkout
+  counting it at 0 and 0, and FAIL FLAG 0, its
+  closing md5 standing recorded on the pull
+  request with its build path named.
