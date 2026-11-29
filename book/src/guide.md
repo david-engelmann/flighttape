@@ -17,7 +17,7 @@
 
 Flighttape defines one canonical JSON bundle (`tape_version` `"1.0"`) for a finished AI agent run, together with a ten-subcommand CLI and Rust library (`flighttape`) for converting, validating, digesting, playing back, comparing, rolling up, slicing, and screening recorded runs.
 
-Within the broader agent-telemetry stack, `flighttape` records a single finished run as an immutable, content-addressed artifact, whereas `onrecord` tracks claims across runs and downstream evaluators (`secondtake`, `retroforge`, `catchledger`, `forkdrift`) consume validated `1.0` tapes directly.
+Within the broader agent-telemetry stack, `flighttape` records a single finished run as one immutable artifact, whereas `onrecord` tracks claims across runs and downstream evaluators (`secondtake`, `unheard`, `retroforge`) consume validated `1.0` tapes directly.
 
 ## Contents
 
@@ -34,7 +34,7 @@ Within the broader agent-telemetry stack, `flighttape` records a single finished
 
 ### Prebuilt Release Binary (`install.sh`)
 
-On Linux (`x86_64`, `aarch64`) and macOS (`x86_64`, `aarch64`), `install.sh` downloads the matching release archive from GitHub Releases, verifies its SHA-256 digest against `SHA256SUMS` (`sha256sum` or `shasum -a 256`), and installs `flighttape` to `$HOME/.local/bin`:
+On Linux (`x86_64`, `aarch64`) and macOS (`x86_64`, `aarch64`), `install.sh` resolves the release, downloads the matching release archive and `SHA256SUMS` from GitHub Releases, verifies the archive's SHA-256 against `SHA256SUMS` (`sha256sum` or `shasum -a 256`), and installs `flighttape` to `$HOME/.local/bin`. No release has been published yet; the first follows the launch release sequence, and until it lands the source install below is the working route:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.sh | sh
@@ -47,7 +47,7 @@ curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/ins
   FLIGHTTAPE_VERSION=v1.0.0 FLIGHTTAPE_INSTALL_DIR=/usr/local/bin sh
 ```
 
-On Windows (`x86_64-pc-windows-msvc`), download `flighttape-x86_64-pc-windows-msvc.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/david-engelmann/flighttape/releases), verify the archive with `Get-FileHash -Algorithm SHA256`, and place `flighttape.exe` on `PATH`.
+On Windows (`x86_64-pc-windows-msvc`), once a release is published, download `flighttape-x86_64-pc-windows-msvc.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/david-engelmann/flighttape/releases), verify the archive with `Get-FileHash -Algorithm SHA256`, and place `flighttape.exe` on `PATH`.
 
 ### From Crates.io or Source (`cargo install`)
 
@@ -231,7 +231,7 @@ flighttape screen [-o OUTPUT] tape
 
 ## 3. Path Redaction and Screening Boundaries
 
-`convert` and `screen` share the exact token-level path detector (`convert::redact_token` / `convert::paths_in`). Operators sharing tapes across trust boundaries must understand both what is caught and what is intentionally or structurally excluded:
+`convert` and `screen` share the exact token-level path detector (`convert::redact_text` / `convert::paths_in`). Operators sharing tapes across trust boundaries must understand both what is caught and what is intentionally or structurally excluded:
 
 | Token Shape | Example | Caught by `convert` / `screen`? | Notes |
 | --- | --- | --- | --- |
@@ -251,7 +251,7 @@ flighttape screen [-o OUTPUT] tape
 
 ## 4. Canonical Form 1 and Tape Digests
 
-> Note: Integer `-0` normalizes to `0` during Canonical Form 1 serialization; all other integer tokens preserve exact base-10 digits within the digit limit.
+> Note: Integer `-0` normalizes to `0` at parse time, before Canonical Form 1 serialization; all other integer tokens preserve exact base-10 digits within the digit limit.
 
 Every `flighttape` digest (`digest`, `verify`, `compare`, `rollup`, `slice_of.digest`, `screen.tape`) is the lowercase hexadecimal SHA-256 of the value's UTF-8 bytes in **Canonical Form 1**:
 
@@ -420,9 +420,9 @@ A compliant `1.0` tape is a UTF-8 JSON object (without BOM) containing four requ
    - `"note"`
    - `"session_end"`
 3. **Explicit `sidechain`**: Boolean (`true` for subagent/sidechain branches, `false` for main thread).
-4. **Monotonic ISO-8601 `timestamp`** (when present and non-null): Must be a full ISO-8601 date-time string with an explicit timezone (`Z` or `+HH:MM` / `-HH:MM`, e.g. `"2026-11-27T10:00:02.150Z"`). Across all events carrying a timestamp, each timestamp must be `>=` all preceding event timestamps (`events[i].timestamp` may never run backward).
+4. **Monotonic ISO-8601 `timestamp`** (when present and non-null): Must parse as ISO 8601 under the parser's fromisoformat rule (a trailing `Z` is read as `+00:00`); date-only, naive, and non-UTC-offset forms all parse. Across all events carrying a timestamp, each timestamp must be `>=` all preceding event timestamps (`events[i].timestamp` may never run backward).
 5. **Unique `tool_call.call_id` and causal ordering**: Every `tool_call` in a tape must carry a distinct non-empty `call_id`. Every `tool_result` must reference a `call_id` that already appeared on a `tool_call` at a strictly smaller `seq`. Multiple `tool_result` events may reference the same earlier `tool_call` if a harness streams partial results, provided the `tool_call` comes first.
-6. **Finite numbers and valid Unicode**: No number anywhere in the tape may be `NaN` or `Infinity`, no integer may exceed 4,300 digits, and no string may contain unpaired UTF-16 surrogates.
+6. **Finite numbers**: No number anywhere in the tape may be `NaN` or `Infinity`, and no integer may exceed 4,300 digits. A string may carry unpaired UTF-16 surrogates and still validate; such a tape is undigestible, and `digest` refuses it.
 
 ### 6.4 `outcome` Matrix and Derivation Rules
 
@@ -432,7 +432,7 @@ A compliant `1.0` tape is a UTF-8 JSON object (without BOM) containing four requ
 | --- | --- | --- |
 | `"completed"` | `"final-assistant-message"` | Last non-sidechain event is a `message` with `role == "assistant"`. |
 | `"failed"` | `"final-error-result"` | Last non-sidechain event is a `tool_result` with `is_error == true`. |
-| `"aborted"` | `"user-interrupt-marker"` | Last non-sidechain event is a `message` with `role == "user"` whose trimmed text equals `"[Request interrupted by user]"` or `"[Request interrupted by user for tool use]"`. |
+| `"aborted"` | `"user-interrupt-marker"` | Last non-sidechain event is a `message` with `role == "user"` whose text begins with the prefix `"[Request interrupted by user"` (a prefix match with no trimming, so both `"[Request interrupted by user]"` and `"[Request interrupted by user for tool use]"` fire, and leading whitespace defeats the match). |
 | `"unknown"` | `"no-events"` or `"unresolved-ending"` | `"no-events"` when zero non-sidechain events exist; `"unresolved-ending"` for any other final non-sidechain event (such as a regular user prompt or unanswered `tool_call`). |
 
 ### 6.5 Adapter Acceptance Checklist
@@ -459,7 +459,7 @@ flighttape play candidate.tape.json
 
 ### Fast Binary Install via `cargo-binstall`
 
-If you use [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall), `Cargo.toml` carries `[package.metadata.binstall]` so prebuilt signed GitHub Release archives install without local compilation:
+If you use [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall), `Cargo.toml` carries `[package.metadata.binstall]` so prebuilt GitHub Release archives install without local compilation once the first release is published:
 
 ```sh
 cargo binstall flighttape
