@@ -46,34 +46,30 @@ fn screen_value(value: Option<&Value>, seq: &Value, field: &str, state: &mut Scr
         None => return,
         Some(value) => value,
     };
-    enum Frame {
-        Object(Vec<(Text, Value)>, usize),
-        Array(Vec<Value>, usize),
+    enum Frame<'a> {
+        Object(&'a [(Text, Value)], usize),
+        Array(&'a [Value], usize),
     }
-    fn frame_of(node: &Value) -> Option<Frame> {
+    fn frame_of(node: &Value) -> Option<Frame<'_>> {
         match node {
-            Value::Object(pairs) => Some(Frame::Object(pairs.clone(), 0)),
-            Value::Array(items) => Some(Frame::Array(items.clone(), 0)),
+            Value::Object(pairs) => Some(Frame::Object(pairs.as_slice(), 0)),
+            Value::Array(items) => Some(Frame::Array(items.as_slice(), 0)),
             _ => None,
         }
     }
     match value {
         Value::Str(text) => {
-            let text = text.clone();
-            screen_string(&text, seq, field, "value", state);
+            screen_string(text, seq, field, "value", state);
         }
         Value::Array(_) | Value::Object(_) => {
-            let mut stack: Vec<Frame> = vec![frame_of(value).unwrap()];
-            while !stack.is_empty() {
-                let top = stack.len() - 1;
-                let child: Option<Value> = match &mut stack[top] {
+            let mut stack: Vec<Frame<'_>> = vec![frame_of(value).unwrap()];
+            while let Some(top) = stack.last_mut() {
+                let child: Option<&Value> = match top {
                     Frame::Object(pairs, index) => {
                         if *index < pairs.len() {
                             let (key, item) = &pairs[*index];
-                            let key = key.clone();
-                            let item = item.clone();
                             *index += 1;
-                            screen_string(&key, seq, field, "key", state);
+                            screen_string(key, seq, field, "key", state);
                             Some(item)
                         } else {
                             None
@@ -81,7 +77,7 @@ fn screen_value(value: Option<&Value>, seq: &Value, field: &str, state: &mut Scr
                     }
                     Frame::Array(items, index) => {
                         if *index < items.len() {
-                            let item = items[*index].clone();
+                            let item = &items[*index];
                             *index += 1;
                             Some(item)
                         } else {
@@ -93,13 +89,12 @@ fn screen_value(value: Option<&Value>, seq: &Value, field: &str, state: &mut Scr
                     None => {
                         stack.pop();
                     }
-                    Some(child) => match &child {
+                    Some(child) => match child {
                         Value::Str(text) => {
-                            let text = text.clone();
-                            screen_string(&text, seq, field, "value", state);
+                            screen_string(text, seq, field, "value", state);
                         }
                         Value::Array(_) | Value::Object(_) => {
-                            stack.push(frame_of(&child).unwrap());
+                            stack.push(frame_of(child).unwrap());
                         }
                         _ => {}
                     },
@@ -117,19 +112,21 @@ pub fn screen_tape(tape: &Value) -> Result<Value, crate::identity::DigestError> 
         strings: 0,
         paths: 0,
     };
-    let empty = Value::Array(Vec::new());
-    let events = tape.get("events").unwrap_or(&empty);
-    if let Some(items) = events.as_array() {
+    let null_seq = Value::Null;
+    if let Some(items) = tape.get("events").and_then(Value::as_array) {
         for event in items {
-            let seq = event.get("seq").cloned().unwrap_or(Value::Null);
-            let kind = event.get("kind");
+            let seq = event.get("seq").unwrap_or(&null_seq);
+            let kind_str = match event.get("kind") {
+                Some(Value::Str(t)) => t.as_str(),
+                _ => None,
+            };
             for (kind_name, field) in TEXT_FIELDS {
-                if kind == Some(&Value::Str(Text::from_str(kind_name))) {
-                    screen_value(event.get(field), &seq, field, &mut state);
+                if kind_str.as_deref() == Some(kind_name) {
+                    screen_value(event.get(field), seq, field, &mut state);
                 }
             }
-            if kind == Some(&Value::Str(Text::from_str("tool_call"))) {
-                screen_value(event.get("input"), &seq, "input", &mut state);
+            if kind_str.as_deref() == Some("tool_call") {
+                screen_value(event.get("input"), seq, "input", &mut state);
             }
         }
     }
