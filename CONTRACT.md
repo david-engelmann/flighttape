@@ -14321,3 +14321,37 @@ held to the standard of the surface it feeds.
   gate, and the disposition of any review
   comment the round draws, read from the
   comment itself.
+
+- FT-328. Repair record, appended outside the
+  round's span. FT-326's campaign narrative
+  misorders two events: it places the original
+  lane's error after the first launch's death.
+  The true order stands in the lanes' records:
+  the original lane errored on a database
+  write admission timeout at
+  2026-11-29T18:12:30Z with its recon banked
+  whole and nothing pushed, its detached
+  campaign launch 1 standing queued on the
+  shared build slot at that hour, and the
+  launch died unexecuted in the runtime
+  restart at about 2026-11-29T18:41Z, as the
+  completion lane verified at its seating.
+  Each timestamp in FT-326 stands correct;
+  only the sequence joining them is corrected
+  here, FT-326 standing unrewritten. The
+  closure gate stands re-executed whole on the
+  final tree carrying this record, in two runs
+  at the clean target-closure-v1 and
+  target-closure-final build paths, each
+  returning FAIL FLAG 0, the first run's
+  closing md5 standing at
+  52e766c56a60c4b1e1f8b2b8620f95b7 at the
+  target-closure-v1 build path and the second
+  run's closing md5 standing recorded on the
+  pull request with its build path named; the
+  two runs on the pre-repair tree stand
+  superseded by this repair and are counted as
+  its cost, disclosed whole on the pull
+  request. The Step 0 review comment raising
+  this sequence stands sustained and
+  discharged by this record.
