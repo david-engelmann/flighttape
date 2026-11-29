@@ -7,7 +7,7 @@
     .zip archive and SHA256SUMS, verifies the archive SHA-256 digest before extraction,
     and atomically stages flighttape.exe into the target bin directory.
 .PARAMETER Version
-    Release tag such as v0.1.0 (default: latest GitHub release, or $FLIGHTTAPE_VERSION).
+    Release tag such as v1.0.0 (default: latest GitHub release, or $FLIGHTTAPE_VERSION).
 .PARAMETER BinDir
     Destination directory for flighttape.exe (default: $HOME\.local\bin, or $FLIGHTTAPE_INSTALL_DIR).
 #>

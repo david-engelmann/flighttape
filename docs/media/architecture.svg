@@ -23,19 +23,19 @@
   <rect x="276" y="94" width="230" height="156" rx="10" fill="#291D09" stroke="#FBBF24" stroke-width="1.8"/>
   <text x="290" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FBBF24">2. Adapter &amp; Path Redactor</text>
   <text x="290" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Monotonic seq 0..N-1</text>
-  <text x="290" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Pair tool_call/tool_result</text>
+  <text x="290" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Pairing enforced by validate</text>
   <text x="290" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Redact multi-segment POSIX</text>
-  <text x="290" y="189" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">&amp; Windows paths -&gt; &lt;REDACTED&gt;</text>
+  <text x="290" y="189" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">paths -&gt; final component</text>
   <text x="290" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Derive outcome + basis</text>
   <text x="290" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Sum token &amp; cache totals</text>
   <rect x="544" y="94" width="230" height="156" rx="10" fill="#111827" stroke="#FBBF24" stroke-width="1.8"/>
   <text x="558" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">3. Canonical Form 1 Bundle</text>
   <text x="558" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">tape_version: &quot;1.0&quot;</text>
-  <text x="558" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">No lone UTF-16 surrogates</text>
+  <text x="558" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Surrogates refuse at digest</text>
   <text x="558" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Sorted object keys (-0 -&gt; 0)</text>
   <text x="558" y="189" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Exact base-10 integers</text>
-  <text x="558" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">SHA-256 over body without</text>
-  <text x="558" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">tape_digest -&gt; 64-hex pin</text>
+  <text x="558" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">SHA-256 over whole-tape</text>
+  <text x="558" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Canonical Form 1 -&gt; 64-hex pin</text>
   <rect x="812" y="94" width="200" height="156" rx="10" fill="#111827" stroke="#334155" stroke-width="1.8"/>
   <text x="826" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">4. Ten Read/Verify Ops</text>
   <text x="826" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">validate  |  digest</text>
@@ -49,15 +49,15 @@
   <line x1="774" y1="172" x2="810" y2="172" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr)"/>
   <rect x="28" y="282" width="478" height="172" rx="10" fill="#111827" stroke="#334155" stroke-width="1.8"/>
   <text x="42" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">Safety &amp; Screening Boundaries</text>
-  <text x="42" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- screen audits all string leaves; its -o uses atomic sibling write guard</text>
+  <text x="42" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- screen audits leaves &amp; keys in text, content &amp; input; -o atomic</text>
   <text x="42" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- convert &amp; slice write -o directly (always pass a distinct output path)</text>
   <text x="42" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- rollup checks top-level .json entries; invalid .json -&gt; excluded[] (exit 1)</text>
-  <text x="42" y="377" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- slice re-indexes seq 0..K-1 and recomputes fresh Canonical Form 1 digest</text>
+  <text x="42" y="377" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- slice re-indexes seq 0..K-1; source digest kept in run.slice_of</text>
   <text x="42" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- 512 MiB worker thread stack handles adversarial 999-deep JSON trees</text>
   <rect x="544" y="282" width="468" height="172" rx="10" fill="#111827" stroke="#334155" stroke-width="1.8"/>
   <text x="558" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">Downstream Fleet Consumers</text>
   <text x="558" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- secondtake: matches before/after tapes via Canonical Form 1 prompt key</text>
-  <text x="558" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- onrecord:   reuses flighttape::timeparse &amp; Canonical Form 1 SHA-256</text>
+  <text x="558" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- onrecord:   builds on flighttape::value &amp; timeparse; own digest</text>
   <text x="558" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- retroforge: mines multi-session tape rollups for setup proposals</text>
   <text x="558" y="377" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- unheard:    scores rule obedience over validated 1.0 session tapes</text>
   <text x="558" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- schema/tape.schema.json: Draft 2020-12 contract for external tools</text>

@@ -29,5 +29,5 @@
   <text x="690" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#94A3B8">outcome completed (final-assistant-message), events...</text>
   <line x1="64" y1="528" x2="1216" y2="528" stroke="#1E293B" stroke-width="1.5"/>
   <text x="64" y="568" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#E2E8F0">github.com/david-engelmann/flighttape</text>
-  <text x="1216" y="568" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#FBBF24">MIT License  |  Retrospective Line  |  49 / 100 rounds</text>
+  <text x="1216" y="568" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#FBBF24">MIT License  |  Retrospective Line</text>
 </svg>

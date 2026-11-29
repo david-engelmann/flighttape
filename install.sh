@@ -2,7 +2,7 @@
 # Install prebuilt flighttape binary (and optional manpage) from GitHub Releases with SHA-256 verification.
 #
 # Options:
-#   --version TAG   Release tag such as v0.1.0 (default: latest GitHub release)
+#   --version TAG   Release tag such as v1.0.0 (default: latest GitHub release)
 #   --bin-dir DIR   Target directory for binary (default: $HOME/.local/bin)
 #   --man-dir DIR   Optional directory for flighttape.1 manpage (e.g. $HOME/.local/share/man/man1)
 #   -h, --help      Show usage and exit
