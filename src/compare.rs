@@ -99,30 +99,29 @@ fn carried(first_run: &Value, second_run: &Value) -> Value {
     Value::Object(pairs)
 }
 
-fn by_seq(tape: &Value) -> Vec<(String, Value)> {
-    let mut entries: Vec<(String, Value)> = Vec::new();
+fn by_seq(tape: &Value) -> std::collections::HashMap<&str, &Value> {
+    let mut entries: std::collections::HashMap<&str, &Value> = std::collections::HashMap::new();
     if let Some(events) = tape.get("events").and_then(|value| value.as_array()) {
+        entries.reserve(events.len());
         for event in events {
             if let Some(Value::Int(digits)) = event.get("seq") {
-                match entries.iter_mut().find(|(seq, _)| seq == digits) {
-                    Some((_, existing)) => *existing = event.clone(),
-                    None => entries.push((digits.clone(), event.clone())),
-                }
+                entries.insert(digits.as_str(), event);
             }
         }
     }
     entries
 }
 
-fn by_kind(tape: &Value) -> Vec<(Text, u64)> {
-    let mut counts: Vec<(Text, u64)> = Vec::new();
+fn by_kind(tape: &Value) -> std::collections::HashMap<&[u16], (&Text, u64)> {
+    let mut counts: std::collections::HashMap<&[u16], (&Text, u64)> =
+        std::collections::HashMap::new();
     if let Some(events) = tape.get("events").and_then(|value| value.as_array()) {
         for event in events {
             if let Some(Value::Str(kind)) = event.get("kind") {
-                match counts.iter_mut().find(|(name, _)| name == kind) {
-                    Some((_, count)) => *count += 1,
-                    None => counts.push((kind.clone(), 1)),
-                }
+                counts
+                    .entry(kind.units())
+                    .and_modify(|(_, count)| *count += 1)
+                    .or_insert((kind, 1));
             }
         }
     }
@@ -134,23 +133,22 @@ fn events_report(first: &Value, second: &Value) -> Value {
     let second_map = by_seq(second);
     let first_kinds = by_kind(first);
     let second_kinds = by_kind(second);
+    let mut seen_kinds: std::collections::HashSet<&[u16]> = std::collections::HashSet::new();
     let mut kind_keys: Vec<Text> = Vec::new();
-    for (kind, _) in first_kinds.iter().chain(second_kinds.iter()) {
-        if !kind_keys.contains(kind) {
-            kind_keys.push(kind.clone());
+    for (kind, _) in first_kinds.values().chain(second_kinds.values()) {
+        if seen_kinds.insert(kind.units()) {
+            kind_keys.push((*kind).clone());
         }
     }
     kind_keys.sort_by(scalar_cmp);
-    let mut kind_pairs: Vec<(Text, Value)> = Vec::new();
+    let mut kind_pairs: Vec<(Text, Value)> = Vec::with_capacity(kind_keys.len());
     for kind in &kind_keys {
         let a = first_kinds
-            .iter()
-            .find(|(name, _)| name == kind)
+            .get(kind.units())
             .map(|(_, count)| *count)
             .unwrap_or(0);
         let b = second_kinds
-            .iter()
-            .find(|(name, _)| name == kind)
+            .get(kind.units())
             .map(|(_, count)| *count)
             .unwrap_or(0);
         kind_pairs.push((
@@ -164,19 +162,19 @@ fn events_report(first: &Value, second: &Value) -> Value {
     let mut changed: Vec<String> = Vec::new();
     let mut added: Vec<String> = Vec::new();
     let mut removed: Vec<String> = Vec::new();
-    for (seq, event) in &first_map {
-        match second_map.iter().find(|(other, _)| other == seq) {
-            Some((_, other_event)) => {
+    for (&seq, &event) in &first_map {
+        match second_map.get(seq) {
+            Some(&other_event) => {
                 if canonical_bytes(event).ok() != canonical_bytes(other_event).ok() {
-                    changed.push(seq.clone());
+                    changed.push(seq.to_string());
                 }
             }
-            None => removed.push(seq.clone()),
+            None => removed.push(seq.to_string()),
         }
     }
-    for (seq, _) in &second_map {
-        if !first_map.iter().any(|(other, _)| other == seq) {
-            added.push(seq.clone());
+    for &seq in second_map.keys() {
+        if !first_map.contains_key(seq) {
+            added.push(seq.to_string());
         }
     }
     let sort_seqs = |seqs: &mut Vec<String>| {
