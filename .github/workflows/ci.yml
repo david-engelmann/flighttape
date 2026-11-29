@@ -40,3 +40,19 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Tests
         run: cargo test
+
+  gate-required:
+    name: gate
+    permissions:
+      contents: read
+    needs: gate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the matrix gate on all three operating systems
+        run: |
+          if [ "${{ needs.gate.result }}" != "success" ]; then
+            echo "matrix gate result: ${{ needs.gate.result }}"
+            exit 1
+          fi
+          echo "matrix gate passed on all three operating systems"
