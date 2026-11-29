@@ -1,0 +1,80 @@
+name: clean-install
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: clean archive smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ["ubuntu-latest", "macos-latest"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build, package, verify install.sh (positive + tamper refusal), manpage, and completions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --release --locked
+          arch_name="$(uname -m)"
+          case "$arch_name" in
+            x86_64|amd64) arch_part="x86_64" ;;
+            aarch64|arm64) arch_part="aarch64" ;;
+          esac
+          case "$(uname -s)" in
+            Linux) target="${arch_part}-unknown-linux-gnu" ;;
+            Darwin) target="${arch_part}-apple-darwin" ;;
+          esac
+          WORK_DIR="$(mktemp -d)"
+          STAGE="$WORK_DIR/flighttape-${target}"
+          DIST="$WORK_DIR/dist"
+          BIN_DIR="$WORK_DIR/bin"
+          MAN_DIR="$WORK_DIR/man1"
+          mkdir -p "$STAGE" "$DIST"
+          cp "target/release/flighttape" "$STAGE/flighttape"
+          cp LICENSE README.md "$STAGE/"
+          cp -r completions "$STAGE/completions"
+          cp -r man "$STAGE/man"
+          tar -C "$STAGE" -czf "$DIST/flighttape-${target}.tar.gz" flighttape LICENSE README.md completions man
+          if command -v sha256sum >/dev/null 2>&1; then
+            (cd "$DIST" && sha256sum "flighttape-${target}.tar.gz" > SHA256SUMS)
+          else
+            (cd "$DIST" && shasum -a 256 "flighttape-${target}.tar.gz" > SHA256SUMS)
+          fi
+          FLIGHTTAPE_BASE_URL="file://$DIST" sh ./install.sh --bin-dir "$BIN_DIR" --man-dir "$MAN_DIR"
+          test -x "$BIN_DIR/flighttape"
+          test -f "$MAN_DIR/flighttape.1"
+          "$BIN_DIR/flighttape" convert examples/session-a.jsonl -o "$WORK_DIR/out.tape.json" && "$BIN_DIR/flighttape" validate "$WORK_DIR/out.tape.json"
+          # Negative tamper check: flip checksum and assert install.sh refuses
+          printf '0000000000000000000000000000000000000000000000000000000000000000  %s\n' "flighttape-${target}.tar.gz" > "$DIST/SHA256SUMS"
+          if FLIGHTTAPE_BASE_URL="file://$DIST" sh ./install.sh --bin-dir "$WORK_DIR/bad-bin" 2>/dev/null; then
+            echo "install.sh accepted tampered SHA256SUMS" >&2
+            exit 1
+          fi
+          bash -n "completions/flighttape.bash"
+          rm -rf "$WORK_DIR"
+      - name: Validate Windows install.ps1 and PowerShell completion AST via pwsh
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          foreach ($File in @("install.ps1", "completions/flighttape.ps1")) {
+            $Errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $File), [ref]$null, [ref]$Errors)
+            if ($Errors.Count -gt 0) {
+              throw "PowerShell syntax error in ${File}: $($Errors | Out-String)"
+            }
+          }
