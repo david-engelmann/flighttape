@@ -15643,3 +15643,20 @@ held to the standard of the surface it feeds.
   execution on the final tree, stands charged
   to the pull request record, its figure
   recorded there with its build path named.
+
+- FT-346. The round closes. Round 56 stands
+  complete: the settlement of Round 55 at
+  FT-341, the base gate and the depth law at
+  FT-342, the validate and harness families at
+  FT-343, the volume at its fresh seed at
+  FT-344, and the machinery and the closure
+  gate's first run at FT-345. The record
+  stands at FT-341 to FT-346, this closure
+  record inside the span as its last item. The
+  closure gate's second run, the contracted
+  execution on the final closure tree at FAIL
+  FLAG 0, stands recorded on the pull request
+  with its build path named. FT-83 carries
+  open by name into Round 57. The rounds line
+  in README.md moves from 55 of 100 to 56 of
+  100 in this commit alone.
