@@ -1,51 +1,105 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/lockup-dark.svg">
+    <img src="docs/media/lockup-light.svg" alt="flighttape" width="780">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg" alt="clean-install"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-amber.svg" alt="MIT License"></a>
+</p>
+
 # flighttape
 
-Every agent run, from every harness, lands as one flight tape: events, tool calls, diffs, spend, timings, and the outcome, in a bundle any tool can read back.
+Flighttape converts the session file of a finished agent run into one tape, a JSON bundle of the run's events, tool calls, token spend, timings, and outcome, pinned by a SHA-256 digest that any later reader can check.
 
 Flighttape defines one bundle format for a finished agent run, and the tools that work over it. The format is specified in CONTRACT.md and in the schema at schema/tape.schema.json. A harness session file becomes a tape once, and every reader after that works on the tape instead of reverse engineering each harness on its own. The converter reads Claude Code session files. Flighttape records the run, onrecord remembers across runs.
 
-![ci](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg)
+## Run it locally
 
-```text
-tape readme-example-001 from claude-code
-outcome completed (final-assistant-message), events 5, tool calls 1, messages 3, input tokens 135, output tokens 40, cache creation input tokens 0, cache read input tokens 0
-started 2026-02-02T10:00:00.000Z, source claude-code-jsonl
-
-[+0.00s] #0 message user
-Synthetic prompt, sort the example records by name.
-[+4.00s] #1 message assistant
-Synthetic reply, reading the records first.
-[+4.00s] #2 tool_call Read call toolu_readme_1
-{"path": "records.txt"}
-[+5.00s] #3 tool_result call toolu_readme_1
-beta
-alpha
-
-[+20.0s] #4 message assistant
-Synthetic reply, the sorted order is alpha then beta.
-```
-
-## Install
+No release or crate has been published yet, so the route is a source build. It needs Git and a Rust toolchain at 1.78 or newer. The repository ships a small synthetic Claude Code session, and the commands below convert it to a tape, check the tape, print its digest, and play it back.
 
 ```sh
 git clone https://github.com/david-engelmann/flighttape.git
 cd flighttape
-cargo install --path .
-```
-
-The install needs Git and a Rust toolchain.
-
-## Quickstart
-
-The repository ships a small synthetic Claude Code session for trying the tool. Convert it to a tape, then check the tape and print its digest.
-
-```sh
+cargo install --path . --locked
 flighttape convert tests/fixtures/claude_session_synthetic.jsonl -o example.tape.json
 flighttape validate example.tape.json
-valid tape, 5 events
 flighttape digest example.tape.json
-cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+flighttape play example.tape.json
 ```
+
+Output of the last three commands, captured from a run of the binary built from this repository.
+
+```text
+valid tape, 5 events
+cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+tape synthetic-session-001 from claude-code
+outcome unknown (unresolved-ending), events 5, tool calls 1, messages 3, input tokens 150, output tokens 50, cache creation input tokens 0, cache read input tokens 0
+started 2026-01-01T09:00:00.000Z, source claude-code-jsonl, skipped lines 1 (system 1)
+
+[+0.00s] #0 message user
+Synthetic prompt, fix the widget counter.
+[+5.00s] #1 message assistant
+Synthetic reply, reading the counter first.
+[+5.00s] #2 tool_call Read call toolu_synth_1
+{"path": "widget.py"}
+[+6.00s] #3 tool_result call toolu_synth_1
+counter = 0
+[+60.0s] #4 message sidechain assistant
+Synthetic sidechain note, checking a hunch.
+```
+
+The digest is the same on every machine for the same tape, so a tape someone cites can be checked with `flighttape verify`.
+
+## Scope and boundaries
+
+| Area | What flighttape does | What it does not do |
+| :--- | :--- | :--- |
+| Input | Reads Claude Code session files, one at a time with `convert` or a whole directory with `convert-dir` | Converters for other harnesses are not built yet |
+| Output | Writes one JSON tape per run at `tape_version` 1.0, described by schema/tape.schema.json | No live tracing or streaming, a tape is written after the run has finished |
+| Identity | Computes a SHA-256 digest over the tape's canonical form, checked with `digest` and `verify` | It does not sign tapes or prove who produced them |
+| Reading back | Ten commands, `convert`, `convert-dir`, `validate`, `play`, `digest`, `verify`, `compare`, `rollup`, `slice`, and `screen` | No hosted service or dashboard, everything runs as a local CLI or Rust library |
+| Privacy | `convert` reduces multi-segment POSIX paths to their final component, and `screen` reports any filesystem paths left in a tape | It is not a secret scanner, so run one alongside `screen` before sharing tapes |
+| Memory | Records a single run | Remembering across runs belongs to [onrecord](https://github.com/david-engelmann/onrecord) |
+
+Exit codes are 0 for a clean pass, 1 for a failed check or refused input, and 2 for a command line usage error. The full matrix is in [docs/FORMATS.md](docs/FORMATS.md).
+
+## Sibling repositories
+
+Flighttape is the tape format for the Retrospective line. These repositories read tapes or build on the same records.
+
+- [onrecord](https://github.com/david-engelmann/onrecord) keeps cross-session memory as claims on the record, each with its evidence and history.
+- [secondtake](https://github.com/david-engelmann/secondtake) compares before and after tapes for a setup change and proposes keep, tune, or revert.
+- [retroforge](https://github.com/david-engelmann/retroforge) turns multi-session tape rollups into proposed changes to an agent setup.
+- [unheard](https://github.com/david-engelmann/unheard) scores how often agents follow each instruction across many runs.
+- [touchstone](https://github.com/david-engelmann/touchstone) tracks each proposed setup change as an experiment with a verdict.
+- [bluepencil](https://github.com/david-engelmann/bluepencil) edits rules files based on observed obedience.
+- [muda](https://github.com/david-engelmann/muda) charges rework across a fleet to the instruction that caused it.
+- [tetlock](https://github.com/david-engelmann/tetlock) has the agent state what it expects before an irreversible action, then grades the statement.
+- [impatient-programming](https://github.com/david-engelmann/impatient-programming) sets out the practices the line is built around.
+
+<p align="center">
+  <img src="docs/media/retrospective-arc.svg" alt="Retrospective line repositories and the data that flows between them" width="900">
+</p>
+
+## Architecture
+
+<p align="center">
+  <img src="docs/media/architecture.svg" alt="flighttape architecture, from raw session input through the adapter and path redactor to the canonical bundle and the ten commands" width="900">
+</p>
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Operator and integrator guide](docs/GUIDE.md)
+- [Technical architecture](docs/ARCHITECTURE.md)
+- [Wire formats and exit codes](docs/FORMATS.md)
+- [Ecosystem comparison](docs/COMPARISON.md)
+- [Performance benchmarks](docs/PERFORMANCE.md)
+- [FAQ](docs/FAQ.md)
 
 ## Usage
 
