@@ -14767,3 +14767,42 @@ held to the standard of the surface it feeds.
   tokens, no cache creation tokens, 748,500
   cache read tokens, 1,500 tool calls, and
   4,500 messages.
+
+- FT-333. The round's machinery stands in the
+  shape of Round 53's campaign runner, adapted
+  to this round's scratch, worktree, branch,
+  base, items, and seed, its stages the setup,
+  the base gate, the calibration, the digest
+  and identity and validate depth probes, the
+  two batteries, the differential, the volume,
+  the golden, and the pin suite. The lock
+  course stands disclosed whole. The shared
+  build slot stood held by sibling processes,
+  six process identifiers standing on the
+  slot's lock file, and was not acquired
+  within a bounded ninety-second wait ending
+  2026-11-30T00:13Z; on the IP-130 precedent,
+  in the exact course Round 53's continuation
+  lane banked under, the campaign ran under
+  this lane's own lock from the start.
+  Campaign launch 1 seated at
+  2026-11-30T00:13:49Z under that lock, and
+  every stage banked on its first attempt, the
+  trail closing with all stages banked at
+  2026-11-30T00:50:31Z. The closure gate
+  stands in this round's two-run construction.
+  Run 1 executed whole on the first assembly
+  of the closure tree at the clean closure
+  target path, the assembly differing from the
+  worktree in exactly CONTRACT.md and
+  README.md, with this item carrying a
+  placeholder where the run's closing figure
+  stands; it closed at FAIL FLAG 0 with its
+  binary at md5
+  fa7bc2eb7ea691d7232e4c8cd6affd2f. This item
+  stands finalized with run 1's figure; the
+  tree stands re-assembled whole from the
+  final item texts, and run 2, the contracted
+  execution on the final tree, stands charged
+  to the pull request record, its figure
+  recorded there with its build path named.
