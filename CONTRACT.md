@@ -16677,3 +16677,51 @@ held to the standard of the surface it feeds.
   seed for this round, 20280220, occurs zero
   times in the base contract, and all
   thirty-three used seeds stand present.
+
+- FT-360. The base gate stands whole on the
+  Round 58 merge tree
+  bc7c1ad8d86fdc53bb9676e81169efbf3762fb2d,
+  assembled fresh through the API at this
+  lane's own paths from its 104 blobs and
+  verified blob for blob before reliance:
+  cargo build exit 0, the binary at md5
+  3e6ba141e1fb4fc723a6a2aeebbda43b at the
+  ft59-scratch target path (a
+  build-path-scoped figure, as every round's),
+  cargo test 247 tests at 0 failures in the
+  FT-220 split (library 7, cli 22, compare 19,
+  convert 34, digest_cli 5, identity 13, json
+  8, play 17, redaction 12, robustness 15,
+  rollup 22, scale 3, schema 5, screen 15,
+  slice 24, timestamps 1, validate 25, binary
+  unit 0, doc 0), clippy exit 0, fmt exit 0,
+  and the codepoint scan at zero em dashes and
+  zero en dashes over the tree. The depth law
+  stands re-proven at its seams. The
+  calibration tape of 100 nested events
+  digests to
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  on all three arms, the binary, the
+  standard-library oracle at src/flighttape,
+  and the module-form oracle. Digest depth
+  seams stand exact: at wrap 0 the binary
+  accepts 997 and refuses 998, the standard
+  oracle accepts 991 and refuses 992, and the
+  module oracle accepts 989 and refuses 990;
+  at wrap 4 the binary accepts 993 and refuses
+  994, the standard oracle accepts 987 and
+  refuses 988, and the module oracle accepts
+  985 and refuses 986, every refusal the
+  nesting-limit error. Identity output stands
+  byte-identical across all three arms through
+  depth 989, the binary printing digest
+  c8aea7c35b5ac54eed01b941 at the 997 seam
+  where both oracles refuse. The corpus guards
+  stand counted from the base tree's own
+  fixtures:
+  tests/fixtures/timestamp_corpus.txt at 371
+  nonempty lines and
+  tests/fixtures/number_sweep.txt at 6,284
+  lines; the pin commit's copies stand at 373
+  and 6,284, the difference stated as it
+  stands.
