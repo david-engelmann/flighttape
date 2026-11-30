@@ -14823,3 +14823,218 @@ held to the standard of the surface it feeds.
   named. FT-83 carries open by name into Round
   55. The rounds line in README.md moves from
   53 of 100 to 54 of 100 in this commit alone.
+
+- FT-335. Round 55 opens by reading pull
+  request 80 whole. The pull request, titled
+  refine, flighttape Round 54, FT-329 to
+  FT-334, stood against main at
+  71be601e6f5e4bf36fb85641b963efb1900478fd at
+  its opening and was squash-merged as
+  6d1c0c98515145e91936c4471458d90a6066dc7d at
+  2026-11-30T03:26:52Z on the single parent
+  71be601e6f5e4bf36fb85641b963efb1900478fd,
+  its merge tree
+  eeb27a7c140dff094bd28d42dc529acef33154a9
+  standing identical to the reviewed head's
+  tree, and main standing at that squash as
+  this round's base. Its chain stands at five
+  server-side commits:
+  c5c4d9df82e90f9a695866d3dcf35f0e6c1413a1
+  (FT-329),
+  99b73fa7cc320d2fcbc6a1a150a5ec3936be416e
+  (FT-330),
+  aa89686241f46fc35d1949d49783302eb3ab40b6
+  (FT-331 to FT-332),
+  2aa099291d6b1f435db30ec3a54bde07b09c1675
+  (FT-333), and
+  d2fbd5478c589830a45c3bf055d8229e494123ef
+  (FT-334, the closure) on tree
+  eeb27a7c140dff094bd28d42dc529acef33154a9,
+  the final contract standing at 623,707
+  bytes. Its body stands at 14,541 characters
+  in final form, the owner's gate record
+  inserted before the release-notes appendix
+  with the appendix preserved byte for byte at
+  410 characters from offset 14,131, the two
+  summing to the body's length exactly; the
+  landing record stands in Session 329's
+  session record. The census at this read
+  stands at three issue comments, one review,
+  and one review comment. The Trunk note,
+  comment 7265983192, stands at 113 characters
+  in its merged form, created
+  2026-11-30T01:15:36Z and last edited at the
+  merge, 2026-11-30T03:26:55Z. The owner's
+  enqueue, comment 7267780039, stands at 12
+  characters, created 2026-11-30T03:18:48Z,
+  never edited, standing last among the issue
+  comments. The bot's summary comment,
+  7265986200, stands settled at its true final
+  form of 8,541 characters, last edited
+  2026-11-30T03:18:54Z, the last edit standing
+  before the merge and the shell not edited at
+  or after the merge; it stood at 8,537
+  characters in the form in which the body's
+  author last read it, that form last edited
+  2026-11-30T01:18:18Z, at 8,539 at the three
+  review axes' reads, that form last edited
+  2026-11-30T01:26:33Z, and at 8,541 at the
+  owner's landing read and at this read, and
+  Round 54's forward charge stands discharged.
+  Its walkthrough states that the pull request
+  adds Round 54 review, repair, measurement,
+  validation, campaign, and closure records to
+  CONTRACT.md, updates the README closed-round
+  count from 53 to 54 of 100, and records that
+  the stated full-cycle requirement is
+  unchanged; each statement stands accurate
+  against the record. Its change table carries
+  three summary rows, one for the PR 77 review
+  and repair record, one for the gate,
+  validation, and volume results, and one for
+  the campaign execution and Round 54 closure,
+  and the rows stand as summaries of the diff.
+  Its change assessment stands at effort 2,
+  Simple, at about ten minutes, change type
+  Other, priority p3, its assessment pinned to
+  the closure head
+  d2fbd5478c589830a45c3bf055d8229e494123ef.
+  Its Merge Risk stands at Low up to d2fbd, on
+  the ground that the change is documentation
+  only with no runtime impact, its text
+  carrying the review comment's point, that
+  the closure text says the final gate run is
+  recorded on the pull request before that
+  record exists and that the run and its build
+  path be posted or the claim reworded before
+  merging; no ground stands against the
+  record, and the grade stands as the bot's
+  judgment. Its pre-merge checks stand at four
+  passed, the Title check passed with its
+  full-details explanation, that the title
+  names the programme, the round number, and
+  the ticket range and identifies the main
+  change as the Round 54 record and closure,
+  the Linked Issues and Out of Scope checks
+  passed as skipped for no linked issues in
+  their explanations, and the Description
+  check passed as skipped with the high-level
+  summary enabled. Its finishing touches stand
+  as two unacted checkboxes, and its Autofix
+  checkbox stands unticked. The shell carries
+  no run details block of its own in either
+  form; the run's figures stand in the
+  review's own blocks, as the spec axis
+  recorded. One review and one review comment
+  stand on the pull request, and the
+  disposition FT-334 charged stands discharged
+  from the comment itself: the bot's review
+  6105866626, state COMMENTED, submitted
+  2026-11-30T01:18:14Z on the closure head,
+  carrying Run ID
+  07fe0a9c-b295-469c-8a47-a1b7344c497a in its
+  run configuration block, reviewing
+  71be601e6f5e4bf36fb85641b963efb1900478fd to
+  d2fbd5478c589830a45c3bf055d8229e494123ef
+  over CONTRACT.md and README.md, files
+  selected two, the included allowance used
+  with zero remaining, posts exactly one
+  actionable comment, review comment
+  4734119524, graded Minor under Functional
+  Correctness as a quick win, at line 14822 of
+  CONTRACT.md, holding that FT-334 states the
+  closure gate's second run as recorded on the
+  pull request while the body at the bot's
+  read was the holding body and carried no
+  such record, and offering two forms, post
+  the run 2 result and build path to the pull
+  request before the closure is accepted, or
+  reword the closure text so it states the run
+  is pending. The observation stands true at
+  its read, and it stands discharged by the
+  full body itself, which records run 2's
+  result and its build path in full, the first
+  of the two forms the comment offers; FT-334
+  stands unrewritten, no repair record stands
+  appended, and the comment stands at 2,252
+  characters, created 2026-11-30T01:18:13Z and
+  last edited 2026-11-30T01:18:14Z, carrying
+  no addressed-in-commit line, the disposition
+  standing on the body as the body's own
+  record states it. The appendix's two
+  Documentation bullets stand graded: the
+  Round 54 record added, including validation
+  results, execution history, and closure
+  status, correct; the completed-round count
+  updated from 53 to 54 of 100 with FT-83
+  remaining open, correct. The continuous
+  integration runs stand all success on the
+  closure head
+  d2fbd5478c589830a45c3bf055d8229e494123ef,
+  the push runs 46333716423 and 46333716434,
+  the dynamic run 46333798686, and the
+  pull_request runs 46333800425, 46333800461,
+  and 46333800469; nineteen check runs stand
+  at this read, the eighteen the body names at
+  its writing and the Trunk Merge Queue run at
+  success standing after the enqueue, the
+  literal gate at success on both events and
+  no failure anywhere. The merge queue's pull
+  request 81, on branch
+  trunk-merge/pr-80/adfb032c-559e-4f2c-ac6c-560713373e63,
+  stands closed unmerged inside the merge.
+  FT-83 stands verified at this read, the
+  repository description and the README lede
+  sharing the canonical line, Every agent run,
+  from every harness, lands as one flight
+  tape, and the Cargo.toml description
+  standing as the third variant, Flight tapes
+  for agent runs, untouched. The Round 54 gate
+  stands graded against the three reports on
+  disk under ft54-reviews. The spec axis
+  returned PASS with no findings at any grade,
+  its report standing at 10,208 bytes, with
+  one observation below severity. The
+  standards axis returned APPROVE with no
+  findings at Critical, Major, or Minor, its
+  report standing at 8,210 bytes, with one
+  observation below severity. The red team
+  returned APPROVE with no findings at any
+  grade on its completion seating, its report
+  standing at 9,295 bytes, every limb executed
+  at its own hand with nothing untested, the
+  volume digest reproduced at seed 20271212
+  and the closure gate run whole twice at FAIL
+  FLAG 0 on its own verified extraction of the
+  closure tree, the closing pair standing
+  equal; the first red team seating ended
+  silently with no report written, and nothing
+  from it stands counted, the completion
+  seating standing charged and executed whole
+  in its place. The observations below
+  severity stand across the axes as follows:
+  the spec axis notes that the body's Step 0
+  paragraph attributes the run's Run ID, the
+  two-file span, and the allowance figures to
+  the shell where they stand in the review's
+  own details blocks, each figure exact where
+  it stands; the standards axis notes that the
+  body's appendix sentence renders its offset
+  without a thousands separator where FT-329
+  renders its own with one, the figures exact
+  either way; the red team notes that the
+  FT-77 cell's thread identifier is
+  run-scoped, as FT-331 itself scopes it. The
+  gate stands fully clean, and nothing stands
+  charged forward from the Round 54 gate
+  beyond FT-334's charges, which this round
+  discharges at this item and at FT-340. The
+  contract on main stands at 623,707 bytes and
+  the README on main at 54 of 100, the record
+  standing at FT-329 to FT-334 and the repair
+  records FT-195, FT-202, FT-203, FT-247,
+  FT-290, FT-297, and FT-328 standing as
+  appended records in the record. The fresh
+  seed 20271226 stands verified absent from
+  the base contract with the twenty-nine used
+  seeds standing present.
