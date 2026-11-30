@@ -16794,3 +16794,54 @@ held to the standard of the surface it feeds.
   and 4,500 messages, its digest computed
   fresh at this seed:
   54e571a3331989ef84323a1629211a7499155cef124107fd5e1a77e020b94ed6.
+
+- FT-363. The round's machinery stands adapted
+  from the Round 58 instruments by exact
+  string pairs, 26 files, each verified free
+  of stale markers before use, and the
+  campaign stands executed whole under this
+  lane's own lock on the IP-130 precedent: the
+  shared build slot probed free at
+  2026-11-30T18:01:17Z, and all twelve stages
+  (setup, gate-base, calibration, digest,
+  identity, validate, both batteries,
+  differential, volume, golden, pin suite)
+  banked on their first attempts, ALL STAGES
+  BANKED at 2026-11-30T18:34:13Z, the mutation
+  bite executed at this lane's hand under the
+  same lock. The heavy-build route stands
+  disclosed whole: the per-repo Codespace
+  charged by David's standing order was
+  attempted first and refused outright, HTTP
+  400, "You have too many codespaces running",
+  the account's running cap standing full with
+  two other seats' machines (hookdoctor-build
+  and muda-build) at the attempt; no other
+  seat's machine was stopped by this lane, and
+  the fallback to the local course followed as
+  the brief directs. A second bar stands
+  independently of the cap: nine of the
+  campaign's twelve stages execute against the
+  oracle tree eca7b60d, reachable only through
+  the local clone's object store and not
+  through the API or a fresh clone, so no
+  codespace could carry the round's full gate
+  as shaped in any case. Every figure this
+  round contracts therefore stands at a local
+  build path in ft59-scratch, named at its
+  item. The closure gate's first run stands
+  executed on the first assembly of the
+  closure tree at the ft59-scratch
+  target-closure-v1 path, the assembly
+  differing from the worktree in exactly
+  CONTRACT.md and README.md, with this item
+  carrying a placeholder where the run's
+  closing figure stands; it closed at FAIL
+  FLAG 0 with its binary at md5
+  b1a0f43e9f69665d42cc751d8061b251. This item
+  stands finalized with run 1's figure; the
+  tree stands re-assembled whole from the
+  finalized items before the remaining pushes.
+  Its second run, the contracted execution on
+  the final closure tree, stands charged to
+  the closure item.
