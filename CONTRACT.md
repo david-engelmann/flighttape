@@ -16522,3 +16522,158 @@ held to the standard of the surface it feeds.
   open by name into Round 59. The rounds line
   in README.md moves from 57 of 100 to 58 of
   100 in this commit alone.
+
+- FT-359. Settlement of Round 58. PR 88 is
+  read whole at this lane's hand: its body at
+  15,202 characters with the bot appendix
+  preserved byte for byte at offset 14,761
+  spanning 441, the pair summing exactly, and
+  its census at four issue comments, one
+  review, and one review comment. The Trunk
+  note (comment 7282872791) was created
+  2026-11-30T15:21:50Z and stood at 403
+  characters at the body's writing; it reached
+  its final merged form at 113 characters, its
+  last edit 2026-11-30T17:16:15Z, three
+  seconds after the merge stamp. The review
+  shell (comment 7282878409) reaches its TRUE
+  FINAL FORM at this read: 8,410 characters,
+  created 2026-11-30T15:22:03Z and last edited
+  2026-11-30T15:44:47Z, before the merge and
+  unmoved since; it stood at 8,408 characters
+  at the body's writing and 8,410 at the
+  lane's final read, the figure the body
+  charged to this settlement. Its walkthrough
+  is accurate: the contract adds the PR 86
+  review record, validation and campaign
+  results, and Round 58 closure details; the
+  README updates the closed-round count from
+  57 to 58 of 100; FT-83 remains open. Its
+  change assessment stands at effort 1
+  (Trivial), about 5 minutes, Change: Other,
+  priority p3, pinned to the reviewed head
+  18a12945. Its Merge Risk stands Low up to
+  18a12, its one sentence observing that the
+  closure text says the final gate result is
+  already recorded on the PR when it is not
+  yet posted, discharged by the full body
+  itself, which posted the result and the
+  build path. Its Title check passes, its full
+  explanation stating that the title names the
+  round and the ticket range the PR covers,
+  that the raw summary describes CONTRACT.md
+  recording Round 58 results and closure and a
+  README count update from 57 to 58, that the
+  title does not name the main artifact, which
+  is a closure record, and does not say the
+  body is still pending, and that it is
+  related to the changeset and specific enough
+  for a teammate to identify the round, so it
+  passes. Its pre-merge checks stand at four
+  passed: Title check, Linked Issues check
+  (skipped, no linked issues found), Out of
+  Scope Changes check (skipped, no linked
+  issues found), and Description Check
+  (skipped, high-level summary enabled). Its
+  Finishing Touches carry the two unacted
+  Generate unit tests checkboxes and the
+  unticked Autofix checkbox. The shell carries
+  no run details block; the review stands as
+  its own object. The review (6114971256)
+  stands COMMENTED at 3,748 characters under
+  Run ID 00874406-7d54-430f-bf65-5ee827a7ddba,
+  files selected for processing two
+  (CONTRACT.md and README.md), the included
+  allowance used with none remaining after it.
+  Its one actionable comment is the Minor
+  (review comment 4741315105): Minor,
+  Functional Correctness, Quick win, at
+  CONTRACT.md line 16521, 2,307 characters,
+  observing that the closure record cited the
+  closure gate's second run result and build
+  path as recorded on the pull request while
+  the body still stood a holding body and no
+  comment carried the result. The lane
+  verified it true at its read and graded it
+  in full; it is discharged by PR 88's full
+  body itself, which recorded the second run's
+  FAIL FLAG 0 and its build path in the body's
+  verified block, the first of the two forms
+  the comment offers; FT-358 stands
+  unrewritten and no repair record was
+  appended. At this read no "Addressed in
+  commit" line stands appended to that
+  comment; its updated stamp stands at its
+  creation form, 2026-11-30T15:25:19Z. The
+  owner's gate record (comment 7285369801)
+  stands at 1,600 characters, created
+  2026-11-30T16:52:43Z and never edited: gate
+  FULLY CLEAN, no findings on any axis, spec
+  fidelity PASS (report 13,336 bytes),
+  standards APPROVE (9,907 bytes), red team
+  APPROVE with no findings, every limb
+  executed on its own assemblies (13,317
+  bytes; the volume digest reproduced
+  independently at seed 20280206, the closure
+  pair equal at its own two paths), the three
+  report sizes re-verified on disk at this
+  lane's seating. The enqueue (comment
+  7285374895) stands at 12 characters, "/trunk
+  merge", created 2026-11-30T16:52:55Z, the
+  last created of the census, and never
+  edited. The queue pull request (PR 90,
+  branch
+  trunk-merge/pr-88/b930924b-e248-4cdb-a980-320f70a0eed1)
+  stands closed and unmerged. PR 88 merged
+  2026-11-30T17:16:12Z as
+  39db92a69a144066bb6fec97a44e3b799e87044b
+  with the single parent
+  86276f67d4d5bc2c8e56c0caeafd23b5de7f9559;
+  its merge tree
+  bc7c1ad8d86fdc53bb9676e81169efbf3762fb2d is
+  identical to the reviewed head's tree.
+  Hosted CI on the head stands at nineteen
+  check runs at this read, the eighteen the
+  body named plus Trunk Merge Queue at
+  success, the literal gate at success on both
+  events and the Pages deploy the one designed
+  skip. The repair-record census stands
+  COMPLETE at nine, re-verified at this hand
+  on the base contract: FT-146, FT-195,
+  FT-202, FT-203, FT-240, FT-247, FT-290,
+  FT-297, and FT-328 are the whole of the
+  items headed "Repair record" in the
+  contract, and the census sentences of FT-337
+  and FT-346 stand in their closed forms.
+  FT-83 stands open, carried by name: the
+  repository description and the README lede
+  share the canonical line, "Every agent run,
+  from every harness, lands as one flight
+  tape: events, tool calls, diffs, spend,
+  timings, and the outcome, in a bundle any
+  tool can read back.", while Cargo.toml's
+  description field carries the third variant,
+  "Flight tapes for agent runs: validate,
+  convert, play back, compare, and screen
+  recorded sessions.", each verified at this
+  hand on the base tree; the description is
+  David's to set and storefront item 3 is not
+  passing on FT-83 alone. PR 89, the Grokbot
+  README pull request (branch
+  grokbot/flighttape/readme-editor-storefront,
+  head
+  28629fdb6a07f8eb6b93765452613e32c0233b30,
+  base main at 86276f67, three files at 86
+  additions and 160 deletions, body 1,545
+  characters), stands open and unmerged at
+  this read, staged for Main's merge route; it
+  is not this line's Trunk queue sibling, the
+  queue sibling was PR 90 above, and no queue
+  pull request of this line stands to close
+  for Round 58. PR 89 is Main's to land; this
+  lane does not touch it, its branch, or its
+  surface, and its own claim reserves the
+  rounds line to this seat. The fresh volume
+  seed for this round, 20280220, occurs zero
+  times in the base contract, and all
+  thirty-three used seeds stand present.
