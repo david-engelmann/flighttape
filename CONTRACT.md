@@ -16023,3 +16023,51 @@ held to the standard of the surface it feeds.
   tokens, no cache creation tokens, 748,500
   cache read tokens, 1,500 tool calls, and
   4,500 messages.
+
+- FT-351. The round's machinery stands in the
+  shape of Round 56's campaign runner, adapted
+  to this round's scratch, worktree, branch,
+  base, items, and seed by exact string pairs
+  on the first pass, no correction at this
+  lane's hand standing needed, its stages the
+  setup, the base gate, the calibration, the
+  digest and identity and validate depth
+  probes, the two batteries, the differential,
+  the volume, the golden, and the pin suite.
+  The lock course stands disclosed whole. At
+  this lane's probe of 2026-11-30T11:30:51Z no
+  process stood on the shared build slot's
+  lock file, sibling lanes standing at work
+  under their own lane locks; on the IP-130
+  precedent, in the exact course Rounds 53,
+  54, 55, and 56 banked under, and as this
+  round's charge directs, the campaign ran
+  under this lane's own lock from the start.
+  Campaign launch 1 seated at
+  2026-11-30T11:31:00Z under that lock, and
+  every stage banked on its first attempt, the
+  trail closing with all stages banked at
+  2026-11-30T12:09:04Z. One interruption
+  stands outside the campaign: the first
+  launch of the settlement push was cut by a
+  box service restart after the branch ref
+  stood created at the base and before its
+  commit, verified firsthand before the push
+  was repeated whole, as the lane's progress
+  record states. The closure gate stands in
+  this round's two-run construction. Run 1
+  executed whole on the first assembly of the
+  closure tree at the clean closure target
+  path, the assembly differing from the
+  worktree in exactly CONTRACT.md and
+  README.md, with this item carrying a
+  placeholder where the run's closing figure
+  stands; it closed at FAIL FLAG 0 with its
+  binary at md5
+  0d1044da1ea438b5b623364002cbd01b. This item
+  stands finalized with run 1's figure; the
+  tree stands re-assembled whole from the
+  final item texts, and run 2, the contracted
+  execution on the final tree, stands charged
+  to the pull request record, its figure
+  recorded there with its build path named.
