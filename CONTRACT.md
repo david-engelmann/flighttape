@@ -16088,3 +16088,437 @@ held to the standard of the surface it feeds.
   open by name into Round 58. The rounds line
   in README.md moves from 56 of 100 to 57 of
   100 in this commit alone.
+
+- FT-353. Round 58 opens by reading pull
+  request 86 whole. The pull request, titled
+  refine, flighttape Round 57, FT-347 to
+  FT-352, stood against main at
+  7feb4f6427d625dcc921a37c9ad4ed1f45e075c2 at
+  its opening and was squash-merged as
+  86276f67d4d5bc2c8e56c0caeafd23b5de7f9559 at
+  2026-11-30T14:07:50Z on the single parent
+  7feb4f6427d625dcc921a37c9ad4ed1f45e075c2,
+  its merge tree
+  4f59e83f4bd5dcd4602b5dbbd865402ada1e2cb1
+  standing identical to the reviewed head's
+  tree, and main standing at that squash as
+  this round's base. Its chain stands at five
+  server-side commits:
+  5f86fed6efaca13f3dedaf738ecd1928b99a86c8
+  (FT-347),
+  2614ddcca8f79fa86fa3ea26fcaf8dc97be74222
+  (FT-348),
+  c83ccebc28a70f7c732919419f6edac21149fb7b
+  (FT-349 to FT-350),
+  793e5199d7dd5b983a821ecad01efd1e8b4bfbd7
+  (FT-351), and
+  8d5a4905d12a1a82ad6c5eb5bd867c18f836dcbd
+  (FT-352, the closure) on tree
+  4f59e83f4bd5dcd4602b5dbbd865402ada1e2cb1,
+  the final contract standing at 677,010
+  bytes. Its body stands at 14,443 characters
+  in final form, the lane's body itself
+  standing at 14,034 with the release-notes
+  appendix preserved byte for byte at 409
+  characters from offset 14,034, the pair
+  summing to the body's length exactly, and
+  the owner's gate record standing as its own
+  comment this round rather than appended
+  after the appendix; the landing record
+  stands in Session 340's session record. The
+  census at this read stands at four issue
+  comments, one review, and one review
+  comment. The Trunk note, comment 7278585179,
+  stands at 113 characters in its merged form,
+  created 2026-11-30T12:32:38Z and last edited
+  at the merge, 2026-11-30T14:07:53Z; it stood
+  at 403 characters in its standing unmerged
+  form at the body's writing and at the gate
+  reads. The owner's gate record, comment
+  7280595759, stands at 1,496 characters,
+  created 2026-11-30T13:56:33Z, never edited.
+  The owner's enqueue, comment 7280597286,
+  stands at 12 characters, created
+  2026-11-30T13:56:37Z, never edited, standing
+  last created among the issue comments. The
+  bot's summary comment, 7278589720, stands
+  settled at its true final form of 8,498
+  characters, last edited
+  2026-11-30T12:53:03Z, the last edit standing
+  before the merge and the shell not edited at
+  or after the merge; it stood at 8,496
+  characters in the form in which the body's
+  author last read it, that form last edited
+  2026-11-30T12:35:30Z, and at 8,498 at the
+  axes' reads, at the owner's landing read,
+  and at this read, and Round 57's forward
+  charge stands discharged. Its walkthrough
+  states that the pull request adds the Round
+  57 record to CONTRACT.md, with the pull
+  request 84 review, gate, validation, volume,
+  and execution results, records FT-83 as
+  open, and updates the README count from 56
+  to 57; each statement stands accurate
+  against the record. Its change table carries
+  two summary rows, for the review and
+  validation evidence over CONTRACT.md and for
+  the round closure and count over CONTRACT.md
+  and README.md, and the rows stand as
+  summaries of the diff. Its change assessment
+  stands at effort 2, Simple, at about ten
+  minutes, change type Other, priority p3, its
+  assessment pinned to the closure head
+  8d5a4905d12a1a82ad6c5eb5bd867c18f836dcbd.
+  Its Merge Risk stands at Low up to 8d5a4, on
+  the ground that the change updates round
+  records and the round count in documentation
+  only, with no runtime impact, its text
+  noting that the closure text cites a gate
+  result that has not been posted on the pull
+  request yet and that it should be posted
+  before merge or the sentence reworded; that
+  note stands discharged by the full body
+  itself, which records run 2's result, the
+  final closure tree, and its build path in
+  full, and no ground stands against the
+  record, the grade standing as the bot's
+  judgment. Its pre-merge checks stand at four
+  passed, the Title check passed with its
+  full-details explanation, that the title
+  names the programme, the round number, and
+  the ticket range that the pull request
+  covers, that the changeset adds CONTRACT.md
+  for Round 57 and updates the README round
+  count from 56 to 57 of 100, and that the
+  title is specific enough for a teammate to
+  find the round though it does not say what
+  changed; that observation stands
+  dispositioned on the body with no action,
+  the title standing in this programme's
+  settled shape, the Linked Issues and Out of
+  Scope checks passed as skipped for no linked
+  issues in their explanations, and the
+  Description check passed as skipped with the
+  high-level summary enabled. Its finishing
+  touches stand as two unacted checkboxes, and
+  its Autofix checkbox stands unticked. The
+  shell carries no run details block of its
+  own in any form; the review stands as its
+  own object on the pull request, review
+  6112263501 in the COMMENTED state at 3,844
+  characters, submitted 2026-11-30T12:35:26Z
+  on the closure head, its body stating
+  actionable comments posted: 1, Run ID
+  87279947-cf6e-496e-8ef8-5d37b0091a11,
+  reviewing
+  7feb4f6427d625dcc921a37c9ad4ed1f45e075c2 to
+  8d5a4905d12a1a82ad6c5eb5bd867c18f836dcbd
+  over CONTRACT.md and README.md, files
+  selected two, the included allowance used
+  with zero remaining. The one review comment,
+  4739240935 on CONTRACT.md at 2,285
+  characters, a Minor on functional
+  correctness, reads the closure record as
+  claiming that the final-tree gate run 2
+  result and its build path stand recorded on
+  the pull request while the pull request body
+  stood a holding body stating that the full
+  body posts later, no pull request comment
+  then containing the run 2 result or build
+  path, and it offers two forms, to post the
+  run 2 result and build path on the pull
+  request before merge or to revise the
+  sentence so it states that the result is not
+  yet posted; it stands true at its read and
+  discharged by the full body itself in the
+  first of the two forms, the body recording
+  run 2's result, the final closure tree, and
+  its build path in full; FT-352 stands
+  unrewritten and no repair record stands
+  appended, and no addressed-in-commit line
+  stands appended to the comment at this read,
+  the discharge standing by the body rather
+  than by a commit. The appendix's two
+  Documentation bullets stand graded: the
+  Round 57 record added, including reported
+  review, validation, volume, execution, and
+  closure details, correct; the closed-round
+  count updated to 57 of 100 with FT-83
+  remaining open, correct. The continuous
+  integration runs stand all success on the
+  closure head
+  8d5a4905d12a1a82ad6c5eb5bd867c18f836dcbd,
+  the push runs 46419458666 and 46419458748,
+  the dynamic run 46419649011, and the
+  pull_request runs 46419653268, 46419653287,
+  and 46419653316; nineteen check runs stand
+  at this read, the eighteen the body names at
+  its writing and the Trunk Merge Queue run at
+  success standing after the enqueue, the
+  literal gate at success on both events, the
+  deploy run skipped as designed, and no
+  failure anywhere. The merge queue's pull
+  request 87, on branch
+  trunk-merge/pr-86/474e207b-9f71-4ba9-833f-54d899ab39d5,
+  stands closed unmerged inside the merge.
+  FT-83 stands verified at this read, the
+  repository description and the README lede
+  sharing the canonical line, Every agent run,
+  from every harness, lands as one flight
+  tape, and the Cargo.toml description
+  standing as the third variant, Flight tapes
+  for agent runs, untouched. The Round 57 gate
+  stands graded against the three reports on
+  disk under ft57-reviews. The spec axis
+  returned PASS with no findings at any grade,
+  its report standing at 13,779 bytes, its
+  family limbs counted from the lane's banked
+  logs in the standing form and stated plainly
+  in the report, the settlement, census,
+  closure digest, and rebase survival verified
+  at its own hand. The standards axis returned
+  APPROVE with no findings at Critical, Major,
+  or Minor, its report standing at 8,250
+  bytes, with one observation below severity.
+  The red team returned APPROVE with no
+  findings at any grade, its report standing
+  at 17,892 bytes, every limb executed at its
+  own hand with nothing untested, the volume
+  digest reproduced at seed 20280123 and the
+  closure gate run whole twice at FAIL FLAG 0
+  on its own extraction, the closing pair
+  standing equal. The observations below
+  severity stand across the axes as follows:
+  the standards axis notes that the body's
+  appendix sentence renders its offset without
+  a thousands separator, the pair itself
+  exact; the red team notes that the FT-77
+  cell's stderr carries a run-scoped thread
+  identifier, so it is not byte-stable across
+  runs by construction, the record carrying
+  the cell by refusal class with both runs
+  agreeing on the class, the standing
+  observation from Round 54. The gate stands
+  fully clean, and nothing stands charged
+  forward from the Round 57 gate beyond
+  FT-352's charges, which this round
+  discharges at this item and at FT-358. The
+  repair-record census stands as stated
+  complete at FT-347: the repair records
+  standing in the record are nine, FT-146,
+  FT-195, FT-202, FT-203, FT-240, FT-247,
+  FT-290, FT-297, and FT-328, each verified
+  again at this hand to head itself Repair
+  record in the contract text, the whole
+  contract de-wrapped and every one of its 352
+  items tested at its opening, no other item
+  standing so headed and no repair record
+  standing among FT-347 to FT-352. The
+  contract on main stands at 677,010 bytes and
+  the README on main at 57 of 100, the record
+  standing at FT-347 to FT-352. The fresh seed
+  20280206 stands verified absent from the
+  base contract with the thirty-two used seeds
+  standing present.
+
+- FT-354. The base gate re-executed whole on
+  the base tree
+  4f59e83f4bd5dcd4602b5dbbd865402ada1e2cb1,
+  assembled fresh through the API at this
+  lane's own target path, its 104 tracked
+  files verified blob for blob against the
+  tree before reliance. The build exits 0, and
+  the gate binary stands at md5
+  0a04bce4caa69e2a8c122dd838be548b at this
+  lane's target path, the figure build-path
+  scoped and stated so. The test suite passes
+  247 tests in the split of FT-220: library 7,
+  cli 22, compare 19, convert 34, digest_cli
+  5, identity 13, json 8, play 17, redaction
+  12, robustness 15, rollup 22, scale 3,
+  schema 5, screen 15, slice 24, timestamps 1,
+  validate 25, the binary's unit suite 0, and
+  doc tests 0. Clippy and fmt each exit 0, and
+  the codepoint scan over the tree reads zero
+  em dashes and zero en dashes. The depth
+  calibration re-ran on all three arms, the
+  digest of a tape holding 100 nested arrays
+  standing at
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  on the binary, the oracle's standard runner,
+  and the oracle's module runner alike. The
+  digest depth seams stand at their contracted
+  points. At wrap 0 the binary accepts a
+  session nested 997 deep and refuses 998, the
+  oracle's standard runner accepts 991 and
+  refuses 992, and the oracle's module runner
+  accepts 989 and refuses 990. At wrap 4 the
+  binary accepts 993 and refuses 994, the
+  standard runner accepts 987 and refuses 988,
+  and the module runner accepts 985 and
+  refuses 986. The identity family stands
+  byte-identical on all three arms through
+  nesting depth 989, the module runner's
+  refusal arriving at 990 and the standard
+  runner's at 997, where the binary prints
+  c8aea7c35b5ac54eed01b941. The refusal at
+  every seam carries the interpreter-limit
+  ground of FT-222 as qualified by FT-230.
+
+- FT-355. The validate family and the harness
+  family re-executed whole. The binary
+  validates a session nested 200,000 deep
+  without refusal, its validate probe standing
+  uncapped through 200,000 with no failures.
+  The oracle's validate seams stand at their
+  contracted points: at wrap 0 the standard
+  runner accepts 9,994 and refuses 9,995 and
+  the module runner accepts 9,991 and refuses
+  9,992; at wrap 4 the standard runner accepts
+  9,990 and refuses 9,991 and the module
+  runner accepts 9,987 and refuses 9,988. The
+  digest battery passes its 40 cells with no
+  failures, the key-order family and the float
+  family standing whole, the three spelling
+  variants each rendering one canonical
+  spelling, the non-finite value refused, and
+  the two lone-surrogate cells refused on the
+  text that cannot be encoded. The behaviour
+  battery passes its 14 cells with no
+  failures, the golden digest standing in its
+  convert and slice cells, the crafted tape
+  digesting to its pinned value, and the FT-77
+  cell again recording the binary's panic on a
+  non-UTF-8 argument value, the thread
+  standing unnamed with identifier 836093 in
+  this run. The differential stands at 117
+  cases with one divergence, at case 64, the
+  slice of the 600-deep session, and no file
+  divergences, the harness's own exit standing
+  at 1 measured directly at this lane's hand
+  on a verification re-run in the campaign's
+  own environment shape, the figures
+  reproducing exactly. The pin and oracle
+  verification family re-executed whole: the
+  pin tree at commit
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e
+  extracted fresh and verified blob for blob
+  at exactly 50 blobs with no mismatches, its
+  suite passing 241 tests over nineteen
+  targets with the pin tree's own library
+  standing at 3 tests and its screen suite at
+  13, the mechanical line printing eighteen
+  Running targets with the doc tests the
+  nineteenth at 0, and the pin gate binary
+  stands at md5
+  e51397aa67f9e4f5e525317ec2e0c735 at this
+  lane's pin target path, the figure
+  build-path scoped and stated so. The oracle
+  extraction at this lane's reference path
+  stands verified file for file against the
+  final Python tree
+  eca7b60dac2114ff026f8856fd19de05867d7304,
+  reachable only through the local clone's
+  object store per FT-133, its eleven
+  src/flighttape files standing matched with
+  no mismatches. The golden fixture stands
+  whole, the three arms' tapes byte-identical
+  at 1,663 bytes, each arm's digest printing
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3,
+  and the binary's verify of its tape against
+  that digest exiting 0. The mutation bite
+  stands exact: byte 17800 of the pin tree's
+  tests/convert.rs mutated from c to d, the
+  convert suite answering 33 passed and 1
+  failed with cargo exit 101, and the file
+  restored to blob
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+  The corpus guards stand counted at this
+  lane's own hand from the base tree's own
+  fixtures, the timestamp corpus at 371
+  nonempty lines and the number sweep at 6,284
+  nonempty lines, the pin tree's own copies
+  standing as they stand, its timestamp corpus
+  at 373 lines against the base copy's 371 and
+  its number sweep at 6,284 in both.
+
+- FT-356. The volume piece re-executed whole
+  at the fresh seed 20280206, verified absent
+  from the base contract at FT-353 with the
+  thirty-two used seeds standing present. The
+  corpus stands at its constant shape, 21,035
+  lines and 7,736,621 bytes across 27
+  sessions, its deepest nesting at 122 and its
+  widest object at 500 keys. The battery
+  passes 19 of 19 cells with no failures. The
+  long-haul digest stands at
+  371928913e02a412084b65c6e9b888a36fdb7dd06c9172bafc35982e2bcdfcda
+  at this seed, and the long-haul tape stands
+  at 7,500 events with its run totals standing
+  at 750,000 input tokens, 135,000 output
+  tokens, no cache creation tokens, 748,500
+  cache read tokens, 1,500 tool calls, and
+  4,500 messages.
+
+- FT-357. The round's machinery stands in the
+  shape of Round 57's campaign runner, adapted
+  to this round's scratch, worktree, branch,
+  base, items, and seed by exact string pairs
+  on the first pass, no correction at this
+  lane's hand standing needed, its stages the
+  setup, the base gate, the calibration, the
+  digest and identity and validate depth
+  probes, the two batteries, the differential,
+  the volume, the golden, and the pin suite.
+  The lock course stands disclosed whole. At
+  this lane's probe of 2026-11-30T14:37:45Z no
+  process stood on the shared build slot's
+  lock file, no holder standing on it and no
+  cargo or rustc process standing; on the
+  IP-130 precedent, in the exact course Rounds
+  53 to 57 banked under, and as this round's
+  charge directs, the campaign ran under this
+  lane's own lock from the start. Campaign
+  launch 1 seated at 2026-11-30T14:38:35Z
+  under that lock, and every stage banked on
+  its first attempt, the trail closing with
+  all stages banked at 2026-11-30T15:06:29Z.
+  No interruption stands against the round's
+  work: the settlement push completed whole on
+  its first launch, and no restart or quota
+  fault cut any stage, the campaign's stages
+  and the at-hand pieces standing as the
+  lane's progress record states them. The
+  closure gate stands in this round's two-run
+  construction. Run 1 executed whole on the
+  first assembly of the closure tree at the
+  clean closure target path, the assembly
+  differing from the worktree in exactly
+  CONTRACT.md and README.md, with this item
+  carrying a placeholder where the run's
+  closing figure stands; it closed at FAIL
+  FLAG 0 with its binary at md5
+  4e63ba4b43aa4aa93f86a8ae889eef4c. This item
+  stands finalized with run 1's figure; the
+  tree stands re-assembled whole from the
+  final item texts, and run 2, the contracted
+  execution on the final tree, stands charged
+  to the pull request record, its figure
+  recorded there with its build path named.
+
+- FT-358. The round closes. Round 58 stands
+  complete: the settlement of Round 57 at
+  FT-353, the base gate and the depth law at
+  FT-354, the validate and harness families at
+  FT-355, the volume at its fresh seed at
+  FT-356, and the machinery and the closure
+  gate's first run at FT-357. The record
+  stands at FT-353 to FT-358, this closure
+  record inside the span as its last item. The
+  closure gate's second run, the contracted
+  execution on the final closure tree at FAIL
+  FLAG 0, stands recorded on the pull request
+  with its build path named. FT-83 carries
+  open by name into Round 59. The rounds line
+  in README.md moves from 57 of 100 to 58 of
+  100 in this commit alone.
