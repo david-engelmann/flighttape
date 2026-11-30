@@ -16862,3 +16862,49 @@ held to the standard of the surface it feeds.
   open by name into Round 60. The rounds line
   in README.md moves from 58 of 100 to 59 of
   100 in this commit alone.
+
+- FT-365. Repair record, appended after the
+  round's closure and standing outside the
+  span FT-359 to FT-364, in answer to the spec
+  fidelity review's finding S-1 at the Round
+  59 gate. FT-359 closes its census passage by
+  stating that the census sentences of FT-337
+  and FT-346 stand in their closed forms.
+  Neither item carries a census sentence:
+  FT-337 is the validate and harness item and
+  contains no occurrence of census, and FT-346
+  is Round 56's closure item and contains
+  none. The census sentences of record stand
+  in FT-341, which carries the census
+  discussion and the prospective correction of
+  the FT-284 form and enumerates the nine, and
+  in FT-347, which states the repair-record
+  census as stated complete at FT-341 and
+  enumerates the nine again; FT-353 cites
+  FT-347 in the same form. The misattribution
+  stands verified at the gate by all three
+  axes at their own hands, the spec fidelity
+  review's finding S-1, the standards review,
+  and the red team's completion. The census
+  itself, its count of nine, and every
+  identifier in FT-359 verify exactly; only
+  the attribution of the census sentences'
+  homes is corrected here, and no figure,
+  total, or gate outcome turns on it. The
+  repair-record census stands at nine without
+  this record, FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, and FT-328,
+  and at ten with it, this record FT-365
+  standing as its tenth, named here as such.
+  FT-359 stands unrewritten. Nothing else in
+  the round changes: the closure gate, the
+  family figures, and the pull request body
+  stand as the axes read them on the closure
+  head
+  d8652bd88dcda1d31327e73e11deeb6f11e025d2,
+  the body's Verified block naming that head
+  as the reviewed head with this repair commit
+  standing after it, and the body's appendix
+  pair and its Step 0 account stand untouched
+  by this record. This record changes no code,
+  and the closure gate stands as contracted.
