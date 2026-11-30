@@ -16725,3 +16725,72 @@ held to the standard of the surface it feeds.
   lines; the pin commit's copies stand at 373
   and 6,284, the difference stated as it
   stands.
+
+- FT-361. Validate depth stands re-proven at
+  its seams: the binary validates tapes nested
+  to 200,000 events without refusal at every
+  probed depth, while the oracles refuse past
+  their interpreter limits exactly: at wrap 0
+  the standard oracle accepts 9,994 and
+  refuses 9,995 and the module oracle accepts
+  9,991 and refuses 9,992; at wrap 4 the
+  standard oracle accepts 9,990 and refuses
+  9,991 and the module oracle accepts 9,987
+  and refuses 9,988. The spelling and
+  conversion battery stands at 40 cells and 0
+  failures, and the screen and convert-dir
+  battery at 14 cells and 0 failures, the
+  FT-77 cell carried by its refusal class, its
+  thread identifier run-scoped (406537 in this
+  run) and stated so. The differential harness
+  stands at 117 cases with 1 divergence at
+  case 64 and 0 file divergences, its exit 1
+  measured directly. The pin suite stands at
+  241 tests passed and 0 failed over 19
+  targets (pin library 3, screen 13) at the
+  pinned flighttape tree
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e,
+  its 50 blobs assembled fresh through the API
+  and verified, the pin binary at md5
+  5807db073d24ca032fa80df7047c871e at the ft59
+  pin-target path. The mutation bite stands
+  exact: byte 17800 of the pin extraction's
+  tests/convert.rs mutated from c to d,
+  convert at 33 passed and 1 failed with exit
+  101, the file restored to blob
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+  The golden conversion stands whole by digest
+  alone: the 1,661-byte fixture converts to a
+  1,663-byte tape, byte-identical on all three
+  arms, digest
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  on every arm, verify exit 0. The oracle tree
+  eca7b60dac2114ff026f8856fd19de05867d7304
+  stands verified through the local clone's
+  object store alone, its eleven
+  src/flighttape files matching the extraction
+  at this lane's pyref path with zero
+  mismatches.
+
+- FT-362. Volume stands re-proven at the fresh
+  seed 20280220, verified absent from the base
+  contract before the run with all
+  thirty-three used seeds present. The
+  generated corpus stands at 21,035 lines and
+  7,736,621 bytes across 27 sessions, deepest
+  nesting 122 and widest object 500, in the
+  standing shape. The volume battery stands at
+  19 of 19 cells passing: convert, digest,
+  verify, validate, play, rollup, compare, and
+  slice over the long-haul tape, the digest
+  window, the day and tree convert-dir forms,
+  the deep-wide tape across four verbs, the
+  dirty tape across convert and both screen
+  forms, and screen over the long-haul tape.
+  The long-haul tape stands at 7,500 events
+  with totals of 750,000 input tokens, 135,000
+  output tokens, 0 cache creation tokens,
+  748,500 cache read tokens, 1,500 tool calls,
+  and 4,500 messages, its digest computed
+  fresh at this seed:
+  54e571a3331989ef84323a1629211a7499155cef124107fd5e1a77e020b94ed6.
