@@ -16459,3 +16459,49 @@ held to the standard of the surface it feeds.
   tokens, no cache creation tokens, 748,500
   cache read tokens, 1,500 tool calls, and
   4,500 messages.
+
+- FT-357. The round's machinery stands in the
+  shape of Round 57's campaign runner, adapted
+  to this round's scratch, worktree, branch,
+  base, items, and seed by exact string pairs
+  on the first pass, no correction at this
+  lane's hand standing needed, its stages the
+  setup, the base gate, the calibration, the
+  digest and identity and validate depth
+  probes, the two batteries, the differential,
+  the volume, the golden, and the pin suite.
+  The lock course stands disclosed whole. At
+  this lane's probe of 2026-11-30T14:37:45Z no
+  process stood on the shared build slot's
+  lock file, no holder standing on it and no
+  cargo or rustc process standing; on the
+  IP-130 precedent, in the exact course Rounds
+  53 to 57 banked under, and as this round's
+  charge directs, the campaign ran under this
+  lane's own lock from the start. Campaign
+  launch 1 seated at 2026-11-30T14:38:35Z
+  under that lock, and every stage banked on
+  its first attempt, the trail closing with
+  all stages banked at 2026-11-30T15:06:29Z.
+  No interruption stands against the round's
+  work: the settlement push completed whole on
+  its first launch, and no restart or quota
+  fault cut any stage, the campaign's stages
+  and the at-hand pieces standing as the
+  lane's progress record states them. The
+  closure gate stands in this round's two-run
+  construction. Run 1 executed whole on the
+  first assembly of the closure tree at the
+  clean closure target path, the assembly
+  differing from the worktree in exactly
+  CONTRACT.md and README.md, with this item
+  carrying a placeholder where the run's
+  closing figure stands; it closed at FAIL
+  FLAG 0 with its binary at md5
+  4e63ba4b43aa4aa93f86a8ae889eef4c. This item
+  stands finalized with run 1's figure; the
+  tree stands re-assembled whole from the
+  final item texts, and run 2, the contracted
+  execution on the final tree, stands charged
+  to the pull request record, its figure
+  recorded there with its build path named.
