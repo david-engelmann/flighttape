@@ -17210,3 +17210,59 @@ held to the standard of the surface it feeds.
   convert-dir runs (25 files), the deep-wide
   conversions, and the dirty screens all pass.
   Failures 0.
+
+- FT-370. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft60-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course was
+  attempted first under the standing order:
+  one create attempt for a per-repo
+  flighttape-build machine at
+  2026-12-01T00:59:17Z was refused outright at
+  the account's running cap (HTTP 400, "You
+  have too many codespaces running"), two
+  other seats' machines standing Available at
+  the attempt, and no other seat's machine was
+  stopped by this lane; a second bar stands
+  independently of the cap, nine of the
+  campaign's twelve stages executing against
+  the oracle tree eca7b60d, reachable only
+  through the local clone's object store
+  (FT-133) and not through the API or a fresh
+  clone, so no codespace could carry the
+  round's full gate as shaped in any case. The
+  campaign runner's first two launches
+  deadlocked against their own launcher: the
+  runner flocks the lane lock internally for
+  its heavy stages, and both launches wrapped
+  it in an outer flock on the same file, so
+  the first heavy stage waited on a lock its
+  own process tree already held; the first
+  launch was also killed by a runtime restart
+  at about 01:50Z before the deadlock was
+  diagnosed, the build-slot holders chased
+  during the wait being other lanes' genuine
+  work. The runner relaunched bare, its
+  internal flock the lock discipline, and
+  banked setup on attempt 0; the base gate
+  stage then failed its three attempts inside
+  a file-count quota fault wave, its cargo
+  test compile dying with "Disk quota exceeded
+  (os error 122)", and the lane pruned its own
+  landed rounds' spent target dirs (about
+  17,000 files) and relaunched into a drained
+  wave, the fourth launch banking the
+  remaining eleven stages on attempt 0 each by
+  2026-12-01T03:09:42Z, setup standing banked
+  from the third. The mutation bite was taken
+  at this lane's own hand under the same lock.
+  Closure gate run 1's first attempt died on
+  the same quota fault before its build (os
+  error 122 at its first directory creation);
+  the lane pruned the spent generated dirs of
+  its own landed muda scratches and the re-run
+  stands at FAIL FLAG 0 with the binary at md5
+  e19a86ece9e1b01a682f502d544f6c58 at that
+  path. Every figure in FT-367 to FT-369
+  traces to this campaign's banked logs.
