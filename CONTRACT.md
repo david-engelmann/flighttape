@@ -17266,3 +17266,40 @@ held to the standard of the surface it feeds.
   e19a86ece9e1b01a682f502d544f6c58 at that
   path. Every figure in FT-367 to FT-369
   traces to this campaign's banked logs.
+
+- FT-371. Round 60 closes. The record stands
+  at FT-366 to FT-371, the closure inside the
+  span as its last item, the contract standing
+  at 728,076 bytes in the closure head. The
+  closure removes the README rounds line in
+  this commit alone under the fleet ruling
+  (the DECISION notice of 2026-11-30, item 7:
+  rounds lines are internal programme
+  bookkeeping, not public copy, and the
+  counters live in the records from here); the
+  line stood as "Closed perfection rounds, 59
+  of 100. A round counts only when a full
+  cycle of work, audit, review, red team, and
+  approval has closed." and the README is
+  otherwise byte-identical to the base tree's.
+  One further instance of the same ledger
+  sentence stands in the book's introduction
+  (book/src/introduction.md) at 52 of 100,
+  stale since its last sync in the Round 52
+  era; it stands outside this closure's
+  charged change, which names the README, and
+  its removal follows the same ruling at the
+  book's next docs pass or the owner's
+  direction, flagged here and on the pull
+  request body for the owner. FT-83 stands
+  open and is carried into Round 61 by name:
+  the three description homes now carry three
+  different sentences (FT-366), and the
+  alignment is David's to set. The remaining
+  storefront items stand as the pull request
+  body states them, item 3 not passing on
+  FT-83 alone and item 10 not rendered. The
+  next round opens at FT-372 with the
+  settlement of this round's pull request, the
+  shell's true final form charged to it
+  expressly.
