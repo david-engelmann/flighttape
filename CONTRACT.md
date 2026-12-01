@@ -17642,3 +17642,49 @@ held to the standard of the surface it feeds.
   624be99d7d45d815c2658bac035e306d at that
   path. Every figure in FT-373 to FT-375
   traces to this campaign's banked logs.
+
+- FT-377. Round 61 closes. The record stands
+  at FT-372 to FT-377, the closure inside the
+  span as its last item, the contract standing
+  at 744,352 bytes in the closure head. The
+  closure discharges the docs charge in this
+  commit alone: the stale rounds line stands
+  removed from the book's introduction
+  (book/src/introduction.md) under the fleet
+  ruling (the DECISION notice of 2026-11-30,
+  item 7: rounds lines are internal programme
+  bookkeeping, not public copy, and the
+  counters live in the records from here). The
+  line stood at line 123 as its own line under
+  the Status heading, reading "Closed
+  perfection rounds, 52 of 100. A round counts
+  only when a full cycle of work, audit,
+  review, red team, and approval has closed.",
+  and it is removed with the blank line that
+  followed it, 135 bytes in all; the book file
+  stands at 6,051 bytes before the removal and
+  5,916 bytes after it, the resulting text
+  verified byte for byte, the Status section's
+  last line passing to the License heading
+  over one blank line. The README is not
+  touched by this round and stands
+  byte-identical to the base tree's. After
+  this closure no rounds sentence stands
+  anywhere in the repo's public text, verified
+  by a full scan of the closure tree: the
+  sentence's only standings in the tree are
+  inside this contract's own record items
+  (FT-371 quoting the landed README line, and
+  this item quoting the book line it removes),
+  and the contract is the programme's record,
+  not public copy. FT-83 stands open and is
+  carried into Round 62 by name: the three
+  description homes carry three different
+  sentences (FT-372), and the alignment is
+  David's to set. The remaining storefront
+  items stand as the pull request body states
+  them, item 3 not passing on FT-83 alone and
+  item 10 not rendered. The next round opens
+  at FT-378 with the settlement of this
+  round's pull request, the shell's true final
+  form charged to it expressly.
