@@ -16908,3 +16908,398 @@ held to the standard of the surface it feeds.
   pair and its Step 0 account stand untouched
   by this record. This record changes no code,
   and the closure gate stands as contracted.
+
+- FT-366. Settlement of Round 59. PR 91 is
+  read whole at this lane's hand: its body at
+  16,556 characters with the bot appendix
+  preserved byte for byte at offset 15,859
+  spanning 697, the pair summing exactly and
+  standing at the post-gate fixed point the
+  owner's gate record charged to this
+  settlement; the body's own appendix sentence
+  stands at its writing form, 443 chars from
+  offset 15859 summing to the body's
+  then-length of 16,302, the authored part
+  byte-identical through the bot's re-render.
+  Its census stands at four issue comments,
+  zero reviews, and zero review comments. The
+  Trunk note (comment 7288564769) was created
+  2026-11-30T18:55:10Z and stood at 403
+  characters in its open form; it reached its
+  final merged form at 113 characters, its
+  last edit 2026-12-01T00:39:33Z, three
+  seconds after the merge stamp. The review
+  shell (comment 7288568805) reaches its TRUE
+  FINAL FORM at this read: 10,890 characters,
+  created 2026-11-30T18:55:19Z and last edited
+  2026-11-30T21:29:18Z, before the merge and
+  unmoved since; it stood at 10,975 characters
+  at the body's writing and 10,977 at the
+  Round 59 lane's final read over the closure
+  head, and the repair push re-rendered it as
+  the bot's re-review of the repair commit
+  alone, the form in which it now stands. Its
+  walkthrough is accurate: the contract
+  records PR 88's disposition, Round 58
+  verification and campaign results, and Round
+  59 closure, and the README updates the
+  completed-round count from 58 to 59 of 100.
+  Its change assessment stands at effort 2
+  (Simple), about 10 minutes, Change: Other,
+  priority p3, pinned to the repair head
+  fb53c5e0. Its Merge Risk stands Minimal up
+  to fb53c, coverage source and covered commit
+  both fb53c5e0 at kind reviewed, its one
+  sentence observing that the change updates
+  project documentation to record Round 59
+  closure and raises the README
+  completed-round count from 58 to 59 and does
+  not change runtime behavior, so merge risk
+  is minimal. Its Title check passes, its full
+  explanation stating that the title names the
+  round and the ticket range of the change,
+  that the changeset adds Round 58 settlement
+  and Round 59 results to CONTRACT.md (+386
+  lines) and bumps the README's
+  completed-round count from 58 to 59 (+1/-1),
+  that the title does not name the README
+  update or the ledger content explicitly, and
+  that it is related to the main change, so
+  the check passes. Its pre-merge checks stand
+  at four passed: Title check, Description
+  Check (skipped, CodeRabbit's high-level
+  summary is enabled), Linked Issues check
+  (skipped, no linked issues found), and Out
+  of Scope Changes check (skipped, no linked
+  issues found). Its Finishing Touches carry
+  the two unacted Generate unit tests
+  checkboxes and the unticked Autofix
+  checkbox. Its Recent review info stands at
+  Run ID 26c8d683-2e67-45ed-8e65-66005744870f,
+  reviewing the files that changed between the
+  closure head d8652bd8 and the repair head
+  fb53c5e0, files selected for processing one
+  (CONTRACT.md), the included allowance used
+  with none remaining after it. It generated
+  no actionable comments in its own words, and
+  no review object and no review comments
+  stand on the pull request; no "Addressed in
+  commit" line stands anywhere on PR 91. The
+  owner's gate record (comment 7292883855)
+  stands at 2,604 characters, created
+  2026-11-30T21:46:43Z and never edited: gate
+  FULLY CLEAN on the repair head
+  fb53c5e02a220523adba7df760ea22321da4b309
+  (tree
+  cf455206b75f4c611a5e59bf4624d60818583c71,
+  CONTRACT.md at 711,470 bytes), spec fidelity
+  REPAIR (report 14,673 bytes) on one Minor,
+  S-1: FT-359's census sentence cites the
+  census sentences of record as standing in
+  FT-337 and FT-346, where they stand in
+  FT-341 and FT-347; the census itself
+  verified exactly at nine and only the
+  attribution was wrong. The Minor stands
+  discharged whole by the appended repair
+  record FT-365, the repair census at nine
+  without it and ten with it, FT-359
+  unrewritten, and the spec delta review
+  PASSes the discharge (8,562 bytes, no new
+  finding). Standards APPROVE (13,794 bytes,
+  no findings) and its delta review APPROVE
+  (8,827 bytes, no findings). Red team APPROVE
+  across two seatings (report 9,627 bytes
+  beside the completion corroboration at
+  17,104 bytes, every limb executed at its own
+  hand, the volume re-run whole at seed
+  20280220 reproducing the long-haul digest
+  exactly, the closure gate re-executed whole
+  on the head tree, the pin and golden whole,
+  and S-1 confirmed independently). Hosted CI
+  at the gate record stood at 17 check runs
+  with one macOS gate leg still queued and
+  nothing failed, the enqueue charged to
+  follow that leg's completion. The enqueue
+  (comment 7296429831) stands at 12
+  characters, "/trunk merge", created
+  2026-12-01T00:31:19Z, the last created of
+  the census, and never edited. The queue pull
+  request (PR 92, branch
+  trunk-merge/pr-91/731fe946-3d24-4799-9a7d-e6c730e69f4b)
+  stands closed and unmerged. PR 91 merged
+  2026-12-01T00:39:30Z as
+  357eae8593bc29c168c571932775208211194b24
+  with the single parent
+  b217b6f71bd22ddf96c9624d2a34627019f4454a;
+  its merge tree
+  796416e8b467b171767d54070f215b034b37cfc3
+  carries the CONTRACT blob
+  338be99ebeb3917b1c2a211f8c66c66d7ce83c7c
+  identical to the repair head's blob at
+  711,470 bytes, and its README blob
+  2d05d9fedc6d38d11c3e3f52cc0d99144ad16f45 at
+  12,482 bytes byte-identical to PR 89's
+  storefront README except exactly one line,
+  the rounds line, which reads 59 of 100 in
+  the merge tree against 57 of 100 in PR 89's
+  own text; no part of the storefront rewrite
+  was lost and the counter stands true. Hosted
+  CI on the head stands at nineteen check runs
+  at this read, the eighteen the owner's final
+  read named plus Trunk Merge Queue at
+  success, the literal gate at success on both
+  events and the Pages deploy the one designed
+  skip. The repair-record census stands at
+  ten, re-verified at this hand on the base
+  contract: FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328, and
+  FT-365 are the whole of the items headed
+  "Repair record" in the contract, FT-365
+  appended after Round 59's closure and
+  standing outside its span FT-359 to FT-364,
+  FT-359 and FT-364 unrewritten. PR 89, the
+  Grokbot README pull request (branch
+  grokbot/flighttape/readme-editor-storefront,
+  head
+  28629fdb6a07f8eb6b93765452613e32c0233b30,
+  three files at 86 additions and 160
+  deletions, body 1,545 characters), merged on
+  Main's route 2026-11-30T18:43:42Z as the
+  merge commit
+  b217b6f71bd22ddf96c9624d2a34627019f4454a
+  (parents
+  39db92a69a144066bb6fec97a44e3b799e87044b and
+  28629fdb, tree
+  683591d36b0477def481a33b64573a75eb475da6),
+  after Round 59's branch was cut and before
+  its landing; it is not this line's Trunk
+  queue sibling, the queue sibling was PR 92
+  above, and its landing is the base over
+  which PR 91 composed. Its landing replaced
+  the README whole, and FT-83's divergence now
+  stands across all three description homes,
+  each verified at this hand on the base tree:
+  the repository description carries the
+  canonical line, "Every agent run, from every
+  harness, lands as one flight tape: events,
+  tool calls, diffs, spend, timings, and the
+  outcome, in a bundle any tool can read
+  back."; the storefront README's lede carries
+  its own sentence, "Flighttape converts the
+  session file of a finished agent run into
+  one tape, a JSON bundle of the run's events,
+  tool calls, token spend, timings, and
+  outcome, pinned by a SHA-256 digest that any
+  later reader can check."; and Cargo.toml's
+  description field carries the third variant,
+  "Flight tapes for agent runs: validate,
+  convert, play back, compare, and screen
+  recorded sessions." FT-83 stands open,
+  carried by name; the descriptions are
+  David's to set and storefront item 3 is not
+  passing on FT-83 alone. The fresh volume
+  seed for this round, 20280305, occurs zero
+  times in the base contract, and all
+  thirty-four used seeds stand present.
+
+- FT-367. Base gate and depth law on the Round
+  59 merge tree
+  796416e8b467b171767d54070f215b034b37cfc3,
+  assembled fresh through the API and verified
+  blob for blob (103 blobs). The base gate
+  stands green whole: cargo build exit 0 with
+  the binary at md5
+  db7ca4771bc99289523353ba7933f43e at the
+  round's own target path, 247 cargo tests
+  passing with 0 failed in the FT-220 split
+  (library 7, cli 22, compare 19, convert 34,
+  digest_cli 5, identity 13, json 8, play 17,
+  redaction 12, robustness 15, rollup 22,
+  scale 3, schema 5, screen 15, slice 24,
+  timestamps 1, validate 25, binary unit tests
+  0, doc tests 0), clippy under -D warnings
+  exit 0, fmt check exit 0, and the codepoint
+  scan over the tree at U+2014 0 and U+2013 0.
+  Calibration holds: the 100-event digest is
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  on all three arms (the shipped binary, the
+  standard runner, and the module route), the
+  arms identical at 1, 10, and 100 events. The
+  digest depth seams hold at wrap 0: the
+  binary accepts 997 and refuses 998, the
+  standard runner accepts 991 and refuses 992,
+  the module route accepts 989 and refuses
+  990; at wrap 4 the seams shift by exactly
+  the wrap: binary 993 and 994, standard 987
+  and 988, module 985 and 986. The identity
+  walk holds: all three arms byte-identical
+  through n=989, the binary printing
+  c8aea7c35b5ac54eed01b941 at the 997 seam
+  where both oracle arms refuse. The corpus
+  guards stand at 371 nonempty timestamp lines
+  and 6,284 number-sweep lines, counted from
+  the base tree's own fixtures.
+
+- FT-368. Validate seams and harnesses. The
+  shipped binary validates tapes at every
+  probed depth through 200,000 events with no
+  failure at any point; the oracle's validate
+  seams stand at wrap 0 with the standard
+  runner accepting 9,994 and refusing 9,995
+  and the module route accepting 9,991 and
+  refusing 9,992, and at wrap 4 with the
+  standard runner accepting 9,990 and refusing
+  9,991 and the module route accepting 9,987
+  and refusing 9,988. The digest battery
+  stands at 40 cells with 0 failures and the
+  command battery at 14 cells with 0 failures,
+  the FT-77 cell carried by refusal class with
+  a run-scoped thread identifier stated so
+  (this run's identifier 484933). The
+  differential stands at 117 cases with 1
+  divergence at case 64 and 0 file
+  divergences, harness exit 1 measured
+  directly at this lane's hand on a full
+  re-run with the identical accounting line.
+  The pin suite stands at 241 passed and 0
+  failed over 19 targets at the pinned tree
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e
+  (the suite's own summary counts 18 targets,
+  the Doc-tests section at zero tests standing
+  as the nineteenth line of its cargo log, the
+  same shape as Round 59's own log; the pin
+  tree's own library unittests are 3, not the
+  base tree's 7, per FT-290). The mutation
+  bite stands: one byte at offset 17800 of the
+  pin extraction's tests/convert.rs flipped
+  from c to d and verified landed by
+  re-reading the file, cargo test on the
+  convert target at 33 passed and 1 failed
+  with exit 101, and the file restored byte
+  for byte to its pin blob
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+  The golden stands by digest alone: the
+  golden fixture of 1,661 bytes converts to a
+  tape of 1,663 bytes byte-identical on all
+  three arms, digesting to
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  with verify exit 0. The oracle final Python
+  tree
+  eca7b60dac2114ff026f8856fd19de05867d7304
+  stands verified through the local clone's
+  object store alone, its eleven
+  src/flighttape files matching the working
+  extraction with zero mismatches.
+
+- FT-369. Volume at the fresh seed 20280305.
+  The generated corpus stands at 21,035 lines
+  and 7,736,621 bytes across 27 sessions, the
+  deepest nesting 122 and the widest object
+  500, the same shape as Round 59's corpus at
+  its own seed. All nineteen volume cells
+  pass: the long-haul session of 7,500 events
+  converts, digests, verifies, validates,
+  plays, rolls up, compares against itself,
+  and slices clean, its run totals at 750,000
+  input tokens, 135,000 output tokens, 0 cache
+  creation tokens, 748,500 cache read tokens,
+  1,500 tool calls, and 4,500 messages, its
+  tape digest
+  fb77f3eb306a38ed0b93566a36ce49ea8781a51b49cf8945c39278b0677824b8;
+  the digest window, the day and tree
+  convert-dir runs (25 files), the deep-wide
+  conversions, and the dirty screens all pass.
+  Failures 0.
+
+- FT-370. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft60-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course was
+  attempted first under the standing order:
+  one create attempt for a per-repo
+  flighttape-build machine at
+  2026-12-01T00:59:17Z was refused outright at
+  the account's running cap (HTTP 400, "You
+  have too many codespaces running"), two
+  other seats' machines standing Available at
+  the attempt, and no other seat's machine was
+  stopped by this lane; a second bar stands
+  independently of the cap, nine of the
+  campaign's twelve stages executing against
+  the oracle tree eca7b60d, reachable only
+  through the local clone's object store
+  (FT-133) and not through the API or a fresh
+  clone, so no codespace could carry the
+  round's full gate as shaped in any case. The
+  campaign runner's first two launches
+  deadlocked against their own launcher: the
+  runner flocks the lane lock internally for
+  its heavy stages, and both launches wrapped
+  it in an outer flock on the same file, so
+  the first heavy stage waited on a lock its
+  own process tree already held; the first
+  launch was also killed by a runtime restart
+  at about 01:50Z before the deadlock was
+  diagnosed, the build-slot holders chased
+  during the wait being other lanes' genuine
+  work. The runner relaunched bare, its
+  internal flock the lock discipline, and
+  banked setup on attempt 0; the base gate
+  stage then failed its three attempts inside
+  a file-count quota fault wave, its cargo
+  test compile dying with "Disk quota exceeded
+  (os error 122)", and the lane pruned its own
+  landed rounds' spent target dirs (about
+  17,000 files) and relaunched into a drained
+  wave, the fourth launch banking the
+  remaining eleven stages on attempt 0 each by
+  2026-12-01T03:09:42Z, setup standing banked
+  from the third. The mutation bite was taken
+  at this lane's own hand under the same lock.
+  Closure gate run 1's first attempt died on
+  the same quota fault before its build (os
+  error 122 at its first directory creation);
+  the lane pruned the spent generated dirs of
+  its own landed muda scratches and the re-run
+  stands at FAIL FLAG 0 with the binary at md5
+  e19a86ece9e1b01a682f502d544f6c58 at that
+  path. Every figure in FT-367 to FT-369
+  traces to this campaign's banked logs.
+
+- FT-371. Round 60 closes. The record stands
+  at FT-366 to FT-371, the closure inside the
+  span as its last item, the contract standing
+  at 728,076 bytes in the closure head. The
+  closure removes the README rounds line in
+  this commit alone under the fleet ruling
+  (the DECISION notice of 2026-11-30, item 7:
+  rounds lines are internal programme
+  bookkeeping, not public copy, and the
+  counters live in the records from here); the
+  line stood as "Closed perfection rounds, 59
+  of 100. A round counts only when a full
+  cycle of work, audit, review, red team, and
+  approval has closed." and the README is
+  otherwise byte-identical to the base tree's.
+  One further instance of the same ledger
+  sentence stands in the book's introduction
+  (book/src/introduction.md) at 52 of 100,
+  stale since its last sync in the Round 52
+  era; it stands outside this closure's
+  charged change, which names the README, and
+  its removal follows the same ruling at the
+  book's next docs pass or the owner's
+  direction, flagged here and on the pull
+  request body for the owner. FT-83 stands
+  open and is carried into Round 61 by name:
+  the three description homes now carry three
+  different sentences (FT-366), and the
+  alignment is David's to set. The remaining
+  storefront items stand as the pull request
+  body states them, item 3 not passing on
+  FT-83 alone and item 10 not rendered. The
+  next round opens at FT-372 with the
+  settlement of this round's pull request, the
+  shell's true final form charged to it
+  expressly.
