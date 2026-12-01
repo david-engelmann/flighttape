@@ -17586,3 +17586,59 @@ held to the standard of the surface it feeds.
   convert-dir runs (25 files), the deep-wide
   conversions, and the dirty screens all pass.
   Failures 0.
+
+- FT-376. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft61-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course was
+  attempted first under the standing order:
+  one create attempt for a per-repo
+  flighttape-build machine at
+  2026-12-01T06:19:59Z was refused outright at
+  the account's running cap (HTTP 400, "You
+  have too many codespaces running"), no
+  machine of this repo's stood in the account
+  to restart, and no other seat's machine was
+  stopped by this lane; a second bar stands
+  independently of the cap, nine of the
+  campaign's twelve stages executing against
+  the oracle tree eca7b60d, reachable only
+  through the local clone's object store
+  (FT-133) and not through the API or a fresh
+  clone, so no codespace could carry the
+  round's full gate as shaped in any case. The
+  campaign runner launched bare at
+  2026-12-01T06:20:36Z, the Round 60 deadlock
+  lesson applied (no outer flock on the file
+  the runner flocks internally for its heavy
+  stages), and banked all twelve stages by
+  2026-12-01T07:12:56Z, eleven on attempt 0;
+  the differential stage's first attempt
+  failed with exit 120, a faulted stdout flush
+  the harness wrapper passes through as
+  failure, and the stage re-ran whole and
+  banked on attempt 1 inside the three-attempt
+  bound. A runtime restart later interrupted
+  this lane's first direct differential re-run
+  before it wrote any output; nothing banked
+  was lost, no process survived, and the
+  re-run was taken again whole at this lane's
+  hand, the harness exit 1 measured directly
+  on it. The machinery adaptation from the
+  Round 60 lane carried one miss, caught at
+  this lane's own hand before any push: a
+  rename pair for the closure step's step key
+  did not match the chain script's standing
+  form, so the closure condition stood
+  unadapted until a named hand edit replaced
+  the whole closure block under the [377]
+  step, the book change in place of the landed
+  README course, verified by re-reading the
+  file. The mutation bite was taken at this
+  lane's own hand under the same lock after
+  the campaign finished. Closure gate run 1
+  stands at FAIL FLAG 0 with the binary at md5
+  624be99d7d45d815c2658bac035e306d at that
+  path. Every figure in FT-373 to FT-375
+  traces to this campaign's banked logs.
