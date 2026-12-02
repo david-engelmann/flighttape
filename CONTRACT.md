@@ -18072,3 +18072,41 @@ held to the standard of the surface it feeds.
   1fa2c886edee2dca9723c6cdcb0178fe at that
   path. Every figure in FT-379 to FT-381
   traces to this campaign's banked logs.
+
+- FT-383. Round 62 closes. The record stands
+  at FT-378 to FT-383, the closure inside the
+  span as its last item, the contract standing
+  at 762,218 bytes in the closure head. No
+  file but CONTRACT.md is touched by this
+  round: no docs charge stood, Round 60's
+  closure having removed the README's rounds
+  line and Round 61's the book introduction's,
+  and a full scan of the closure tree confirms
+  that no rounds sentence stands anywhere in
+  the repo's public text, the sentence's only
+  standings in the tree being inside this
+  contract's own record items, and the
+  contract is the programme's record, not
+  public copy. The closure gate stands in the
+  two-run construction on the closure tree
+  itself: run 1, on the first assembly at
+  target-closure-v1, closed at FAIL FLAG 0
+  with the binary at md5
+  1fa2c886edee2dca9723c6cdcb0178fe; run 2
+  executes on the final tree at
+  target-closure-final from the same
+  closure-tree source path with only the
+  target path differing, its outcome standing
+  on the pull request body and charged to
+  Round 63's settlement expressly. FT-83
+  stands open and is carried into Round 63 by
+  name: the three description homes carry
+  three different sentences (FT-378), and the
+  alignment is David's to set. The remaining
+  storefront items stand as the pull request
+  body states them, item 3 not passing on
+  FT-83 alone and item 10 not rendered. The
+  next round opens at FT-384 with the
+  settlement of this round's pull request, the
+  shell's true final form charged to it
+  expressly.
