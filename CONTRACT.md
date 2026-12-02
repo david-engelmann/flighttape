@@ -18011,3 +18011,64 @@ held to the standard of the surface it feeds.
   convert-dir runs (25 files), the deep-wide
   conversions, and the dirty screens all pass.
   Failures 0.
+
+- FT-382. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft62-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course stands
+  closed account-wide on billing, starts
+  refused with HTTP 402 since 2026-12-01, so
+  no codespace attempt was spent this round
+  and the local course is the course of
+  record; a second bar stands independently of
+  the billing block, nine of the campaign's
+  twelve stages executing against the oracle
+  tree eca7b60d, reachable only through the
+  local clone's object store (FT-133) and not
+  through the API or a fresh clone, so no
+  codespace could carry the round's full gate
+  as shaped in any case. The campaign runner
+  launched bare at 2026-12-02T08:32:25Z, the
+  Round 60 deadlock lesson applied (no outer
+  flock on the file the runner flocks
+  internally for its heavy stages), and banked
+  the setup stage on attempt 0. The base
+  gate's first run then died inside its build
+  on the box's write fault, cargo unable to
+  write a dependency object (build exit 101,
+  with fmt and the codepoint scan clean in the
+  same run); its second attempt expired unrun
+  after 3000 seconds without a sustained write
+  window, a full fault wave standing on the
+  box (every fresh-file write probe at this
+  lane's own hand refused in the same hours
+  while file-tool writes landed); and a
+  runtime restart killed the runner itself
+  during the third attempt's probe, no stage
+  running. The runner stands relaunched bare
+  at 2026-12-02T09:48:18Z under its own
+  design, the banked setup stage skipping on
+  entry, and the relaunched campaign banked
+  all twelve stages by 2026-12-02T10:22:20Z,
+  every stage on attempt 0. The machinery
+  adaptation from the Round 61 lane carried
+  one miss, caught at this lane's own hand
+  before any push: the adapter's step-key
+  pairs named the chain builder's
+  closure-condition form and adapted the
+  condition, while the step list's keys stand
+  in the parenthesized form and stood
+  unadapted until a named hand edit renumbered
+  the whole step block, verified by re-reading
+  the file, the same miss class the Rounds 60
+  and 61 lanes caught in the same place. The
+  mutation bite was taken at this lane's own
+  hand under the same lock after the campaign
+  finished, and the differential's harness
+  exit was measured directly at this lane's
+  hand on a full re-run. Closure gate run 1
+  stands at FAIL FLAG 0 with the binary at md5
+  1fa2c886edee2dca9723c6cdcb0178fe at that
+  path. Every figure in FT-379 to FT-381
+  traces to this campaign's banked logs.
