@@ -18423,3 +18423,48 @@ held to the standard of the surface it feeds.
   tree convert-dir runs (25 files), the
   deep-wide conversions, and the dirty screens
   all pass. Failures 0.
+
+- FT-388. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft63-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course stands
+  closed account-wide on billing, starts
+  refused with HTTP 402 since 2026-12-01, so
+  no codespace attempt was spent this round
+  and the local course is the course of
+  record; a second bar stands independently of
+  the billing block, nine of the campaign's
+  twelve stages executing against the oracle
+  tree eca7b60d, reachable only through the
+  local clone's object store (FT-133) and not
+  through the API or a fresh clone, so no
+  codespace could carry the round's full gate
+  as shaped in any case. The campaign runner
+  launched bare at 2026-12-02T15:57:44Z, the
+  Round 60 deadlock lesson applied (no outer
+  flock on the file the runner flocks
+  internally for its heavy stages), and banked
+  all twelve stages on attempt 0 of the single
+  launch by 2026-12-02T16:35:45Z, no stage
+  retrying and no counted figure resting on a
+  faulted, expired, or restart-killed run. The
+  machinery adaptation from the Round 62 lane
+  ran by exact string pairs, 26 files, each
+  verified free of stale markers, the
+  application programming interface helper
+  copied verbatim; the chain builder's step
+  list was re-read whole after adaptation and
+  verified renumbered to this round's items,
+  the miss class the Rounds 60 to 62 lanes
+  caught in that place checked expressly at
+  this lane's own hand and not present. The
+  mutation bite was taken at this lane's own
+  hand under a caller-held flock after the
+  campaign finished, and the differential's
+  harness exit was measured directly at this
+  lane's hand on a full re-run. Closure gate
+  run 1 stands at FAIL FLAG 0 with the binary
+  at md5 b4846dd147e98629799ed5be848eaa3c at
+  that path. Every figure in FT-385 to FT-387
+  traces to this campaign's banked logs.
