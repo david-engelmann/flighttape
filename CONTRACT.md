@@ -17688,3 +17688,217 @@ held to the standard of the surface it feeds.
   at FT-378 with the settlement of this
   round's pull request, the shell's true final
   form charged to it expressly.
+
+- FT-378. Settlement of Round 61. PR 95 is
+  read whole at this lane's hand: its body at
+  19,487 characters with the bot appendix
+  preserved byte for byte at offset 18,928
+  spanning 559, the pair summing exactly and
+  standing at the post-gate fixed point the
+  owner's gate record charged to this
+  settlement; the body's own appendix sentence
+  stands at the same figures (559 chars from
+  offset 18928), the body having been posted
+  in one patch and read back byte-identical
+  with no repair push after it. Its census
+  stands at four issue comments, zero reviews,
+  and zero review comments. The Trunk note
+  (comment 7305785638) was created
+  2026-12-01T08:47:20Z and reached its final
+  merged form at 113 characters, its last edit
+  2026-12-02T05:15:46Z, five seconds after the
+  merge stamp. The review shell (comment
+  7305790100) reaches its TRUE FINAL FORM at
+  this read: 11,656 characters, created
+  2026-12-01T08:47:32Z and last edited
+  2026-12-01T08:59:26Z, before the merge and
+  unmoved since; it stood at 11,654 characters
+  at the body's writing and reached 11,656 at
+  the Round 61 lane's final read after the
+  bot's re-render on the body patch, the form
+  in which it now stands. Its walkthrough is
+  accurate: the pull request adds the Round 60
+  settlement, gate, validation, volume, and
+  execution records to CONTRACT.md, records
+  Round 61 closure, and removes the stale
+  rounds-count sentence from
+  book/src/introduction.md. Its change
+  assessment stands at effort 2 (Simple),
+  about 10 minutes, Change: Other, priority
+  p3, pinned to the closure head 3b909c14. Its
+  Merge Risk stands Minimal up to 3b909,
+  coverage source and covered commit both
+  3b909c14 at kind reviewed, its one sentence
+  observing that the pull request only updates
+  project records and removes an outdated
+  sentence from the book introduction, that it
+  has no runtime impact, and that no
+  merge-blocking risk is evident. Its Title
+  check passes, its full explanation stating
+  that the title names the round and the
+  ticket range the changeset covers, that the
+  title is specific but does not say what the
+  change does, the diff itself being a
+  documentation update that removes one stale
+  sentence from book/src/introduction.md, and
+  that the title is therefore partially
+  related and the check passing. Its pre-merge
+  checks stand at four passed: Title check,
+  Description Check (skipped, CodeRabbit's
+  high-level summary is enabled), Linked
+  Issues check (skipped, no linked issues
+  found), and Out of Scope Changes check
+  (skipped, no linked issues found). Its
+  Finishing Touches carry the two unacted
+  Generate unit tests checkboxes and the
+  unticked Autofix checkbox. Its Recent review
+  info stands at Run ID
+  78062f33-681b-492d-873f-24a2051d73b6, review
+  profile CHILL, reviewing the files that
+  changed between the base 10f86a49 and the
+  closure head 3b909c14, files selected for
+  processing two (CONTRACT.md and
+  book/src/introduction.md),
+  book/src/introduction.md standing as the one
+  file with no reviewable changes, the
+  included allowance used with none remaining
+  after it. It generated no actionable
+  comments in its own words, and no review
+  object and no review comments stand on the
+  pull request; no "Addressed in commit" line
+  stands anywhere on PR 95. The owner's gate
+  record (comment 7335597068) stands at 2,237
+  characters, created 2026-12-02T05:07:04Z and
+  never edited: gate CLEAN on the closure head
+  3b909c14e763765b08e31a1c62222009181e6808
+  (tree
+  8e738287d6fb9a98f2e9887287dc40029c4c8f5f,
+  CONTRACT.md at 744,352 bytes), spec fidelity
+  PASS (report 11,687 bytes, no findings),
+  standards APPROVE (11,027 bytes, one Minor
+  owing no repair and not holding the gate,
+  S-1, the closure gate's two-run outcome
+  standing incompletely in the contract
+  record, its figures charged to this
+  settlement and carried into the contract
+  below), red team APPROVE (11,785 bytes, no
+  findings at any grade, every limb executed
+  at its own hand on assemblies staged fresh
+  through the API and verified blob for blob,
+  its report recovered from its banked file
+  after its seating's completion handoff was
+  lost in a service compaction, the loss and
+  the recovery disclosed on the gate record
+  itself). Hosted CI at the gate record stood
+  at 18 check runs, 17 success and 1 skipped.
+  The enqueue (comment 7335597805) stands at
+  12 characters, "/trunk merge", created
+  2026-12-02T05:07:07Z, the last created of
+  the census, and never edited. The queue pull
+  request (PR 96, branch
+  trunk-merge/pr-95/50f20f34-f636-4ee0-b51c-7eaa1aeeecd6)
+  stands closed and unmerged. PR 95 merged
+  2026-12-02T05:15:41Z as
+  f147fb57eb916a9cd328d3ec17fe751df368acdf
+  with the single parent
+  10f86a4925d0a502511834137ff132074a9f00ed;
+  its merge tree
+  8e738287d6fb9a98f2e9887287dc40029c4c8f5f is
+  identical to the reviewed closure head's
+  tree, carrying the CONTRACT blob
+  059acde110f9620b06cbd0617637db915f62d89c at
+  744,352 bytes, the book blob
+  ffd83e9ede5cbc0431352cee0ea78b400d3f234f at
+  5,916 bytes with the rounds line removed by
+  the closure commit alone, and the README
+  blob
+  96f02518c0d618223b7f6dd7a7b88facaf8af324 at
+  12,347 bytes untouched by the round. Hosted
+  CI on the head stands at nineteen check runs
+  at this read, eighteen at success and the
+  Pages deploy the one designed skip, the
+  literal gate at success on both events and
+  Trunk Merge Queue at success among them. The
+  Round 61 closure gate's two-run outcome,
+  charged to this settlement by the standards
+  axis's Minor S-1, stands as follows at this
+  lane's firsthand read of the Round 61 lane's
+  own records, its attempts ledger, its
+  progress record, and both run logs agreeing:
+  the gate ran in the two-run construction on
+  the closure tree itself, run 1 on the first
+  assembly at target-closure-v1 and run 2 on
+  the final tree at target-closure-final, both
+  runs from the same closure-tree source path
+  with only the target path differing. Run 1
+  closed at FAIL FLAG 0 with the binary at md5
+  624be99d7d45d815c2658bac035e306d. Run 2
+  closed at FAIL FLAG 0 on its third attempt
+  inside the bound, its binary at the same md5
+  624be99d7d45d815c2658bac035e306d at the
+  target-closure-final path, the closing pair
+  equal. Its attempt history stands disclosed
+  whole in the Round 61 lane's ledger: attempt
+  1 died on the file-count quota fault inside
+  its build (os error 122 at the generic-array
+  dependency write, FAIL FLAG 1), cured by
+  pruning that lane's own spent target
+  directories of its line's landed rounds;
+  attempt 2 built the fresh final extraction
+  under a source-path error at that lane's own
+  hand, its binary standing apart at
+  904471b4b6f20240e688c724c20e3d9d, and was
+  killed mid-clippy by a tool dispatch timeout
+  before its FAIL FLAG printed; attempt 3 ran
+  in the standing construction and closed the
+  gate. The final tree's bytes stood
+  unaffected throughout, verified three ways,
+  the local assembly, the pushed closure head,
+  and the fresh extraction byte-identical. No
+  statement in FT-376 or FT-377 is disturbed
+  by this account; the figures stand in the
+  contract now, as charged. The repair-record
+  census stands complete at ten, re-verified
+  at this hand on the landed contract: FT-146,
+  FT-195, FT-202, FT-203, FT-240, FT-247,
+  FT-290, FT-297, FT-328, and FT-365 are the
+  whole of the items headed "Repair record" in
+  the contract, the census sentences of record
+  standing in FT-341 and FT-347, FT-365
+  appended after Round 59's closure and
+  standing outside its span FT-359 to FT-364,
+  and no repair record stands appended after
+  Round 61's closure. FT-83 stands verified in
+  its widened shape on the base tree, each
+  home read at this hand: the repository
+  description carries the canonical line,
+  "Every agent run, from every harness, lands
+  as one flight tape: events, tool calls,
+  diffs, spend, timings, and the outcome, in a
+  bundle any tool can read back."; the
+  storefront README's lede carries its own
+  sentence, "Flighttape converts the session
+  file of a finished agent run into one tape,
+  a JSON bundle of the run's events, tool
+  calls, token spend, timings, and outcome,
+  pinned by a SHA-256 digest that any later
+  reader can check."; and Cargo.toml's
+  description field carries the third variant,
+  "Flight tapes for agent runs: validate,
+  convert, play back, compare, and screen
+  recorded sessions." FT-83 stands open,
+  carried by name; the descriptions are
+  David's to set and storefront item 3 is not
+  passing on FT-83 alone. No rounds sentence
+  stands anywhere in the repo's public text at
+  the base: the README and the book's
+  introduction both stand free of the ledger
+  sentence, Round 60's closure having removed
+  the README's instance and Round 61's the
+  book's; the sentence's only standings in the
+  tree are inside this contract's own record
+  items, and the contract is the programme's
+  record, not public copy. The fresh volume
+  seed for this round, 20280402, occurs zero
+  times in the landed contract, and all
+  thirty-six used seeds stand present.
