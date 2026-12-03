@@ -18,12 +18,12 @@ resolve_flighttape() {
     printf '%s\n' "$FLIGHTTAPE_BIN"
     return 0
   fi
-  if [ -x "$REPO_ROOT/target/release/flighttape" ]; then
-    printf '%s\n' "$REPO_ROOT/target/release/flighttape"
-    return 0
-  fi
   if [ -x "$REPO_ROOT/target/debug/flighttape" ]; then
     printf '%s\n' "$REPO_ROOT/target/debug/flighttape"
+    return 0
+  fi
+  if [ -x "$REPO_ROOT/target/release/flighttape" ]; then
+    printf '%s\n' "$REPO_ROOT/target/release/flighttape"
     return 0
   fi
   if command -v flighttape >/dev/null 2>&1; then

@@ -12,11 +12,11 @@ Agent work is judged on recorded runs. A claim about a tool call, an outcome, or
 
 ## Mechanism
 
-`convert` reads a Claude Code session file, reduces multi-segment POSIX paths to their final component, and writes a version 1.0 tape. `digest` hashes the tape's canonical form. `verify` checks a tape against a digest someone cited. `compare` reports how two tapes differ. `rollup` summarizes a directory of tapes. `slice` cuts a range of events into a new tape. `screen` reports any filesystem paths still present. A tape is written after the run has finished. flighttape does not trace a live session.
+`convert` reads a Claude Code session file, reduces absolute multi-segment POSIX paths to their final component, and writes a version 1.0 tape. Relative paths keep their components. `digest` hashes the tape's canonical form. `verify` checks a tape against a digest someone cited. `compare` reports how two tapes differ. `rollup` summarizes a directory of tapes. `slice` cuts a range of events into a new tape. `screen` reports any filesystem paths still present. A tape is written after the run has finished. flighttape does not trace a live session.
 
 ## Measured results
 
-The output below was captured on 2026-12-03 from this repository on macOS aarch64, using a release build of the CLI. Hosted throughput and binary-size figures live in [PERFORMANCE.md](PERFORMANCE.md) and were not re-measured here.
+The output below was captured on 2026-12-03 from this repository on macOS aarch64, using a debug build of the CLI. Hosted throughput and binary-size figures live in [PERFORMANCE.md](PERFORMANCE.md) and were not re-measured here.
 
 Build the CLI, then run the compare-and-rollup example. It always writes under `/tmp/flighttape-examples` so the rollup directory field stays stable.
 
