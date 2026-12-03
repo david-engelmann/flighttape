@@ -17,7 +17,7 @@ Welcome to the documentation suite for `flighttape`, the canonical `1.0` run bun
 | [Technical Architecture](ARCHITECTURE.md) | Systems engineers & contributors | Byte ingestion, path redactor, Canonical Form 1 serializer, 512 MiB parser stack, atomic write guard |
 | [Wire Formats & Schemas](FORMATS.md) | Downstream tool authors | `tape_version` `"1.0"` field contract, `compare`/`rollup`/`screen` JSON shapes, exit codes `0`/`1`/`2`, `schema/tape.schema.json` |
 | [Ecosystem Comparison](COMPARISON.md) | Evaluators & architects | How `flighttape` differs from OpenTelemetry spans, LangSmith/Langfuse SaaS traces, raw harness JSONL, and `onrecord` |
-| [Performance & Scale](PERFORMANCE.md) | Infrastructure teams | Reproducible synthetic corpus benchmarks (201 to 2,001 events) on a hosted `ubuntu-latest` runner (136,680 events/sec validation) |
+| [Performance & Scale](PERFORMANCE.md) | Infrastructure teams | Reproducible synthetic corpus benchmarks (201 to 2,001 events) on a hosted `ubuntu-latest` runner (169,433 events/sec validation) |
 | [Frequently Asked Questions](FAQ.md) | All users | Redaction limits, multi-harness support, Canonical Form 1 rules, exit code `1` vs `2`, CI gating |
 | [Why flighttape](WHY.md) | Interview briefing | The problem, why it matters now, the mechanism, and measured results with captured output |
 
