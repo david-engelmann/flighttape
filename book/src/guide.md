@@ -32,6 +32,8 @@ Within the broader agent-telemetry stack, `flighttape` records a single finished
 
 ## 1. Installation
 
+> **Note**: No tagged GitHub Release or `crates.io` package has been published yet, so installing from a local clone or `--git` is the active route today. The `install.sh`, `install.ps1`, `cargo install flighttape`, and `cargo binstall flighttape` routes below activate once `v1.0.0` is tagged and published.
+
 ### Prebuilt Release Binary (`install.sh`)
 
 On Linux (`x86_64`, `aarch64`) and macOS (`x86_64`, `aarch64`), `install.sh` resolves the release, downloads the matching release archive and `SHA256SUMS` from GitHub Releases, verifies the archive's SHA-256 against `SHA256SUMS` (`sha256sum` or `shasum -a 256`), and installs `flighttape` to `$HOME/.local/bin`. No release has been published yet; the first follows the launch release sequence, and until it lands the source install below is the working route:

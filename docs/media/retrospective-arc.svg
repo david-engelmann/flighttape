@@ -11,7 +11,7 @@
   <line x1="152" y1="256" x2="200" y2="306" stroke="#475569" stroke-width="1.6" marker-end="url(#arcArr)"/>
   <text x="176" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">tape 1.0</text>
   <line x1="205" y1="256" x2="790" y2="306" stroke="#475569" stroke-width="1.6" marker-end="url(#arcArr)"/>
-  <text x="497" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">tape rollups</text>
+  <text x="497" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">flight tapes</text>
   <line x1="115" y1="256" x2="265" y2="416" stroke="#475569" stroke-width="1.6" marker-end="url(#arcArr)"/>
   <text x="190" y="331" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">before/after tapes</text>
   <line x1="355" y1="342" x2="406" y2="342" stroke="#475569" stroke-width="1.6" marker-end="url(#arcArr)"/>
