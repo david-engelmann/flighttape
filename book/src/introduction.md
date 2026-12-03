@@ -24,27 +24,15 @@ Flighttape defines one bundle format for a finished agent run, and the tools tha
 
 ## Install
 
-No release has been published yet. The first follows the launch release sequence, and until it lands the source build below is the working route.
-
-### Prebuilt Binary (Linux & macOS)
+No release or crate has been published yet, so building from source is the install route today (Rust 1.78+):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.sh | sh
-```
-
-### Cargo Binstall or Crates.io / Source
-
-```sh
-# Prebuilt binary via cargo-binstall
-cargo binstall flighttape
-
-# Build from source (Rust 1.78+)
 git clone https://github.com/david-engelmann/flighttape.git
 cd flighttape
 cargo install --path . --locked
 ```
 
-Shell completions for `bash`, `zsh`, `fish`, and `PowerShell` ship under [`completions/`](https://github.com/david-engelmann/flighttape/tree/main/completions).
+Once `v1.0.0` is tagged on GitHub Releases and published to `crates.io`, `install.sh`, `install.ps1`, `cargo install flighttape --locked`, and `cargo binstall flighttape` install prebuilt or registry builds directly.
 
 ## Quickstart
 

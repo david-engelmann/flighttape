@@ -58,7 +58,7 @@
   <text x="558" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F8FAFC">Downstream Fleet Consumers</text>
   <text x="558" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- secondtake: matches before/after tapes via Canonical Form 1 prompt key</text>
   <text x="558" y="343" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- onrecord:   builds on flighttape::value &amp; timeparse; own digest</text>
-  <text x="558" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- retroforge: mines multi-session tape rollups for setup proposals</text>
+  <text x="558" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- retroforge: mines multi-session flight tapes for setup proposals</text>
   <text x="558" y="377" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- unheard:    scores rule obedience over validated 1.0 session tapes</text>
   <text x="558" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">- schema/tape.schema.json: Draft 2020-12 contract for external tools</text>
 </svg>

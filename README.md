@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <a href="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg" alt="clean-install"></a>
+  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg" alt="docs"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-amber.svg" alt="MIT License"></a>
 </p>
 
@@ -54,6 +55,10 @@ Synthetic sidechain note, checking a hunch.
 
 The digest is the same on every machine for the same tape, so a tape someone cites can be checked with `flighttape verify`.
 
+<p align="center">
+  <img src="docs/media/money-shot.gif" alt="flighttape convert, validate, digest, and screen CLI capture" width="880">
+</p>
+
 ## Scope and boundaries
 
 | Area | What flighttape does | What it does not do |
@@ -91,9 +96,23 @@ Flighttape is the tape format for the Retrospective line. These repositories rea
   <img src="docs/media/architecture.svg" alt="flighttape architecture, from raw session input through the adapter and path redactor to the canonical bundle and the ten commands" width="900">
 </p>
 
+## Performance
+
+<p align="center">
+  <img src="docs/media/benchmark-chart.svg" alt="flighttape benchmark profile" width="900">
+</p>
+
+Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 7763`, `846.7 KiB` stripped thin-LTO binary). Full methodology in [docs/PERFORMANCE.md](docs/PERFORMANCE.md):
+
+| Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| `201` | `45.5 KiB` | `4.12 ms` | `2.22 ms` | `2.51 ms` | `90,541 events/s` |
+| `1,001` | `226.8 KiB` | `14.64 ms` | `6.44 ms` | `7.81 ms` | `155,435 events/s` |
+| `2,001` | `454.3 KiB` | `27.12 ms` | `11.81 ms` | `13.72 ms` | `169,433 events/s` |
+
 ## Documentation
 
-- [Documentation index](docs/README.md)
+- [Documentation index](docs/README.md) & [Searchable handbook](https://david-engelmann.github.io/flighttape/)
 - [Operator and integrator guide](docs/GUIDE.md)
 - [Technical architecture](docs/ARCHITECTURE.md)
 - [Wire formats and exit codes](docs/FORMATS.md)
