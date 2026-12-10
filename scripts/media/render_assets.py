@@ -74,12 +74,12 @@ THEMES = {
 FONT_SANS = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
 
-BENCH_HOST = "Hosted ubuntu-latest (AMD EPYC 7763, 4 CPUs, --release)"
-BENCH_BINARY_SIZE = "846.7 KiB"
+BENCH_HOST = "Hosted ubuntu-latest (AMD EPYC 9V74, 4 CPUs, --release)"
+BENCH_BINARY_SIZE = "919.5 KiB"
 BENCH_ROWS = [
-    ("201 events", "45.5 KiB", 4.12, 2.22, 2.51, "90,541 events/s"),
-    ("1,001 events", "226.8 KiB", 14.64, 6.44, 7.81, "155,435 events/s"),
-    ("2,001 events", "454.3 KiB", 27.12, 11.81, 13.72, "169,433 events/s"),
+    ("201 events", "45.5 KiB", 3.50, 1.83, 2.10, "109,836 events/s"),
+    ("1,001 events", "226.8 KiB", 11.99, 5.27, 6.30, "189,943 events/s"),
+    ("2,001 events", "454.3 KiB", 23.59, 9.81, 11.64, "203,976 events/s"),
 ]
 
 
@@ -143,7 +143,7 @@ def render_lockup_svg(mode: str) -> str:
   <text x="142" y="114" font-family='{FONT_SANS}' font-size="17" font-weight="500" fill="{p['muted']}">Canonical JSON flight tapes for finished AI agent runs.</text>
 
   <rect x="634" y="42" width="292" height="32" rx="10" fill="{p['green_bg']}" stroke="{p['green_ink']}" stroke-width="1"/>
-  <text x="780" y="62" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['green_ink']}">169,433 events/s validate | SHA-256</text>
+  <text x="780" y="62" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['green_ink']}">203,976 events/s validate | SHA-256</text>
   <rect x="634" y="88" width="292" height="32" rx="10" fill="{p['amber_bg']}" stroke="{p['accent']}" stroke-width="1"/>
   <text x="780" y="108" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['amber_ink']}">Single-dep Rust (sha2) | Zero server</text>
 </svg>
@@ -695,24 +695,30 @@ def chrome_screenshot(html: str, width: int, height: int, out_png: Path) -> None
         raise FileNotFoundError("Google Chrome not found for PNG rendering")
     with tempfile.TemporaryDirectory(dir=REPO_ROOT) as tmpdir:
         html_path = Path(tmpdir) / "render.html"
+        profile_dir = Path(tmpdir) / "chrome-profile"
+        tmp_png = Path(tmpdir) / "shot.png"
         html_path.write_text(html, encoding="utf-8")
-        subprocess.run(
+        proc = subprocess.run(
             [
                 str(chrome),
                 "--headless=new",
                 "--disable-gpu",
                 "--no-sandbox",
                 "--hide-scrollbars",
+                f"--user-data-dir={profile_dir}",
                 f"--window-size={width},{height}",
-                f"--screenshot={out_png}",
+                f"--screenshot={tmp_png}",
                 f"file://{html_path}",
             ],
-            check=True,
+            check=False,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-    w, h = png_dimensions(out_png)
-    assert (w, h) == (width, height), f"expected {width}x{height}, got {w}x{h}"
+        if not tmp_png.is_file() or tmp_png.stat().st_size == 0:
+            raise RuntimeError(f"headless Chrome failed with exit code {proc.returncode}")
+        w, h = png_dimensions(tmp_png)
+        assert (w, h) == (width, height), f"expected {width}x{height}, got {w}x{h}"
+        shutil.copyfile(tmp_png, out_png)
 
 
 def render_png_assets() -> None:
