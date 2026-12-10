@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 462" width="1200" height="462" role="img" aria-label="Retrospective Line architecture highlighting flighttape">
+  <defs>
+    <linearGradient id="ft-ra-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <pattern id="ft-ra-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="454" rx="18" fill="url(#ft-ra-bg-light)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="454" rx="18" fill="url(#ft-ra-grid-light)"/>
+  <text x="34" y="42" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="700" fill="#0f172a">Where Flighttape Fits in the Retrospective Line</text>
+  <text x="34" y="64" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" fill="#475569">Standalone recording substrate (sha2 only); downstream tools read validated 1.0 tapes and Canonical Form 1 digests.</text>
+
+  <rect x="370" y="78" width="460" height="48" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="600" y="100" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#1e293b">impatient-programming</text>
+  <text x="600" y="117" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" fill="#475569">Ten engineering principles &amp; executable document guard</text>
+  <line x1="600" y1="126" x2="600" y2="146" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="300" y1="185" x2="332" y2="185" stroke="#d97706" stroke-width="2"/>
+  <line x1="592" y1="185" x2="624" y2="185" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="170" y1="222" x2="220" y2="264" stroke="#d97706" stroke-width="2"/>
+  <line x1="400" y1="300" x2="440" y2="300" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="600" y1="336" x2="420" y2="368" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="580" y1="402" x2="620" y2="402" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="148" width="260" height="74" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="206" y="158" width="80" height="20" rx="10" fill="#d97706"/>
+  <text x="246" y="172" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="9.5" font-weight="700" fill="#f8fafc">THIS REPO</text>
+  <text x="56" y="176" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#b45309">flighttape</text>
+  <text x="56" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Canonical 1.0 run tape &amp; digest</text>
+  <rect x="332" y="148" width="260" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="348" y="176" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">onrecord</text>
+  <text x="348" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Append-only claim &amp; receipt store</text>
+  <rect x="624" y="148" width="260" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="640" y="176" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">tetlock</text>
+  <text x="640" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Pre-action confession &amp; grading</text>
+  <rect x="916" y="148" width="244" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="932" y="176" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">muda</text>
+  <text x="932" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Monthly Git rework statement</text>
+  <rect x="80" y="264" width="320" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="96" y="292" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">unheard</text>
+  <text x="96" y="316" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Rule obedience scorer</text>
+  <rect x="440" y="264" width="320" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="456" y="292" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">bluepencil</text>
+  <text x="456" y="316" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Evidence-backed rules editor</text>
+  <rect x="800" y="264" width="320" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="816" y="292" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">retroforge</text>
+  <text x="816" y="316" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Multi-tape setup proposal hunks</text>
+  <rect x="240" y="368" width="340" height="68" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="256" y="396" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">secondtake</text>
+  <text x="256" y="420" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Matched A/B setup regression watch</text>
+  <rect x="620" y="368" width="340" height="68" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="636" y="396" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="700" fill="#0f172a">touchstone</text>
+  <text x="636" y="420" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="12" fill="#475569">Keep / kill / rerun experiment registry</text>
+</svg>

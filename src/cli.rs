@@ -27,19 +27,19 @@ use crate::slice::{check_selection, parse_bound, slice_tape, SliceErrorOrDigest}
 use crate::validate::validate_tape;
 use crate::value::{object, Text, Value};
 
-fn out_line(text: &str) {
+fn out_line(text: &str) -> std::io::Result<()> {
     let stdout = std::io::stdout();
     let mut handle = stdout.lock();
-    let _ = handle.write_all(text.as_bytes());
-    let _ = handle.write_all(b"\n");
-    let _ = handle.flush();
+    handle.write_all(text.as_bytes())?;
+    handle.write_all(b"\n")?;
+    handle.flush()
 }
 
-fn out_raw(text: &str) {
+fn out_raw(text: &str) -> std::io::Result<()> {
     let stdout = std::io::stdout();
     let mut handle = stdout.lock();
-    let _ = handle.write_all(text.as_bytes());
-    let _ = handle.flush();
+    handle.write_all(text.as_bytes())?;
+    handle.flush()
 }
 
 fn err_line(text: &str) {
@@ -124,23 +124,29 @@ fn digest_or_refuse(path: &str, tape: &Value) -> Option<String> {
     }
 }
 
-fn write_tape(tape: &Value, output: Option<&str>) -> Result<(), ()> {
-    let text = dumps_indent(tape);
-    match output {
-        Some(output) => std::fs::write(output, format!("{}\n", text)).map_err(|_| ()),
-        None => {
-            out_line(&text);
-            Ok(())
-        }
-    }
-}
-
 fn convert_one(source: &str, output: Option<&str>) -> i32 {
-    if !Path::new(source).is_file() {
+    let source_path = Path::new(source);
+    if !source_path.is_file() {
         err_line(&format!("error, no such source file, {}", source));
         return 1;
     }
-    let tape = match convert_file(Path::new(source)) {
+    if let Some(output) = output {
+        match paths_alias(Path::new(output), source_path) {
+            None => {
+                err_line(&format!(
+                    "error, the output path cannot be resolved, {}",
+                    output
+                ));
+                return 1;
+            }
+            Some(true) => {
+                err_line("error, convert output never overwrites the source file");
+                return 1;
+            }
+            Some(false) => {}
+        }
+    }
+    let tape = match convert_file(source_path) {
         Ok(tape) => tape,
         Err(_) => {
             err_line(&format!("error, cannot read the source file, {}", source));
@@ -154,19 +160,28 @@ fn convert_one(source: &str, output: Option<&str>) -> i32 {
         }
         return 1;
     }
-    if write_tape(&tape, output).is_err() {
-        err_line(&format!(
-            "error, cannot write the tape file, {}",
-            output.unwrap_or("None")
-        ));
-        return 1;
+    let text = dumps_indent(&tape);
+    match output {
+        Some(output) => {
+            let body = format!("{}\n", text);
+            if write_file_atomically(Path::new(output), &body).is_err() {
+                err_line(&format!("error, cannot write the tape file, {}", output));
+                return 1;
+            }
+        }
+        None => {
+            if out_line(&text).is_err() {
+                err_line("error, cannot write the tape to stdout");
+                return 1;
+            }
+        }
     }
     0
 }
 
 /// Join a directory and a name the way pathlib prints
 /// the joined path.
-fn path_display(dir: &str, name: &str) -> String {
+pub(crate) fn path_display(dir: &str, name: &str) -> String {
     let trimmed = dir.trim_end_matches('/');
     if trimmed.is_empty() {
         if dir.starts_with('/') {
@@ -181,7 +196,7 @@ fn path_display(dir: &str, name: &str) -> String {
     format!("{}/{}", trimmed, name)
 }
 
-fn dir_entries(dir: &str, suffix: &str, sorted: bool) -> Vec<(String, PathBuf, bool)> {
+pub(crate) fn dir_entries(dir: &str, suffix: &str, sorted: bool) -> Vec<(String, PathBuf, bool)> {
     // (file name, full path, is_file) for entries whose
     // name ends with the suffix. Sorted by name when the
     // caller sorts (convert-dir does, as the Python's
@@ -278,7 +293,7 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
             let stem = name.strip_suffix(".jsonl").unwrap_or(&name);
             let target = out.join(format!("{}.tape.json", stem));
             let text = format!("{}\n", dumps_indent(&tape));
-            if std::fs::write(&target, text).is_err() {
+            if write_file_atomically(&target, &text).is_err() {
                 err_line(&format!(
                     "error, cannot write the tape file for, {}",
                     display
@@ -294,17 +309,22 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
         ("files", Value::Array(files)),
     ]);
     let summary_text = format!("{}\n", dumps_indent(&summary));
-    if std::fs::write(out.join("summary.json"), summary_text).is_err() {
+    if write_file_atomically(&out.join("summary.json"), &summary_text).is_err() {
         err_line(&format!(
             "error, cannot write the summary file in, {}",
             output_dir
         ));
         return 1;
     }
-    out_line(&format!(
+    if out_line(&format!(
         "converted {}, failed {}, events {}",
         converted, failed, total_events
-    ));
+    ))
+    .is_err()
+    {
+        err_line("error, cannot write convert-dir summary to stdout");
+        return 1;
+    }
     if failed > 0 {
         1
     } else {
@@ -312,7 +332,32 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
     }
 }
 
-fn compare_command(first_path: &str, second_path: &str) -> i32 {
+fn compare_has_diff(report: &Value) -> bool {
+    let outcome_changed = report
+        .get("outcome")
+        .and_then(|o| o.get("changed"))
+        .map(|v| v == &Value::Bool(true))
+        .unwrap_or(false);
+    if outcome_changed {
+        return true;
+    }
+    let Some(events) = report.get("events") else {
+        return false;
+    };
+    for key in ["changed", "added", "removed"] {
+        if events
+            .get(key)
+            .and_then(|v| v.as_array())
+            .map(|items| !items.is_empty())
+            .unwrap_or(false)
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn compare_command(first_path: &str, second_path: &str, check: bool) -> i32 {
     let mut sides: Vec<(&str, Load)> = Vec::new();
     let mut refused = false;
     for path in [first_path, second_path] {
@@ -343,8 +388,15 @@ fn compare_command(first_path: &str, second_path: &str) -> i32 {
         return 1;
     }
     let report = compare_tapes(&tapes[0], &tapes[1]).expect("digest-checked sides");
-    out_line(&dumps_indent(&report));
-    0
+    if out_line(&dumps_indent(&report)).is_err() {
+        err_line("error, cannot write comparison report to stdout");
+        return 1;
+    }
+    if check && compare_has_diff(&report) {
+        1
+    } else {
+        0
+    }
 }
 
 fn rollup_command(source_dir: &str) -> i32 {
@@ -415,7 +467,10 @@ fn rollup_command(source_dir: &str) -> i32 {
         }
     }
     let report = rollup_report(records, source_dir);
-    out_line(&dumps_indent(&report));
+    if out_line(&dumps_indent(&report)).is_err() {
+        err_line("error, cannot write rollup report to stdout");
+        return 1;
+    }
     let excluded = report
         .get("excluded")
         .and_then(|excluded| excluded.as_array())
@@ -435,6 +490,22 @@ fn slice_command(
     to_text: Option<&str>,
     kinds: Option<Vec<String>>,
 ) -> i32 {
+    if let Some(output) = output {
+        match paths_alias(Path::new(output), Path::new(path)) {
+            None => {
+                err_line(&format!(
+                    "error, the output path cannot be resolved, {}",
+                    output
+                ));
+                return 1;
+            }
+            Some(true) => {
+                err_line("error, slice output never overwrites the source tape");
+                return 1;
+            }
+            Some(false) => {}
+        }
+    }
     let (from_bound, to_bound) = match (
         parse_bound(from_text, "--from"),
         parse_bound(to_text, "--to"),
@@ -480,7 +551,7 @@ fn slice_command(
     let text = format!("{}\n", dumps_indent(&result));
     match output {
         Some(output) => {
-            if std::fs::write(output, text).is_err() {
+            if write_file_atomically(Path::new(output), &text).is_err() {
                 err_line(&format!("error, cannot write the tape file, {}", output));
                 return 1;
             }
@@ -680,12 +751,20 @@ fn temp_candidate(parent: &Path, name: &OsStr, suffix: &str) -> PathBuf {
     }
 }
 
-/// Write the screen report the way the oracle's
-/// mkstemp and os.replace pair does (FT-74 to FT-77):
-/// the temp is created exclusively under the lexically
-/// absolutized parent with mode 0600, a collision draws
-/// again, and the rename lands on the spelled output.
-fn write_report_atomically(out_path: &Path, text: &str) -> std::io::Result<()> {
+/// Whether two paths resolve to the same file or alias lexically.
+/// Returns None if either path cannot be resolved (for example, a symlink loop).
+pub(crate) fn paths_alias(first: &Path, second: &Path) -> Option<bool> {
+    let resolved_first = resolve_lexical(first)?;
+    let resolved_second = resolve_lexical(second)?;
+    Some(
+        resolved_first == resolved_second
+            || (first.exists() && second.exists() && same_file(first, second)),
+    )
+}
+
+/// Write a file atomically via a sibling exclusive temp file (mode 0600 on Unix)
+/// renamed over the target output path.
+pub(crate) fn write_file_atomically(out_path: &Path, text: &str) -> std::io::Result<()> {
     let spelled_parent = out_path.parent().unwrap_or_else(|| Path::new(""));
     let parent = lexical_abspath(spelled_parent)?;
     let name = out_path.file_name().unwrap_or_default();
@@ -720,26 +799,28 @@ fn write_report_atomically(out_path: &Path, text: &str) -> std::io::Result<()> {
     Err(std::io::Error::from(std::io::ErrorKind::AlreadyExists))
 }
 
+#[cfg(all(test, unix))]
+fn write_report_atomically(out_path: &Path, text: &str) -> std::io::Result<()> {
+    write_file_atomically(out_path, text)
+}
+
 fn screen_command(path: &str, output: Option<&str>) -> i32 {
     let tape_path = Path::new(path);
     if let Some(output) = output {
         let out_path = Path::new(output);
-        let (resolved_out, resolved_tape) = (resolve_lexical(out_path), resolve_lexical(tape_path));
-        let (resolved_out, resolved_tape) = match (resolved_out, resolved_tape) {
-            (Some(out), Some(tape)) => (out, tape),
-            _ => {
+        match paths_alias(out_path, tape_path) {
+            None => {
                 err_line(&format!(
                     "error, the output path cannot be resolved, {}",
                     output
                 ));
                 return 1;
             }
-        };
-        let same = resolved_out == resolved_tape
-            || (tape_path.exists() && out_path.exists() && same_file(out_path, tape_path));
-        if same {
-            err_line("error, a screen report never overwrites the tape");
-            return 1;
+            Some(true) => {
+                err_line("error, a screen report never overwrites the tape");
+                return 1;
+            }
+            Some(false) => {}
         }
     }
     let tape = match read_tape(path) {
@@ -764,7 +845,7 @@ fn screen_command(path: &str, output: Option<&str>) -> i32 {
             // sibling temp file renamed over the output.
             // FT-74 to FT-77 state the candidate law.
             let out_path = Path::new(output);
-            if write_report_atomically(out_path, &text).is_err() {
+            if write_file_atomically(out_path, &text).is_err() {
                 err_line(&format!("error, cannot write the report, {}", output));
                 return 1;
             }
@@ -785,12 +866,22 @@ fn screen_command(path: &str, output: Option<&str>) -> i32 {
     }
 }
 
-fn print_top_help() {
-    out_raw(TOP_HELP);
+fn print_top_help() -> i32 {
+    if out_raw(TOP_HELP).is_err() {
+        err_line("error, cannot write help to stdout");
+        1
+    } else {
+        0
+    }
 }
 
-fn print_sub_help(command: &str) {
-    out_raw(sub_help(command));
+fn print_sub_help(command: &str) -> i32 {
+    if out_raw(sub_help(command)).is_err() {
+        err_line("error, cannot write help to stdout");
+        1
+    } else {
+        0
+    }
 }
 
 /// A top-level usage error: the top usage block and a
@@ -836,13 +927,14 @@ fn looks_like_option(token: &str) -> bool {
     token.starts_with('-') && token.len() > 1 && !is_negative_number(token)
 }
 
-/// A value-taking option of a subcommand.
+/// An option of a subcommand.
 #[derive(Clone, Copy)]
 enum Opt {
     Output,
     From,
     To,
     Kind,
+    Check,
 }
 
 /// The long options of a subcommand, help first. A
@@ -853,6 +945,7 @@ fn long_options(command: &str) -> Vec<(&'static str, Option<Opt>)> {
     match command {
         "convert" | "slice" | "screen" => options.push(("output", Some(Opt::Output))),
         "convert-dir" => options.push(("output-dir", Some(Opt::Output))),
+        "compare" => options.push(("check", Some(Opt::Check))),
         _ => {}
     }
     if command == "slice" {
@@ -876,6 +969,7 @@ fn opt_display(command: &str, opt: &Opt) -> &'static str {
         Opt::From => "--from",
         Opt::To => "--to",
         Opt::Kind => "--kind",
+        Opt::Check => "--check",
     }
 }
 
@@ -885,6 +979,7 @@ struct Parsed {
     from_seq: Option<String>,
     to_seq: Option<String>,
     kinds: Vec<String>,
+    check: bool,
 }
 
 fn assign(parsed: &mut Parsed, opt: Opt, value: String) {
@@ -893,6 +988,7 @@ fn assign(parsed: &mut Parsed, opt: Opt, value: String) {
         Opt::From => parsed.from_seq = Some(value),
         Opt::To => parsed.to_seq = Some(value),
         Opt::Kind => parsed.kinds.push(value),
+        Opt::Check => parsed.check = true,
     }
 }
 
@@ -908,6 +1004,7 @@ fn assign(parsed: &mut Parsed, opt: Opt, value: String) {
 /// error and returns its exit code instead.
 fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
     let expected = match command {
+        "mcp" => 0,
         "verify" | "compare" => 2,
         _ => 1,
     };
@@ -919,6 +1016,7 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
         from_seq: None,
         to_seq: None,
         kinds: Vec::new(),
+        check: false,
     };
     let mut unrecognized: Vec<String> = Vec::new();
     let mut after_separator = false;
@@ -959,8 +1057,16 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
                                 ),
                             ));
                         }
-                        print_sub_help(command);
-                        return Err(0);
+                        return Err(print_sub_help(command));
+                    }
+                    Some(Some(Opt::Check)) => {
+                        if let Some(value) = inline {
+                            return Err(sub_error(
+                                command,
+                                &format!("argument --check: ignored explicit argument '{}'", value),
+                            ));
+                        }
+                        parsed.check = true;
                     }
                     Some(Some(opt)) => {
                         let value = match inline {
@@ -1013,8 +1119,7 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
                         match value {
                             Some(value) => {
                                 parsed.output = Some(value);
-                                print_sub_help(command);
-                                return Err(0);
+                                return Err(print_sub_help(command));
                             }
                             None => {
                                 return Err(sub_error(
@@ -1027,8 +1132,7 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
                             }
                         }
                     }
-                    print_sub_help(command);
-                    return Err(0);
+                    return Err(print_sub_help(command));
                 }
                 if second == 'o' && wants_output {
                     let rest: String = arg[1..].chars().skip(1).collect();
@@ -1076,6 +1180,9 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
         "verify" => &["tape", "expected"],
         "compare" => &["first", "second"],
         "rollup" => &["source_dir"],
+        "completions" => &["shell"],
+        "mcp" => &[],
+        "mcp-config" => &["client"],
         _ => &["tape"],
     };
     let mut missing: Vec<String> = names[parsed.positional.len()..]
@@ -1118,10 +1225,49 @@ fn is_top_help(arg: &str) -> bool {
     false
 }
 
+fn is_top_version(arg: &str) -> bool {
+    if let Some(body) = arg.strip_prefix("--") {
+        let name = body.split('=').next().unwrap_or("");
+        return !name.is_empty() && "version".starts_with(name);
+    }
+    if arg.starts_with('-') && arg.len() > 1 && !is_negative_number(arg) {
+        return arg[1..].starts_with('V');
+    }
+    false
+}
+
+fn completion_script(shell: &str) -> Option<&'static str> {
+    match shell {
+        "bash" => Some(include_str!("../completions/flighttape.bash")),
+        "zsh" => Some(include_str!("../completions/_flighttape")),
+        "fish" => Some(include_str!("../completions/flighttape.fish")),
+        "powershell" => Some(include_str!("../completions/flighttape.ps1")),
+        _ => None,
+    }
+}
+
+fn mcp_config_snippet(client: &str) -> Option<&'static str> {
+    match client {
+        "claude-code" | "cursor" | "gemini" => Some(
+            "{\n  \"mcpServers\": {\n    \"flighttape\": {\n      \"command\": \"flighttape\",\n      \"args\": [\"mcp\"]\n    }\n  }\n}\n",
+        ),
+        "codex" => Some(
+            "[mcp_servers.flighttape]\ncommand = \"flighttape\"\nargs = [\"mcp\"]\n",
+        ),
+        _ => None,
+    }
+}
+
 /// The command line entry: returns the exit code.
 pub fn run_cli() -> i32 {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    const COMMANDS: [&str; 10] = [
+    let mut args: Vec<String> = Vec::new();
+    for raw in std::env::args_os().skip(1) {
+        match raw.into_string() {
+            Ok(s) => args.push(s),
+            Err(_) => return top_error("command line arguments must be valid UTF-8"),
+        }
+    }
+    const COMMANDS: [&str; 13] = [
         "convert",
         "convert-dir",
         "validate",
@@ -1132,9 +1278,12 @@ pub fn run_cli() -> i32 {
         "rollup",
         "slice",
         "screen",
+        "completions",
+        "mcp",
+        "mcp-config",
     ];
     // The top parser reads option-shaped tokens until
-    // the command word: help answers where it stands,
+    // the command word: help and version answer where they stand,
     // an unknown option is set aside and reported only
     // once the subcommand has parsed clean, and a word
     // that is no command is refused where it stands,
@@ -1163,7 +1312,21 @@ pub fn run_cli() -> i32 {
                         ));
                     }
                 }
-                print_top_help();
+                return print_top_help();
+            }
+            if is_top_version(arg) {
+                if let Some(eq) = arg.find('=') {
+                    if arg.starts_with("--") {
+                        return top_error(&format!(
+                            "argument -V/--version: ignored explicit argument '{}'",
+                            &arg[eq + 1..]
+                        ));
+                    }
+                }
+                if out_line(&format!("flighttape {}", env!("CARGO_PKG_VERSION"))).is_err() {
+                    err_line("error, cannot write version to stdout");
+                    return 1;
+                }
                 return 0;
             }
             before.push(arg.clone());
@@ -1196,7 +1359,7 @@ pub fn run_cli() -> i32 {
             &parsed.positional[0],
             parsed.output.as_deref().unwrap_or(""),
         ),
-        "compare" => compare_command(&parsed.positional[0], &parsed.positional[1]),
+        "compare" => compare_command(&parsed.positional[0], &parsed.positional[1], parsed.check),
         "rollup" => rollup_command(&parsed.positional[0]),
         "slice" => slice_command(
             &parsed.positional[0],
@@ -1210,6 +1373,47 @@ pub fn run_cli() -> i32 {
             },
         ),
         "screen" => screen_command(&parsed.positional[0], parsed.output.as_deref()),
+        "completions" => {
+            let shell = &parsed.positional[0];
+            match completion_script(shell) {
+                Some(script) => {
+                    if out_raw(script).is_err() {
+                        err_line("error, cannot write completion script to stdout");
+                        1
+                    } else {
+                        0
+                    }
+                }
+                None => {
+                    err_line(&format!(
+                        "error, unsupported shell {} (expected bash, zsh, fish, or powershell)",
+                        shell
+                    ));
+                    1
+                }
+            }
+        }
+        "mcp" => crate::mcp::run_mcp_stdio(),
+        "mcp-config" => {
+            let client = &parsed.positional[0];
+            match mcp_config_snippet(client) {
+                Some(snippet) => {
+                    if out_raw(snippet).is_err() {
+                        err_line("error, cannot write MCP config snippet to stdout");
+                        1
+                    } else {
+                        0
+                    }
+                }
+                None => {
+                    err_line(&format!(
+                        "error, unsupported client {} (expected claude-code, codex, cursor, or gemini)",
+                        client
+                    ));
+                    1
+                }
+            }
+        }
         _ => {
             // validate, play, digest, verify share the
             // read; digest and verify never validate.
@@ -1224,7 +1428,10 @@ pub fn run_cli() -> i32 {
                     None => return 1,
                 };
                 if command == "digest" {
-                    out_line(&digest);
+                    if out_line(&digest).is_err() {
+                        err_line("error, cannot write digest to stdout");
+                        return 1;
+                    }
                     return 0;
                 }
                 let expected = parsed.positional[1]
@@ -1236,7 +1443,10 @@ pub fn run_cli() -> i32 {
                     })
                     .to_lowercase();
                 if expected == digest {
-                    out_line(&format!("digest matches, {}", digest));
+                    if out_line(&format!("digest matches, {}", digest)).is_err() {
+                        err_line("error, cannot write verification result to stdout");
+                        return 1;
+                    }
                     return 0;
                 }
                 err_line(&format!(
@@ -1253,7 +1463,10 @@ pub fn run_cli() -> i32 {
                 return 1;
             }
             if command == "play" {
-                out_raw(&render_tape(&tape));
+                if out_raw(&render_tape(&tape)).is_err() {
+                    err_line("error, cannot write timeline to stdout");
+                    return 1;
+                }
                 return 0;
             }
             let events = tape
@@ -1261,7 +1474,10 @@ pub fn run_cli() -> i32 {
                 .and_then(|events| events.as_array())
                 .map(|items| items.len())
                 .unwrap_or(0);
-            out_line(&format!("valid tape, {} events", events));
+            if out_line(&format!("valid tape, {} events", events)).is_err() {
+                err_line("error, cannot write validation result to stdout");
+                return 1;
+            }
             0
         }
     }

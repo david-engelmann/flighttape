@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="flighttape v1.0.0 social card">
+  <defs>
+    <linearGradient id="ft-sc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="60%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="ft-sc-acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="ft-sc-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#ft-sc-bg)"/>
+  <rect width="1280" height="640" fill="url(#ft-sc-grid)"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#ft-sc-acc)"/>
+
+  <text x="56" y="64" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="600" fill="#94a3b8">github.com/david-engelmann/flighttape</text>
+  <rect x="1136" y="42" width="88" height="32" rx="16" fill="#2a1e09" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1180" y="63" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="16" font-weight="700" fill="#fde68a">v1.0.0</text>
+
+  <rect x="56" y="136" width="78" height="78" rx="18" fill="#171209" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="82" cy="170" r="11" fill="none" stroke="#fbbf24" stroke-width="2.8"/>
+  <circle cx="108" cy="170" r="11" fill="none" stroke="#fbbf24" stroke-width="2.8"/>
+  <circle cx="82" cy="170" r="3" fill="#fbbf24"/>
+  <circle cx="108" cy="170" r="3" fill="#fbbf24"/>
+  <line x1="82" y1="181" x2="108" y2="181" stroke="#e2e8f0" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="72" y1="195" x2="118" y2="195" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+
+  <text x="154" y="198" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="68" font-weight="800" fill="#f8fafc" letter-spacing="-2">flighttape</text>
+  <text x="56" y="264" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="29" font-weight="700" fill="#e2e8f0">Canonical flight tapes for</text>
+  <text x="56" y="302" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="29" font-weight="700" fill="#e2e8f0">finished AI agent runs</text>
+  <text x="56" y="350" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="19" fill="#94a3b8">Path-redacted 1.0 bundles, Canonical Form 1 digests,</text>
+  <text x="56" y="378" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="19" fill="#94a3b8">run diffs, slicing, local MCP, and WASM Tape Studio.</text>
+
+  <rect x="708" y="148" width="516" height="316" rx="18" fill="#0f172a" stroke="#293548" stroke-width="1.5"/>
+  <rect x="728" y="170" width="476" height="58" rx="10" fill="#2a1e09" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="744" y="204" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" fill="#fde68a">flighttape convert run.jsonl</text>
+  <text x="1188" y="204" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="800" fill="#fde68a">CONVERT &amp; REDACT</text>
+
+  <rect x="728" y="242" width="476" height="58" rx="10" fill="#0c291a" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="744" y="276" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" fill="#86efac">flighttape validate run.json</text>
+  <text x="1188" y="276" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="800" fill="#86efac">VALID (0 DEFECTS)</text>
+
+  <rect x="728" y="314" width="476" height="58" rx="10" fill="#0d2538" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="744" y="348" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" fill="#7dd3fc">flighttape digest run.json</text>
+  <text x="1188" y="348" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="800" fill="#7dd3fc">SHA-256 CANONICAL</text>
+
+  <rect x="728" y="386" width="476" height="58" rx="10" fill="#0c291a" stroke="#34d399" stroke-width="1.2"/>
+  <text x="744" y="420" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" fill="#86efac">flighttape screen run.json</text>
+  <text x="1188" y="420" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="14" font-weight="800" fill="#86efac">CLEAN (0 LEAKS)</text>
+
+  <rect x="56" y="546" width="256" height="40" rx="20" fill="#2a1e09" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="184" y="571" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="700" fill="#fde68a">cargo install flighttape</text>
+  <rect x="328" y="546" width="164" height="40" rx="20" fill="#131c2e" stroke="#334155" stroke-width="1.2"/>
+  <text x="410" y="571" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="600" fill="#cbd5e1">flighttape mcp</text>
+  <rect x="508" y="546" width="184" height="40" rx="20" fill="#131c2e" stroke="#334155" stroke-width="1.2"/>
+  <text x="600" y="571" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="600" fill="#cbd5e1">WASM Tape Studio</text>
+  <rect x="708" y="546" width="184" height="40" rx="20" fill="#131c2e" stroke="#334155" stroke-width="1.2"/>
+  <text x="800" y="571" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="600" fill="#cbd5e1">Single-Dep Rust</text>
+  <rect x="908" y="546" width="144" height="40" rx="20" fill="#131c2e" stroke="#334155" stroke-width="1.2"/>
+  <text x="980" y="571" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="15" font-weight="600" fill="#cbd5e1">Zero Server</text>
+</svg>

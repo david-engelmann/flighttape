@@ -3,15 +3,32 @@ name = "flighttape"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.78"
-description = "Flight tapes for agent runs: validate, convert, play back, compare, and screen recorded sessions."
+description = "Canonical JSON flight tapes for finished AI agent runs: convert, validate, play back, digest, compare, slice, screen, and serve via MCP."
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/david-engelmann/flighttape"
-homepage = "https://github.com/david-engelmann/flighttape"
+homepage = "https://david-engelmann.github.io/flighttape/"
 documentation = "https://docs.rs/flighttape"
-keywords = ["agents", "telemetry", "trace", "audit", "cli"]
+keywords = ["agents", "telemetry", "trace", "audit", "mcp"]
 categories = ["command-line-utilities", "development-tools"]
-exclude = ["CONTRACT.md", "scripts/**", ".github/**", "tests/**", "book/**", "docs/media/*.gif", "docs/media/*.png"]
+exclude = [
+  "CONTRACT.md",
+  "scripts/**",
+  ".github/**",
+  "tests/**",
+  "book/**",
+  "playground/**",
+  "packaging/**",
+  "docs/media/**",
+  "docs/assets/**",
+  ".claude-plugin/**",
+  ".codex-plugin/**",
+  ".cursor-plugin/**",
+  ".codexignore",
+  "gemini-extension.json",
+  "gemini-extension.md",
+  "skills/**",
+]
 
 [lib]
 name = "flighttape"

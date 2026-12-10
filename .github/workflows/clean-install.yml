@@ -58,6 +58,7 @@ jobs:
           FLIGHTTAPE_BASE_URL="file://$DIST" sh ./install.sh --bin-dir "$BIN_DIR" --man-dir "$MAN_DIR"
           test -x "$BIN_DIR/flighttape"
           test -f "$MAN_DIR/flighttape.1"
+          "$BIN_DIR/flighttape" --version
           "$BIN_DIR/flighttape" convert examples/session-a.jsonl -o "$WORK_DIR/out.tape.json" && "$BIN_DIR/flighttape" validate "$WORK_DIR/out.tape.json"
           # Negative tamper check: flip checksum and assert install.sh refuses
           printf '0000000000000000000000000000000000000000000000000000000000000000  %s\n' "flighttape-${target}.tar.gz" > "$DIST/SHA256SUMS"

@@ -25,6 +25,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,12 +35,22 @@ jobs:
       - name: Codepoint scan (Windows)
         if: runner.os == 'Windows'
         run: python scripts/codepoint_scan.py
+      - name: Asset check (Unix)
+        if: runner.os != 'Windows'
+        run: python3 scripts/media/render_assets.py --check
+      - name: Asset check (Windows)
+        if: runner.os == 'Windows'
+        run: python scripts/media/render_assets.py --check
       - name: Format
         run: cargo fmt --check
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
       - name: Tests
-        run: cargo test
+        run: cargo test --locked
+      - name: Playground tests & wasm32 check
+        run: |
+          cargo test --manifest-path playground/Cargo.toml --locked
+          cargo check --lib --target wasm32-unknown-unknown
 
   gate-required:
     name: gate

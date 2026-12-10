@@ -1,0 +1,22 @@
+{
+  "name": "flighttape",
+  "displayName": "flighttape",
+  "version": "1.0.0",
+  "description": "Canonical JSON flight tapes for finished AI agent runs with automatic POSIX path redaction, Canonical Form 1 SHA-256 digests, pairwise comparison, slicing, and path-leak screening.",
+  "author": {
+    "name": "david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/flighttape/",
+  "repository": "https://github.com/david-engelmann/flighttape",
+  "license": "MIT",
+  "logo": "./docs/media/icon.png",
+  "keywords": ["agents", "telemetry", "trace", "audit", "jsonl", "mcp"],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "mcpServers": {
+    "flighttape": {
+      "command": "flighttape",
+      "args": ["mcp"]
+    }
+  }
+}

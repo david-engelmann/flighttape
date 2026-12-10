@@ -1,0 +1,17 @@
+{
+  "name": "flighttape",
+  "owner": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "metadata": {
+    "description": "The flighttape plugin, listed from the repository that builds it."
+  },
+  "plugins": [
+    {
+      "name": "flighttape",
+      "source": "./",
+      "description": "Canonical JSON flight tapes for finished AI agent runs with automatic POSIX path redaction, Canonical Form 1 SHA-256 digests, pairwise comparison, slicing, and path-leak screening."
+    }
+  ]
+}

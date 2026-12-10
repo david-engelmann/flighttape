@@ -152,8 +152,8 @@ fn convert_dir_writes_a_tape_and_a_summary() {
 // itself.
 
 const TOP_USAGE_ERR: &str = concat!(
-    "usage: flighttape [-h]\n",
-    "                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen}\n",
+    "usage: flighttape [-h] [-V]\n",
+    "                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,completions,mcp,mcp-config}\n",
     "                  ...\n",
 );
 
@@ -164,6 +164,7 @@ fn top_help_opens_with_the_wrapped_usage() {
     assert!(stdout.starts_with(TOP_USAGE_ERR), "stdout {}", stdout);
     assert!(stdout.contains("\npositional arguments:\n"));
     assert!(stdout.contains("screen              screen a tape for absolute paths"));
+    assert!(stdout.contains("mcp                 run local stdio MCP server"));
 }
 
 #[test]
@@ -172,7 +173,7 @@ fn validate_help_is_byte_exact() {
     assert_eq!(code, 0);
     assert_eq!(
         stdout,
-        "usage: flighttape validate [-h] tape\n\npositional arguments:\n  tape\n\noptions:\n  -h, --help  show this help message and exit\n"
+        "usage: flighttape validate [-h] tape\n\npositional arguments:\n  tape                  path to a tape JSON file\n\noptions:\n  -h, --help            show this help message and exit\n"
     );
 }
 
@@ -362,4 +363,170 @@ fn a_leading_separator_is_refused_as_the_command_word() {
         "stderr {}",
         stderr
     );
+}
+
+#[test]
+fn version_flags_print_package_version() {
+    for flag in ["-V", "--version"] {
+        let (code, stdout, stderr) = run_cli(&[flag.into()]);
+        assert_eq!(code, 0);
+        assert_eq!(stderr, "");
+        assert_eq!(
+            stdout,
+            format!("flighttape {}\n", env!("CARGO_PKG_VERSION"))
+        );
+    }
+    let (code, _, stderr) = run_cli(&["--version=1".into()]);
+    assert_eq!(code, 2);
+    assert!(
+        stderr.contains("ignored explicit argument"),
+        "stderr {}",
+        stderr
+    );
+}
+
+#[test]
+fn completions_match_shipped_files_and_reject_unknown_shell() {
+    let pairs = [
+        ("bash", include_str!("../completions/flighttape.bash")),
+        ("zsh", include_str!("../completions/_flighttape")),
+        ("fish", include_str!("../completions/flighttape.fish")),
+        ("powershell", include_str!("../completions/flighttape.ps1")),
+    ];
+    for (shell, expected) in pairs {
+        let (code, stdout, stderr) = run_cli(&["completions".into(), shell.into()]);
+        assert_eq!(code, 0, "shell {}: {}", shell, stderr);
+        assert_eq!(stdout, expected);
+    }
+    let (code, _, stderr) = run_cli(&["completions".into(), "tcsh".into()]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("unsupported shell tcsh"),
+        "stderr {}",
+        stderr
+    );
+}
+
+#[test]
+fn mcp_config_prints_client_snippets_and_rejects_unknown_client() {
+    for client in ["claude-code", "codex", "cursor", "gemini"] {
+        let (code, stdout, stderr) = run_cli(&["mcp-config".into(), client.into()]);
+        assert_eq!(code, 0, "client {}: {}", client, stderr);
+        assert!(stdout.contains("flighttape"), "stdout {}", stdout);
+    }
+    let (code, _, stderr) = run_cli(&["mcp-config".into(), "unknown".into()]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("unsupported client unknown"),
+        "stderr {}",
+        stderr
+    );
+}
+
+#[test]
+fn compare_check_exits_zero_for_same_and_one_for_diff() {
+    let dir = tmpdir("compare-check");
+    let a = dir.join("a.tape.json");
+    let b = dir.join("b.tape.json");
+    let session_a = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/session-a.jsonl");
+    let session_b = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/session-b.jsonl");
+    let (code, _, _) = run_cli(&[
+        "convert".into(),
+        session_a.into(),
+        "-o".into(),
+        a.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 0);
+    let (code, _, _) = run_cli(&[
+        "convert".into(),
+        session_b.into(),
+        "-o".into(),
+        b.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 0);
+
+    let (code, stdout, _) = run_cli(&[
+        "compare".into(),
+        "--check".into(),
+        a.to_string_lossy().into_owned(),
+        a.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 0);
+    assert!(stdout.contains("\"digests\""));
+
+    let (code, stdout, _) = run_cli(&[
+        "compare".into(),
+        "--check".into(),
+        a.to_string_lossy().into_owned(),
+        b.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 1);
+    assert!(stdout.contains("\"changed\""));
+
+    let (code, _, stderr) = run_cli(&[
+        "compare".into(),
+        "--check=yes".into(),
+        a.to_string_lossy().into_owned(),
+        b.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 2);
+    assert!(
+        stderr.contains("ignored explicit argument"),
+        "stderr {}",
+        stderr
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn convert_and_slice_refuse_overwriting_their_own_input() {
+    let dir = tmpdir("overwrite-guard");
+    let src_jsonl = dir.join("session.jsonl");
+    let original_jsonl = std::fs::read_to_string(FIXTURE).unwrap();
+    std::fs::write(&src_jsonl, &original_jsonl).unwrap();
+
+    let (code, _, stderr) = run_cli(&[
+        "convert".into(),
+        src_jsonl.to_string_lossy().into_owned(),
+        "-o".into(),
+        src_jsonl.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("never overwrites the source"),
+        "stderr {}",
+        stderr
+    );
+    assert_eq!(std::fs::read_to_string(&src_jsonl).unwrap(), original_jsonl);
+
+    let tape = dir.join("run.tape.json");
+    let (code, _, _) = run_cli(&[
+        "convert".into(),
+        src_jsonl.to_string_lossy().into_owned(),
+        "-o".into(),
+        tape.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 0);
+    let original_tape = std::fs::read_to_string(&tape).unwrap();
+
+    let (code, _, stderr) = run_cli(&[
+        "slice".into(),
+        tape.to_string_lossy().into_owned(),
+        "--from".into(),
+        "0".into(),
+        "--to".into(),
+        "1".into(),
+        "-o".into(),
+        tape.to_string_lossy().into_owned(),
+    ]);
+    assert_eq!(code, 1);
+    assert!(
+        stderr.contains("never overwrites the source"),
+        "stderr {}",
+        stderr
+    );
+    assert_eq!(std::fs::read_to_string(&tape).unwrap(), original_tape);
+
+    let _ = std::fs::remove_dir_all(&dir);
 }

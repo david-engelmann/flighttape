@@ -51,6 +51,38 @@
         "redacted_values": {
           "type": "integer",
           "minimum": 0
+        },
+        "slice_of": {
+          "type": "object",
+          "required": [
+            "digest",
+            "events"
+          ],
+          "properties": {
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "from": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "to": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "kinds": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "events": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -87,6 +119,13 @@
           "timestamp": {
             "type": "string"
           },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
           "call_id": {
             "type": "string",
             "minLength": 1
@@ -94,6 +133,9 @@
           "tool": {
             "type": "string",
             "minLength": 1
+          },
+          "input": {
+            "description": "Tool invocation input payload."
           },
           "content": {
             "type": "string"

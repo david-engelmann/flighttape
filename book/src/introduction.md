@@ -1,117 +1,256 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/lockup-dark.svg">
-    <img src="media/lockup-light.svg" alt="flighttape" width="780">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
-  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg" alt="clean-install"></a>
-  <a href="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml"><img src="https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg" alt="docs"></a>
-  <a href="https://github.com/david-engelmann/flighttape/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-amber.svg" alt="MIT License"></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/flighttape-lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="media/flighttape-lockup-light.svg">
+  <img alt="flighttape v1.0.0 lockup" src="media/flighttape-lockup-dark.svg" width="100%">
+</picture>
 
 # flighttape
 
-Every agent run, from every harness, lands as one flight tape: events, tool calls, diffs, spend, timings, and the outcome, in a bundle any tool can read back.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="flighttape overview" src="assets/hero.svg" width="100%">
+</picture>
 
-Flighttape defines one bundle format for a finished agent run, and the tools that work over it. The format is specified in CONTRACT.md and in the schema at schema/tape.schema.json. A harness session file becomes a tape once, and every reader after that works on the tape instead of reverse engineering each harness on its own. The converter reads Claude Code session files. Flighttape records the run, onrecord remembers across runs.
+Canonical JSON flight tapes for finished AI agent runs: convert, validate, play back, digest, compare, slice, screen, and serve via MCP.
+
+Flighttape defines one self-contained `tape_version` `"1.0"` JSON bundle for a finished agent run (`CONTRACT.md` and `schema/tape.schema.json`). A Claude Code session file converts once with automatic POSIX path redaction into a validated tape pinned by a Canonical Form 1 SHA-256 digest, so every later reader, diff gate, or evaluator checks the exact same run without reverse engineering raw harness logs. `flighttape` is standalone (`sha2 = "0.10"` as its sole runtime dependency) and ships a Rust library crate, a 13-subcommand CLI, a zero-dependency stdio MCP server (`flighttape mcp`), and a zero-server WebAssembly Tape Studio.
+
+[![Crates.io](https://img.shields.io/crates/v/flighttape.svg)](https://crates.io/crates/flighttape) [![docs.rs](https://img.shields.io/docsrs/flighttape)](https://docs.rs/flighttape) [![CI](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml) [![Clean Install](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml) [![Docs](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/flighttape/) [![WASM Tape Studio](https://img.shields.io/badge/playground-WASM-34d399.svg)](https://david-engelmann.github.io/flighttape/playground/) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](https://github.com/david-engelmann/flighttape/blob/main/Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-amber.svg)](https://github.com/david-engelmann/flighttape/blob/main/LICENSE)
+
+[Run it](#run-it) | [Tape Studio (WASM)](https://david-engelmann.github.io/flighttape/playground/) | [Install](#install) | [Architecture](#architecture) | [Usage](#usage) | [MCP & Plugins](#mcp-server-and-ai-client-plugins) | [Docs](#docs)
+
+## Live terminal walkthrough and browser Tape Studio
 
 <p align="center">
-  <img src="media/money-shot.gif" alt="flighttape CLI convert, validate, play, and screen showcase" width="880">
+  <img src="media/demo.gif" alt="flighttape CLI walkthrough: convert, validate, digest, screen, compare --check, and 1-byte tamper verification" width="900">
 </p>
+
+Try the production Rust converter, validator, Canonical Form 1 digest engine, path leak screener, pairwise diff, and slicer directly in browser memory with zero backend calls on the [live WASM Tape Studio & Tamper Lab](https://david-engelmann.github.io/flighttape/playground/), featuring five interactive scenarios (`Convert & Redact`, `Compare Two Runs`, `Tamper & Verify`, `Path Leak Audit`, and `Slice with Provenance`), one-click 1-byte tampering, and instant path-leak injection.
+
+## Run it
+
+From a fresh clone, build the CLI and run the self-contained example pipeline in [examples/](https://github.com/david-engelmann/flighttape/blob/main/examples/) (`convert`, `validate`, `digest`, `verify`, `compare`, `rollup`, `slice`, `play`, and `screen`):
+
+```sh
+git clone https://github.com/david-engelmann/flighttape.git
+cd flighttape
+cargo build --locked
+sh examples/compare_and_rollup.sh
+```
+
+Or run the commands step by step in a working directory staged from `examples/session-a.jsonl` and `examples/session-b.jsonl`:
+
+```console
+$ flighttape convert examples/session-a.jsonl -o run-a.tape.json
+$ flighttape validate run-a.tape.json
+valid tape, 5 events
+$ flighttape digest run-a.tape.json
+a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79
+$ flighttape verify run-a.tape.json a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79
+digest matches, a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79
+$ flighttape play run-a.tape.json
+tape readme-example-001 from claude-code
+outcome completed (final-assistant-message), events 5, tool calls 1, messages 3, input tokens 135, output tokens 40, cache creation input tokens 0, cache read input tokens 0
+started 2026-02-02T10:00:00.000Z, source claude-code-jsonl
+
+[+0.00s] #0 message user
+Synthetic prompt, sort the example records by name.
+[+4.00s] #1 message assistant
+Synthetic reply, reading the records first.
+[+4.00s] #2 tool_call Read call toolu_readme_1
+{"path": "records.txt"}
+[+5.00s] #3 tool_result call toolu_readme_1
+beta
+alpha
+
+[+20.0s] #4 message assistant
+Synthetic reply, the sorted order is alpha then beta.
+```
+
+## Scope and boundaries
+
+| Area | What flighttape does | What it does not do |
+| :--- | :--- | :--- |
+| Input | Converts Claude Code `.jsonl` session logs (`convert`, `convert-dir`) and publishes an emitter spec in [docs/GUIDE.md](guide.md) for any harness | Built-in converters for other harnesses are not shipped in `1.0.0` |
+| Output | Emits one validated `tape_version` `"1.0"` JSON bundle per run matching [schema/tape.schema.json](https://github.com/david-engelmann/flighttape/blob/main/schema/tape.schema.json) | No live streaming or daemon tracing; a tape records a finished run |
+| Identity | Computes a 64-hex SHA-256 over Canonical Form 1 (`digest`, `verify`, `compare`, `rollup`, `slice`, `screen`) | Does not cryptographically sign tapes or attest who produced them |
+| Privacy | Reduces multi-segment POSIX paths to basenames during `convert` and audits `message.text`, `tool_result.content`, and `tool_call.input` via `screen` | Does not scan for API keys or bearer tokens; pair `screen` with a secret scanner before sharing |
+| Write safety | Refuses overwriting input files and writes `-o` outputs atomically through exclusive `0600` sibling temp files | Never mutates raw session logs in place |
+| Memory | Records a single run as an immutable artifact | Cross-session memory and claims belong to [onrecord](https://github.com/david-engelmann/onrecord) |
+
+Exit codes are `0` for a clean pass, `1` for a domain refusal, defect, mismatch, path hit, or `compare --check` diff, and `2` for CLI usage errors. See [docs/FORMATS.md](formats.md).
+
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/how-it-works-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="media/how-it-works-light.svg">
+  <img alt="flighttape five-stage recording and verification architecture" src="media/architecture.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/canonical-vs-tamper-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="media/canonical-vs-tamper-light.svg">
+  <img alt="Canonical Form 1 identity, POSIX path screening, and CI diff and slice gates" src="media/canonical-vs-tamper-dark.svg" width="100%">
+</picture>
+
+Every digest rests on **Canonical Form 1** (`FT-26`): UTF-16 code-unit object key sorting, ECMAScript shortest round-trip IEEE-754 floats, exact base-10 integers up to 4,300 digits, container nesting bounded at 1,000 levels, and strict refusal of `NaN`, `Infinity`, and unpaired UTF-16 surrogates. The CLI executes on a `512 MiB` worker stack so deeply nested tool payloads never crash with stack overflows. See [docs/ARCHITECTURE.md](architecture.md) and [docs/FORMATS.md](formats.md).
+
+## Usage
+
+Convert a whole directory of session logs into `<stem>.tape.json` plus `summary.json`, then screen a tape before sharing:
+
+```console
+$ flighttape convert-dir sessions -o converted
+converted 2, failed 0, events 10
+$ flighttape screen run-a.tape.json
+{
+  "tape": "a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79",
+  "strings_screened": 6,
+  "paths_found": 0,
+  "hits": [],
+  "clean": true
+}
+```
+
+Compare two runs (pass `--check` in CI gates to exit `1` whenever outcomes or events differ), roll up a directory of tapes, or slice a sub-range linked via `run.slice_of.digest`:
+
+```console
+$ flighttape compare --check run-a.tape.json run-b.tape.json
+{
+  "digests": {
+    "a": "a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79",
+    "b": "90dbaa3f361d39e19bce0c5b08781b17bfa3673692704d688f381c1cd2a94d61"
+  },
+  "outcome": {
+    "a": { "status": "completed", "basis": "final-assistant-message" },
+    "b": { "status": "completed", "basis": "final-assistant-message" },
+    "changed": false
+  },
+  "duration_seconds": { "a": 20.0, "b": 20.0, "delta": 0.0 },
+  "events": {
+    "count": { "a": 5, "b": 5 },
+    "changed": [0, 1, 2, 3, 4],
+    "added": [],
+    "removed": []
+  }
+}
+$ flighttape rollup tapes
+$ flighttape slice run-a.tape.json --from 0 --to 1 -o opening.tape.json
+```
+
+Note that `convert-dir` writes `summary.json` beside the converted `.tape.json` files; running `rollup` directly on that directory reports `summary.json` in `excluded[]` and exits `1` so non-tape files are never silently ignored. Full command outputs live in [examples/README.md](https://github.com/david-engelmann/flighttape/blob/main/examples/README.md).
+
+## MCP server and AI client plugins
+
+`flighttape mcp` runs a zero-dependency JSON-RPC 2.0 stdio MCP server exposing seven tools:
+
+- `validate_tape` (`readOnlyHint: true`): check schema, monotonic `seq`, `tool_call`/`tool_result` pairing, timestamps, and finiteness
+- `digest_tape` (`readOnlyHint: true`): compute Canonical Form 1 SHA-256 digest and optionally verify against `expected`
+- `play_tape` (`readOnlyHint: true`): render a human-readable chronological timeline
+- `screen_tape` (`readOnlyHint: true`): audit `message.text`, `tool_result.content`, and `tool_call.input` for POSIX path leaks
+- `compare_tapes` (`readOnlyHint: true`): diff digests, outcomes, durations, token measures, and event sequences
+- `rollup_tapes` (`readOnlyHint: true`): aggregate validated `.json` tapes across a directory
+- `convert_session` (`readOnlyHint: false`): convert Claude Code JSONL to a redacted `1.0` bundle with optional atomic file write
+
+Generate client configuration snippets or install the bundled plugin descriptors (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`, `skills/flighttape/SKILL.md`):
+
+```sh
+flighttape mcp-config claude-code
+flighttape mcp-config codex
+flighttape mcp-config cursor
+flighttape mcp-config gemini
+```
+
+```text
+/plugin marketplace add david-engelmann/flighttape
+/plugin install flighttape@flighttape
+```
+
+## Measured throughput
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/benchmark-chart-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="media/benchmark-chart-light.svg">
+  <img alt="flighttape hosted benchmark profile" src="media/benchmark-chart.svg" width="100%">
+</picture>
+
+Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 9V74`, `919.5 KiB` stripped thin-LTO binary), reproducible via `python3 scripts/bench.py`. Full methodology in [docs/PERFORMANCE.md](performance.md):
+
+| Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| `201` | `45.5 KiB` | `3.50 ms` | `1.83 ms` | `2.10 ms` | `109,836 events/s` |
+| `1,001` | `226.8 KiB` | `11.99 ms` | `5.27 ms` | `6.30 ms` | `189,943 events/s` |
+| `2,001` | `454.3 KiB` | `23.59 ms` | `9.81 ms` | `11.64 ms` | `203,976 events/s` |
+
+## Where `flighttape` fits in the Retrospective Line
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/retrospective-arc-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="media/retrospective-arc-light.svg">
+  <img alt="Retrospective Line ten-repository architecture highlighting flighttape" src="media/retrospective-arc.svg" width="100%">
+</picture>
+
+Flighttape depends on zero sibling repositories at build or runtime (`sha2` only). Downstream tools consume `tape_version` `"1.0"` bundles or build on the same canonical discipline:
+
+- [onrecord](https://github.com/david-engelmann/onrecord) keeps cross-session memory as claims on the record, each with its evidence and history (`flighttape` records the run; `onrecord` remembers across runs).
+- [secondtake](https://github.com/david-engelmann/secondtake) compares before and after tapes for a setup change and proposes keep, tune, or revert.
+- [retroforge](https://github.com/david-engelmann/retroforge) turns multi-session tape rollups into proposed changes to an agent setup.
+- [unheard](https://github.com/david-engelmann/unheard) scores how often agents follow each instruction across many runs.
+- [touchstone](https://github.com/david-engelmann/touchstone) tracks each proposed setup change as an experiment with a verdict.
+- [bluepencil](https://github.com/david-engelmann/bluepencil) edits rules files based on observed obedience.
+- [muda](https://github.com/david-engelmann/muda) charges rework across a fleet to the instruction that caused it.
+- [tetlock](https://github.com/david-engelmann/tetlock) has the agent state what it expects before an irreversible action, then grades the statement.
+- [impatient-programming](https://github.com/david-engelmann/impatient-programming) sets out the ten engineering practices the line is built around.
 
 ## Install
 
-No release or crate has been published yet, so building from source is the install route today (Rust 1.78+):
+Flighttape is standalone (`sha2 = "0.10"` only in `[dependencies]`) and compiles natively on Linux (`x86_64`, `aarch64`), macOS (`aarch64`, `x86_64`), Windows (`x86_64`), and `wasm32-unknown-unknown`.
+
+### Build from source
 
 ```sh
 git clone https://github.com/david-engelmann/flighttape.git
 cd flighttape
 cargo install --path . --locked
+flighttape --version
+flighttape completions zsh > ~/.zfunc/_flighttape
 ```
 
-Once `v1.0.0` is tagged on GitHub Releases and published to `crates.io`, `install.sh`, `install.ps1`, `cargo install flighttape --locked`, and `cargo binstall flighttape` install prebuilt or registry builds directly.
-
-## Quickstart
-
-From a local checkout of this repository.
-
-The repository ships a small synthetic Claude Code session for trying the tool. Convert it to a tape, then check the tape and print its digest.
+### Prebuilt binaries, Homebrew & Crates.io
 
 ```sh
-flighttape convert tests/fixtures/claude_session_synthetic.jsonl -o example.tape.json
-flighttape validate example.tape.json
-valid tape, 5 events
-flighttape digest example.tape.json
-cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+# Crates.io
+cargo install flighttape --locked
+
+# POSIX prebuilt binary (verified against v1.0.0 SHA256SUMS)
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/v1.0.0/install.sh | sh
+
+# Windows PowerShell
+irm https://raw.githubusercontent.com/david-engelmann/flighttape/v1.0.0/install.ps1 | iex
+
+# Homebrew formula (see packaging/homebrew/flighttape.rb)
+brew install --formula packaging/homebrew/flighttape.rb
 ```
 
-## Architecture
+Published on [`crates.io`](https://crates.io/crates/flighttape) (`v1.0.0`, OIDC Trusted Publishing enforced) and as [`v1.0.0` GitHub Release](https://github.com/david-engelmann/flighttape/releases/tag/v1.0.0) with `SHA256SUMS` and build provenance attestation. API docs are also hosted on [GitHub Pages](https://david-engelmann.github.io/flighttape/api/flighttape/) and [`docs.rs`](https://docs.rs/crate/flighttape/1.0.0).
 
-<p align="center">
-  <img src="media/architecture.svg" alt="flighttape Canonical Form 1 architecture" width="900">
-</p>
+## Docs
 
-## Usage
-
-Copy `examples/session-a.jsonl` and `examples/session-b.jsonl` into a working directory (and into a `sessions/` subdirectory) to exercise all ten subcommands.
-
-```sh
-mkdir tapes
-flighttape convert session-a.jsonl -o tapes/run-a.tape.json
-flighttape convert session-b.jsonl -o tapes/run-b.tape.json
-flighttape convert-dir sessions -o converted
-flighttape validate tapes/run-a.tape.json
-flighttape verify tapes/run-a.tape.json a88422b41393c0f6be88b624ce7595c1615af3c8eb0af3ae3d15dda622080e79
-flighttape play tapes/run-a.tape.json
-flighttape compare tapes/run-a.tape.json tapes/run-b.tape.json
-flighttape rollup tapes
-flighttape slice tapes/run-a.tape.json --from 0 --to 1 -o opening.tape.json
-flighttape screen tapes/run-a.tape.json
-```
-
-See the full walkthrough of every subcommand, JSON output payload, and exit code in [docs/GUIDE.md](guide.md).
-
-## Performance
-
-<p align="center">
-  <img src="media/benchmark-chart.svg" alt="benchmark profile" width="900">
-</p>
-
-Measured on a hosted `ubuntu-latest` runner (AMD EPYC 7763, `--release`, median of 5 runs with no warmup, full methodology in [docs/PERFORMANCE.md](performance.md)).
-
-| Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| `201` | `45.5 KiB` | `4.31 ms` | `2.47 ms` | `2.76 ms` | `81,377 events/s` |
-| `1,001` | `226.8 KiB` | `16.06 ms` | `8.08 ms` | `9.45 ms` | `123,886 events/s` |
-| `2,001` | `454.3 KiB` | `30.18 ms` | `14.64 ms` | `17.64 ms` | `136,680 events/s` |
-
-## Where `flighttape` Fits in the Retrospective Line
-
-<p align="center">
-  <img src="media/retrospective-arc.svg" alt="Retrospective Line ten-repository architecture" width="900">
-</p>
-
-## Documentation
-
-- [Documentation Index](introduction.md) & [Searchable Handbook](https://david-engelmann.github.io/flighttape/)
-- [Operator & Integrator Guide](guide.md)
-- [Technical Architecture](architecture.md)
-- [Wire Formats & Exit Codes](formats.md)
-- [Ecosystem Comparison](comparison.md)
-- [Performance Benchmarks](performance.md)
-- [FAQ](faq.md)
+- [Searchable 12-Page Operator Handbook](https://david-engelmann.github.io/flighttape/) 
+- [Live WASM Tape Studio & Tamper Lab](https://david-engelmann.github.io/flighttape/playground/) ([docs/PLAYGROUND.md](playground.md))
+- [Why Flighttape](why.md), problem framing, measured runs, and reproduction commands
+- [Operator & Integrator Guide](guide.md) and [Rust Library Embedding](library.md)
+- [MCP Server & AI Client Plugins](mcp-and-plugins.md)
+- [Technical Architecture](architecture.md) and [Wire Formats & Exit Contracts](formats.md)
+- [Ecosystem Comparison](comparison.md), [Performance Benchmarks](performance.md), and [FAQ](faq.md)
+- [Examples](https://github.com/david-engelmann/flighttape/blob/main/examples/README.md), [CONTRACT.md](https://github.com/david-engelmann/flighttape/blob/main/CONTRACT.md), [CHANGELOG.md](https://github.com/david-engelmann/flighttape/blob/main/CHANGELOG.md), [CONTRIBUTING.md](https://github.com/david-engelmann/flighttape/blob/main/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](https://github.com/david-engelmann/flighttape/blob/main/CODE_OF_CONDUCT.md), and [SECURITY.md](https://github.com/david-engelmann/flighttape/blob/main/SECURITY.md)
 
 ## Status
 
-The tape format and all ten commands are built and run as a Rust binary, with the Python of the first ten rounds standing as the behavior reference the port is pinned against. The converter reads Claude Code session files. Converters for other harnesses are not built yet, and the format is the part that is meant to outlast any one harness.
+The standalone Rust library (`sha2` as sole runtime dependency), 13-subcommand CLI (`convert`, `convert-dir`, `validate`, `play`, `digest`, `verify`, `compare` with `--check`, `rollup`, `slice`, `screen`, `completions`, `mcp`, `mcp-config`, `-V`/`--version`), stdio MCP server, multi-client AI plugin bundles, zero-server WASM Tape Studio, and 12-page handbook are built at `v1.0.0` (with 63 closed specification perfection rounds in `CONTRACT.md`). The built-in converter reads Claude Code session files, and `docs/GUIDE.md` documents the `1.0` emitter contract for any other harness.
 
 ## License
 
 MIT. See [LICENSE](https://github.com/david-engelmann/flighttape/blob/main/LICENSE).
-
-## Rust Library API Reference
-
-Programmatic callers embedding `flighttape` as a Rust library crate can browse the hosted `rustdoc` reference at [`https://david-engelmann.github.io/flighttape/api/flighttape/index.html`](https://david-engelmann.github.io/flighttape/api/flighttape/index.html) (or run `cargo doc --no-deps --open` locally).

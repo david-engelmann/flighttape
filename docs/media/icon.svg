@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="flighttape emblem">
+  <defs>
+    <linearGradient id="ft-icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="ft-icon-acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#ft-icon-bg)" stroke="#1e293b" stroke-width="4"/>
+  <rect x="34" y="34" width="188" height="188" rx="36" fill="#171209" stroke="url(#ft-icon-acc)" stroke-width="4.5"/>
+  <circle cx="92" cy="112" r="30" fill="none" stroke="#fbbf24" stroke-width="7"/>
+  <circle cx="164" cy="112" r="30" fill="none" stroke="#fbbf24" stroke-width="7"/>
+  <circle cx="92" cy="112" r="8.5" fill="#fbbf24"/>
+  <circle cx="164" cy="112" r="8.5" fill="#fbbf24"/>
+  <line x1="92" y1="142" x2="164" y2="142" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+  <line x1="68" y1="176" x2="188" y2="176" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+</svg>

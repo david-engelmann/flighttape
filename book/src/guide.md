@@ -15,51 +15,55 @@
 
 # Flighttape Operator and Integrator Guide
 
-Flighttape defines one canonical JSON bundle (`tape_version` `"1.0"`) for a finished AI agent run, together with a ten-subcommand CLI and Rust library (`flighttape`) for converting, validating, digesting, playing back, comparing, rolling up, slicing, and screening recorded runs.
+Flighttape defines one canonical JSON bundle (`tape_version` `"1.0"`) for a finished AI agent run, together with a 13-subcommand CLI, zero-dependency stdio MCP server (`flighttape mcp`), zero-server WASM Tape Studio, and Rust library (`flighttape`) for converting, validating, digesting, playing back, comparing, rolling up, slicing, and screening recorded runs.
 
 Within the broader agent-telemetry stack, `flighttape` records a single finished run as one immutable artifact, whereas `onrecord` tracks claims across runs and downstream evaluators (`secondtake`, `unheard`, `retroforge`) consume validated `1.0` tapes directly.
 
 ## Contents
 
 1. [Installation](#1-installation)
-2. [CLI Reference (All 10 Subcommands)](#2-cli-reference-all-10-subcommands)
+2. [CLI Reference (All 13 Subcommands & Global Flags)](#2-cli-reference-all-13-subcommands--global-flags)
 3. [Path Redaction and Screening Boundaries](#3-path-redaction-and-screening-boundaries)
 4. [Canonical Form 1 and Tape Digests](#4-canonical-form-1-and-tape-digests)
 5. [Rust Library Embedding](#5-rust-library-embedding)
 6. [Third-Party Harness Adapter Specification](#6-third-party-harness-adapter-specification)
+7. [Shell Completions & `cargo-binstall`](#7-shell-completions--cargo-binstall)
 
 ---
 
 ## 1. Installation
 
-> **Note**: No tagged GitHub Release or `crates.io` package has been published yet, so installing from a local clone or `--git` is the active route today. The `install.sh`, `install.ps1`, `cargo install flighttape`, and `cargo binstall flighttape` routes below activate once `v1.0.0` is tagged and published.
+### Prebuilt Release Binary (`install.sh` & `install.ps1`)
 
-### Prebuilt Release Binary (`install.sh`)
-
-On Linux (`x86_64`, `aarch64`) and macOS (`x86_64`, `aarch64`), `install.sh` resolves the release, downloads the matching release archive and `SHA256SUMS` from GitHub Releases, verifies the archive's SHA-256 against `SHA256SUMS` (`sha256sum` or `shasum -a 256`), and installs `flighttape` to `$HOME/.local/bin`. No release has been published yet; the first follows the launch release sequence, and until it lands the source install below is the working route:
+On Linux (`x86_64`, `aarch64`) and macOS (`x86_64`, `aarch64`), `install.sh` resolves the release, downloads the matching archive and `SHA256SUMS` from GitHub Releases, verifies the archive SHA-256 digest before extraction, and installs `flighttape` to `$HOME/.local/bin`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/v1.0.0/install.sh | sh
 ```
 
 Pin a specific release tag or choose a custom install directory via environment variables:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/main/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/flighttape/v1.0.0/install.sh | \
   FLIGHTTAPE_VERSION=v1.0.0 FLIGHTTAPE_INSTALL_DIR=/usr/local/bin sh
 ```
 
-On Windows (`x86_64-pc-windows-msvc`), once a release is published, download `flighttape-x86_64-pc-windows-msvc.zip` and `SHA256SUMS` from [GitHub Releases](https://github.com/david-engelmann/flighttape/releases), verify the archive with `Get-FileHash -Algorithm SHA256`, and place `flighttape.exe` on `PATH`.
+On Windows (`x86_64-pc-windows-msvc`), run `install.ps1`:
 
-### From Crates.io or Source (`cargo install`)
+```powershell
+irm https://raw.githubusercontent.com/david-engelmann/flighttape/v1.0.0/install.ps1 | iex
+```
 
-With a Rust `1.78+` toolchain installed:
+### Homebrew, Crates.io, or Source (`cargo install`)
 
 ```sh
-# Install from crates.io once published
+# Crates.io (Rust 1.78+)
 cargo install flighttape --locked
 
-# Or install from a local git checkout
+# Homebrew formula
+brew install --formula packaging/homebrew/flighttape.rb
+
+# Local git checkout
 git clone https://github.com/david-engelmann/flighttape.git
 cd flighttape
 cargo install --path . --locked
@@ -67,7 +71,12 @@ cargo install --path . --locked
 
 ---
 
-## 2. CLI Reference (All 10 Subcommands)
+## 2. CLI Reference (All 13 Subcommands & Global Flags)
+
+Global flags:
+
+- `-h`, `--help`: Print top-level or subcommand usage and exit `0`.
+- `-V`, `--version`: Print `flighttape 1.0.0` and exit `0`.
 
 ### Exit Code Conventions
 
@@ -88,7 +97,7 @@ flighttape convert [-o OUTPUT] source
 - Reads `source` as raw bytes; lines that are invalid UTF-8, invalid JSON, non-objects, nested past depth 1,000, from a foreign `sessionId`, or non-message events are counted in `run.skipped_lines` rather than aborting conversion.
 - Redacts multi-segment POSIX absolute paths in `message.text`, `tool_result.content`, and `tool_call.input`, incrementing `run.redacted_values`.
 - Validates the resulting tape before emitting it (for example, an empty session file produces zero events, fails the `events` non-empty check, prints `defect, events must hold at least one event`, and exits `1`).
-- Writes 2-space indented JSON to `stdout` when `-o` / `--output` is omitted, or to `OUTPUT` when specified.
+- Writes 2-space indented JSON to `stdout` when `-o` / `--output` is omitted, or atomically through an exclusive `0600` sibling temporary file to `OUTPUT` when specified (refusing to overwrite the source file). Propagates `stdout` write/flush failures with exit `1`.
 
 ### 2.2 `convert-dir`
 
@@ -154,7 +163,7 @@ flighttape verify tape expected
 Compare two valid, digestible tapes (`first` as side `a`, `second` as side `b`) and emit a structured JSON diff report to `stdout`.
 
 ```sh
-flighttape compare first second
+flighttape compare [--check] first second
 ```
 
 - Validates and digests both inputs first (reporting errors on both sides if both are invalid) and exits `1` on any load, validation, or digest refusal.
@@ -165,7 +174,7 @@ flighttape compare first second
   - `measures`: union of `run.totals` keys across `a` and `b`, with exact integer `delta` where both sides are present
   - `redacted_values` and `skipped_lines`: side values and deltas
   - `events`: `count`, `by_kind`, and event index lists `changed` (shared indices whose canonical event payload differs, ignoring `seq` when comparing), `added` (indices only in `b`), and `removed` (indices only in `a`).
-- Always exits `0` when both input tapes are valid and digestible, even when differences exist.
+- Without `--check`, exits `0` whenever both input tapes are valid and digestible. With `--check`, still prints the full JSON comparison and exits `1` when `outcome.changed` is `true` or any of `events.changed`, `events.added`, or `events.removed` is non-empty.
 
 ### 2.8 `rollup`
 
@@ -204,7 +213,7 @@ flighttape slice [--from FROM_SEQ] [--to TO_SEQ] [--kind KINDS] [-o OUTPUT] tape
     "events": 4
   }
   ```
-- **Pairing integrity**: The resulting slice must itself pass `validate_tape`. Selecting `--kind tool_result` without `--kind tool_call` (or setting `--from` after a `tool_call` whose `tool_result` falls inside the window) fails validation (`answers no earlier tool_call in this tape`) and exits `1` without writing output.
+- **Pairing integrity & atomic `-o` writes**: The resulting slice must itself pass `validate_tape`. Selecting `--kind tool_result` without `--kind tool_call` (or setting `--from` after a `tool_call` whose `tool_result` falls inside the window) fails validation (`answers no earlier tool_call in this tape`) and exits `1` without writing output. `slice -o` refuses overwriting the source tape and writes atomically through a `0600` sibling temporary file.
 
 ### 2.10 `screen`
 
@@ -228,6 +237,12 @@ flighttape screen [-o OUTPUT] tape
   When hits occur, each entry in `hits` records `{"seq": <int>, "field": "text|content|input", "in": "key|value", "paths": <int>}`. **The report never echoes the matched string or any substring of a detected path.**
 - **Exit code**: Exits `0` when `clean` is `true` (`paths_found == 0`), and exits `1` when `clean` is `false` (`paths_found > 0`) or on any read/validation/write failure. Note that when `-o OUTPUT` is supplied and `clean` is `false`, `screen` still writes the JSON report to `OUTPUT` and exits `1` so CI pipelines can both archive the report and fail the job.
 - **Input protection and atomic write**: `screen -o` resolves both `tape` and `OUTPUT`, refuses symlink loops (`error, the output path cannot be resolved`), refuses to overwrite the input tape by path or Unix hardlink (`error, a screen report never overwrites the tape`), and writes via an exclusive mode `0600` sibling temporary file (`<name>.<8-hex-chars>`) renamed over `OUTPUT`.
+
+### 2.11 `completions`, `mcp`, and `mcp-config`
+
+- `flighttape completions <bash|zsh|fish|powershell>`: prints the shell completion script covering all 13 subcommands and flags to `stdout`.
+- `flighttape mcp`: runs the zero-dependency JSON-RPC 2.0 stdio MCP server exposing seven tools (`validate_tape`, `digest_tape`, `play_tape`, `screen_tape`, `compare_tapes`, `rollup_tapes`, `convert_session`). See [MCP-AND-PLUGINS.md](mcp-and-plugins.md).
+- `flighttape mcp-config <claude-code|codex|cursor|gemini>`: prints a ready-to-paste client configuration snippet to `stdout`.
 
 ---
 
@@ -461,7 +476,7 @@ flighttape play candidate.tape.json
 
 ### Fast Binary Install via `cargo-binstall`
 
-If you use [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall), `Cargo.toml` carries `[package.metadata.binstall]` so prebuilt GitHub Release archives install without local compilation once the first release is published:
+If you use [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall), `Cargo.toml` carries `[package.metadata.binstall]` so prebuilt GitHub Release archives install without local compilation:
 
 ```sh
 cargo binstall flighttape
@@ -469,19 +484,19 @@ cargo binstall flighttape
 
 ### Shell Tab Completion
 
-Static zero-dependency completion scripts ship under `completions/` (and inside every release archive):
+Generate completion scripts directly from the binary or source the shipped files under `completions/`:
 
 ```sh
 # Bash
-source completions/flighttape.bash
+flighttape completions bash > ~/.local/share/bash-completion/completions/flighttape
 
-# Zsh (place _flighttape on your $fpath)
-fpath=(./completions $fpath) && autoload -Uz compinit && compinit
+# Zsh
+flighttape completions zsh > ~/.zfunc/_flighttape
 
 # Fish
-cp completions/flighttape.fish ~/.config/fish/completions/
+flighttape completions fish > ~/.config/fish/completions/flighttape.fish
 
 # PowerShell
-. ./completions/flighttape.ps1
+flighttape completions powershell | Out-String | Invoke-Expression
 ```
 
