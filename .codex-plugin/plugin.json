@@ -1,0 +1,39 @@
+{
+  "name": "flighttape",
+  "version": "1.0.0",
+  "description": "Canonical JSON flight tapes for finished AI agent runs with automatic POSIX path redaction, Canonical Form 1 SHA-256 digests, pairwise comparison, slicing, and path-leak screening.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/flighttape/",
+  "repository": "https://github.com/david-engelmann/flighttape",
+  "license": "MIT",
+  "keywords": ["agents", "telemetry", "trace", "audit", "jsonl", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "flighttape": {
+      "command": "flighttape",
+      "args": ["mcp"]
+    }
+  },
+  "interface": {
+    "displayName": "flighttape",
+    "shortDescription": "Canonical JSON flight tapes, SHA-256 digests, diffs, and leak screening for agent runs",
+    "longDescription": "Convert raw Claude Code JSONL session logs into canonical tape_version 1.0 JSON bundles with automatic POSIX path redaction, Canonical Form 1 SHA-256 digests, pairwise run comparisons, directory rollups, provenance-linked slicing, and path-leak screening.",
+    "developerName": "david-engelmann",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://david-engelmann.github.io/flighttape/",
+    "privacyPolicyURL": "https://david-engelmann.github.io/flighttape/security.html#privacy-notice",
+    "termsOfServiceURL": "https://david-engelmann.github.io/flighttape/security.html#terms-of-use",
+    "defaultPrompt": [
+      "Convert examples/session-a.jsonl and verify its Canonical Form 1 SHA-256 digest",
+      "Compare examples/session-a.jsonl and examples/session-b.jsonl after converting both",
+      "Screen a converted flight tape for unredacted POSIX filesystem paths"
+    ],
+    "composerIcon": "./docs/media/icon.png",
+    "logo": "./docs/media/icon.png",
+    "screenshots": ["./docs/assets/social-card.png"]
+  }
+}

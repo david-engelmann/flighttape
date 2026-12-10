@@ -3,7 +3,7 @@
 //!
 //! Identity across the Retrospective Line rests on Canonical Form 1 (`FT-26`): UTF-16 code-unit
 //! key ordering, ECMAScript shortest round-trip IEEE-754 floats, arbitrary-precision integers up
-//! to 4,300 digits, and lowercase SHA-256 digests (`[`tape_digest`]`).
+//! to 4,300 digits, and lowercase SHA-256 digests ([`tape_digest`]).
 //!
 //! # Library Overview
 //!
@@ -12,6 +12,7 @@
 //! - **Validation & Duration**: [`validate_tape`], [`tape_duration`]
 //! - **Conversion & Screening**: [`convert_file`], [`convert_lines`], [`screen_tape`]
 //! - **Comparison, Slicing & Rollups**: [`compare_tapes`], [`slice_tape`], [`rollup_report`], [`render_tape`]
+//! - **Stdio MCP Server**: [`mcp::run_mcp_stdio`], [`mcp::serve_io`]
 //!
 //! ```text
 //! let tape = flighttape::parse(&raw_json)?;
@@ -28,6 +29,7 @@ pub mod dumps;
 pub mod helptext;
 pub mod identity;
 pub mod json;
+pub mod mcp;
 pub mod outcome;
 pub mod play;
 pub mod printable;

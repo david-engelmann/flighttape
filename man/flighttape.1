@@ -1,16 +1,25 @@
-.TH FLIGHTTAPE 1 "2026-11-27" "flighttape 1.0.0" "Retrospective Line"
+.TH FLIGHTTAPE 1 "2026-12-09" "flighttape 1.0.0" "Retrospective Line"
 .SH NAME
-flighttape \- record, validate, digest, and compare agent session tapes
+flighttape \- record, validate, digest, compare, and serve canonical AI agent session tapes
 .SH SYNOPSIS
 .B flighttape
+.RB [ \-h | \-V ]
 .I command
 .RI [ arguments ... ]
 .SH DESCRIPTION
 .B flighttape
-converts raw AI agent session logs into self-contained, path-redacted
+converts raw Claude Code AI agent session logs into self-contained, path-redacted
 .B tape_version 1.0
 JSON bundles and provides deterministic validation, Canonical Form 1
-SHA-256 digests, playback, screening, slicing, comparison, and rollups.
+SHA-256 digests, playback, screening, slicing, comparison, rollups, and a
+zero-dependency stdio MCP server.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show help message and exit.
+.TP
+.BR \-V ", " \-\-version
+Show program version number and exit.
 .SH COMMANDS
 .TP
 .BI "convert " "input.jsonl " "[\-o " "out.tape.json" "]"
@@ -31,8 +40,10 @@ Verify that a tape matches an expected Canonical Form 1 SHA-256 digest.
 .BI "play " "tape.json"
 Render a human-readable transcript of messages, calls, and totals.
 .TP
-.BI "compare " "first.tape.json second.tape.json"
-Emit a structured JSON diff of outcomes, totals, and changed events.
+.BI "compare " "[\-\-check] first.tape.json second.tape.json"
+Emit a structured JSON diff of outcomes, totals, and changed events. With
+.BR \-\-check ,
+exit 1 when outcomes or events differ.
 .TP
 .BI "rollup " "dir"
 Aggregate outcomes, token totals, and defects across a directory.
@@ -46,22 +57,32 @@ Extract a contiguous event slice with provenance in run.slice_of
 .TP
 .BI "screen " "tape.json " "[\-o " "report.json" "]"
 Audit a tape for unredacted POSIX paths without echoing raw strings.
+.TP
+.BI "completions " "bash|zsh|fish|powershell"
+Print a shell completion script to stdout.
+.TP
+.B "mcp"
+Run the local zero-dependency JSON-RPC 2.0 stdio MCP server.
+.TP
+.BI "mcp-config " "claude-code|codex|cursor|gemini"
+Print a ready-to-paste MCP client configuration snippet.
 .SH EXIT STATUS
 .TP
 .B 0
-Command succeeded and validation or verification passed.
+Command succeeded and validation, verification, or diff check passed.
 .TP
 .B 1
-Validation failure, digest mismatch, path hit, or I/O refusal.
+Validation failure, digest mismatch, compare --check diff, path hit, or I/O refusal.
 .TP
 .B 2
-Command-line usage error.
+Command-line usage error or invalid argument encoding.
 .SH EXAMPLES
 .nf
 flighttape convert examples/session-a.jsonl -o run.tape.json
 flighttape validate run.tape.json
 flighttape screen run.tape.json
 flighttape digest run.tape.json
+flighttape compare --check run-a.tape.json run-b.tape.json
 .fi
 .SH SEE ALSO
-https://github.com/david-engelmann/flighttape
+https://david-engelmann.github.io/flighttape/

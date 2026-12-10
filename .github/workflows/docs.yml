@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: build mdBook and rustdoc
+    name: build mdBook, WASM playground, and rustdoc
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,22 +26,35 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install Rust stable
+      - name: Install Rust stable with wasm32
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - name: Setup mdBook
         uses: peaceiris/actions-mdbook@v2
         with:
           mdbook-version: "0.4.40"
-      - name: Build mdBook handbook and /api/ rustdoc reference
+      - name: Setup wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          version: "v0.13.1"
+      - name: Build mdBook handbook, WASM playground, and /api/ rustdoc reference
         shell: bash
         env:
           RUSTDOCFLAGS: "-D warnings"
         run: |
           set -euo pipefail
-          mkdir -p book/src/media
+          mkdir -p book/src/media book/src/assets
           cp docs/media/* book/src/media/
+          cp docs/assets/* book/src/assets/
           mdbook build book
           cp docs/media/social-card.png book/book/social-card.png
+
+          wasm-pack build playground --target web --out-dir web/pkg --release
+          mkdir -p book/book/playground
+          cp -r playground/web/* book/book/playground/
+          rm -f book/book/playground/pkg/.gitignore
+
           cargo doc --no-deps --locked
           mkdir -p book/book/api
           cp -r target/doc/* book/book/api/

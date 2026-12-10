@@ -184,3 +184,21 @@ fn schema_types_is_error_as_a_boolean() {
     let expected = parse(r#"{"type": "boolean"}"#).unwrap();
     assert_eq!(props.get("is_error"), Some(&expected));
 }
+
+#[test]
+fn schema_covers_slice_of_and_event_message_fields() {
+    let schema = load_schema();
+    let run_props = at(&schema, &["properties", "run", "properties"]);
+    let slice_of = run_props.get("slice_of").expect("run.slice_of documented");
+    let slice_props = slice_of.get("properties").expect("slice_of.properties");
+    assert!(slice_props.get("digest").is_some());
+    assert!(slice_props.get("from").is_some());
+    assert!(slice_props.get("to").is_some());
+    assert!(slice_props.get("kinds").is_some());
+    assert!(slice_props.get("events").is_some());
+
+    let event_props = at(&schema, &["properties", "events", "items", "properties"]);
+    assert!(event_props.get("role").is_some());
+    assert!(event_props.get("text").is_some());
+    assert!(event_props.get("input").is_some());
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="flighttape five-stage recording and verification architecture">
+  <defs>
+    <linearGradient id="ft-hw-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <pattern id="ft-hw-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="332" rx="18" fill="url(#ft-hw-bg-light)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="332" rx="18" fill="url(#ft-hw-grid-light)"/>
+  <text x="34" y="44" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="700" fill="#0f172a">How Flighttape Normalizes, Pins, and Screens Runs</text>
+  <text x="34" y="68" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" fill="#475569">Every run converts once into tape_version 1.0; every reader verifies the same Canonical Form 1 SHA-256 digest.</text>
+  <rect x="32" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <rect x="46" y="112" width="182" height="30" rx="8" fill="#eff6ff"/>
+  <text x="137" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#1d4ed8">1. INGEST LOG</text>
+  <text x="137" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Claude Code JSONL</text>
+  <rect x="48" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="137" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Skips corrupt lines cleanly</text>
+  <line x1="244" y1="201" x2="260" y2="201" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <rect x="262" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="276" y="112" width="182" height="30" rx="8" fill="#fffbeb"/>
+  <text x="367" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#b45309">2. REDACT PATHS</text>
+  <text x="367" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Multi-segment POSIX</text>
+  <rect x="278" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="367" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Basename + redacted count</text>
+  <line x1="474" y1="201" x2="490" y2="201" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <rect x="492" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="506" y="112" width="182" height="30" rx="8" fill="#f0fdf4"/>
+  <text x="597" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#15803d">3. VALIDATE TAPE</text>
+  <text x="597" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Schema + seq + pairing</text>
+  <rect x="508" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="597" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Monotonic ISO timestamps</text>
+  <line x1="704" y1="201" x2="720" y2="201" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <rect x="722" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#5b21b6" stroke-width="1.4"/>
+  <rect x="736" y="112" width="182" height="30" rx="8" fill="#f5f3ff"/>
+  <text x="827" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#5b21b6">4. CANONICAL PIN</text>
+  <text x="827" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Canonical Form 1 SHA-256</text>
+  <rect x="738" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="827" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Digest never stored in file</text>
+  <line x1="934" y1="201" x2="950" y2="201" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <rect x="952" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
+  <rect x="966" y="112" width="182" height="30" rx="8" fill="#fef2f2"/>
+  <text x="1057" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#b91c1c">5. READ &amp; GATE</text>
+  <text x="1057" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">CLI, MCP &amp; WASM Studio</text>
+  <rect x="968" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1057" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">compare --check + screen</text>
+</svg>

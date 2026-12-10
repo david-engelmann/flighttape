@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Canonical Form 1 identity, path leak screening, and tamper or diff checks">
+  <defs>
+    <linearGradient id="ft-ct-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <pattern id="ft-ct-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="332" rx="18" fill="url(#ft-ct-bg-light)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="332" rx="18" fill="url(#ft-ct-grid-light)"/>
+  <text x="34" y="44" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="700" fill="#0f172a">Canonical Form 1 Identity vs. Leak Screening vs. CI Gates</text>
+  <text x="34" y="68" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" fill="#475569">Portable byte canonicalization across languages, non-echoing path screening, and atomic output guarantees.</text>
+
+  <rect x="34" y="96" width="356" height="206" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <rect x="52" y="114" width="320" height="28" rx="8" fill="#eff6ff"/>
+  <text x="212" y="132" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#1d4ed8">1. CANONICAL FORM 1 (FT-26)</text>
+  <text x="52" y="170" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#334155">UTF-16 key sort | 4300-digit ints</text>
+  <text x="52" y="196" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#1d4ed8">ECMAScript shortest round-trip f64</text>
+  <text x="52" y="234" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" fill="#1e293b">Same bytes on Python, Rust, and WASM.</text>
+  <text x="52" y="258" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#475569">Refuses NaN, Infinity, lone surrogates.</text>
+  <text x="52" y="282" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#1d4ed8">verify checks 1-byte tamper in ms</text>
+
+  <rect x="422" y="96" width="356" height="206" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="440" y="114" width="320" height="28" rx="8" fill="#fffbeb"/>
+  <text x="600" y="132" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#b45309">2. REDACTION &amp; SCREEN AUDIT</text>
+  <text x="440" y="170" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#334155">/Users/alice/app.py -&gt; app.py</text>
+  <text x="440" y="196" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#b45309">screen catches leftover POSIX paths</text>
+  <text x="440" y="234" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" fill="#1e293b">Walks message.text, content, input.</text>
+  <text x="440" y="258" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#475569">Reports event seq &amp; path, never raw text.</text>
+  <text x="440" y="282" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#b45309">screen -o refuses input overwrite</text>
+
+  <rect x="810" y="96" width="356" height="206" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="828" y="114" width="320" height="28" rx="8" fill="#f0fdf4"/>
+  <text x="988" y="132" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#15803d">3. DIFF, ROLLUP &amp; SLICE</text>
+  <text x="828" y="170" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#334155">compare --check a.json b.json</text>
+  <text x="828" y="196" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" fill="#15803d">slice --from 0 --to 3 -o out.json</text>
+  <text x="828" y="234" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" fill="#1e293b">Atomic sibling-temp 0600 file writes.</text>
+  <text x="828" y="258" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#475569">Slices carry run.slice_of.digest pin.</text>
+  <text x="828" y="282" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#15803d">compare --check exits 1 on CI diff</text>
+</svg>

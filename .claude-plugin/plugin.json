@@ -1,0 +1,21 @@
+{
+  "name": "flighttape",
+  "version": "1.0.0",
+  "description": "Canonical JSON flight tapes for finished AI agent runs: convert Claude Code sessions with automatic POSIX path redaction, validate invariants, compute Canonical Form 1 SHA-256 digests, compare runs, slice with provenance, and screen for path leaks.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/flighttape/",
+  "repository": "https://github.com/david-engelmann/flighttape",
+  "documentationUrl": "https://david-engelmann.github.io/flighttape/",
+  "license": "MIT",
+  "keywords": ["agents", "telemetry", "trace", "audit", "jsonl", "mcp"],
+  "icon": "./docs/media/icon.png",
+  "mcpServers": {
+    "flighttape": {
+      "command": "flighttape",
+      "args": ["mcp"]
+    }
+  }
+}

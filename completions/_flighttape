@@ -3,16 +3,19 @@
 _flighttape() {
     local -a subcommands
     subcommands=(
-        'convert:flighttape convert subcommand'
-        'convert-dir:flighttape convert-dir subcommand'
-        'validate:flighttape validate subcommand'
-        'digest:flighttape digest subcommand'
-        'verify:flighttape verify subcommand'
-        'play:flighttape play subcommand'
-        'compare:flighttape compare subcommand'
-        'rollup:flighttape rollup subcommand'
-        'slice:flighttape slice subcommand'
-        'screen:flighttape screen subcommand'
+        'convert:convert a session file to a tape'
+        'convert-dir:convert every session file in a directory'
+        'validate:validate a tape file'
+        'play:play a tape back as a timeline'
+        'digest:print a tape digest'
+        'verify:check a tape against a digest'
+        'compare:compare two tapes'
+        'rollup:roll up every tape in a directory'
+        'slice:cut a slice out of a tape'
+        'screen:screen a tape for absolute paths'
+        'completions:print shell completion script'
+        'mcp:run local stdio MCP server'
+        'mcp-config:print MCP client configuration snippet'
     )
     if (( CURRENT == 2 )); then
         _describe -t commands 'flighttape subcommand' subcommands
@@ -25,10 +28,13 @@ _flighttape() {
         digest) _arguments -s '-h[show help]' '--help[show help]' '*:file:_files' ;;
         verify) _arguments -s '-h[show help]' '--help[show help]' '*:file:_files' ;;
         play) _arguments -s '-h[show help]' '--help[show help]' '*:file:_files' ;;
-        compare) _arguments -s '-h[show help]' '--help[show help]' '*:file:_files' ;;
+        compare) _arguments -s '--check[exit 1 when outcomes or events differ]' '-h[show help]' '--help[show help]' '*:file:_files' ;;
         rollup) _arguments -s '-h[show help]' '--help[show help]' '*:dir:_files -/' ;;
-        slice) _arguments -s '--from=[seq]:seq:' '--to=[seq]:seq:' '--kind=[event kind]:kind:(message tool_call tool_result diff note)' '-o+[file path]:file:_files' '--output=[file path]:file:_files' '-h[show help]' '--help[show help]' '*:file:_files' ;;
+        slice) _arguments -s '--from=[seq]:seq:' '--to=[seq]:seq:' '--kind=[event kind]:kind:(session_start message tool_call tool_result diff spend note session_end)' '-o+[file path]:file:_files' '--output=[file path]:file:_files' '-h[show help]' '--help[show help]' '*:file:_files' ;;
         screen) _arguments -s '-o+[file path]:file:_files' '--output=[file path]:file:_files' '-h[show help]' '--help[show help]' '*:file:_files' ;;
+        completions) _arguments -s '-h[show help]' '--help[show help]' '1:shell:(bash zsh fish powershell)' ;;
+        mcp) _arguments -s '-h[show help]' '--help[show help]' ;;
+        mcp-config) _arguments -s '-h[show help]' '--help[show help]' '1:client:(claude-code codex cursor gemini)' ;;
         *) _files ;;
     esac
 }
