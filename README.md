@@ -249,7 +249,7 @@ Published on [`crates.io`](https://crates.io/crates/flighttape) (`v1.0.0`, OIDC 
 
 ## Status
 
-The standalone Rust library (`sha2` as sole runtime dependency), 13-subcommand CLI (`convert`, `convert-dir`, `validate`, `play`, `digest`, `verify`, `compare` with `--check`, `rollup`, `slice`, `screen`, `completions`, `mcp`, `mcp-config`, `-V`/`--version`), stdio MCP server, multi-client AI plugin bundles, zero-server WASM Tape Studio, and 12-page handbook are built at `v1.0.0` (with 63 closed specification perfection rounds in `CONTRACT.md`). The built-in converter reads Claude Code session files, and `docs/GUIDE.md` documents the `1.0` emitter contract for any other harness.
+The standalone Rust library (`sha2` as sole runtime dependency), 13-subcommand CLI (`convert`, `convert-dir`, `validate`, `play`, `digest`, `verify`, `compare` with `--check`, `rollup`, `slice`, `screen`, `completions`, `mcp`, `mcp-config`, `-V`/`--version`), stdio MCP server, multi-client AI plugin bundles, zero-server WASM Tape Studio, and 12-page handbook are built at `v1.0.0`. The built-in converter reads Claude Code session files, and `docs/GUIDE.md` documents the `1.0` emitter contract for any other harness.
 
 ## License
 
