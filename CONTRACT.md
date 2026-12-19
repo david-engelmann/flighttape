@@ -19281,3 +19281,138 @@ held to the standard of the surface it feeds.
   guards stand at 371 nonempty timestamp lines
   and 6,284 number-sweep lines, counted from
   the base tree's own fixtures.
+
+- FT-399. Validate seams and harnesses. The
+  shipped binary validates tapes at every
+  probed depth through 200,000 events with no
+  failure at any point; the oracle's validate
+  seams stand at wrap 0 with the standard
+  runner accepting 9,994 and refusing 9,995
+  and the module route accepting 9,991 and
+  refusing 9,992, and at wrap 4 with the
+  standard runner accepting 9,990 and refusing
+  9,991 and the module route accepting 9,987
+  and refusing 9,988. The digest battery
+  stands at 40 cells with 0 failures. The
+  command battery stands at 14 cells with 0
+  failures under the amended FT-77 expectation
+  this item records, and the FT-77 cell and
+  its disposition stand as follows. The cell's
+  recorded expectation is the posture FT-77
+  states in its own words: at the CLI the
+  raw-byte cells measure a posture under which
+  the entry point's std::env::args collection
+  panics on a non-UTF8 argument and the
+  library wrapper returns 1, which is how the
+  cell passed at Round 63 (exit 1, the panic
+  line carrying the run-scoped thread
+  identifier 203524). That posture no longer
+  stands in the shipped code: the v1.0.0
+  launch landing (PR 104) guards the argv
+  layer with an args_os UTF-8 check ahead of
+  the old posture, and Round 64 carried the
+  cell's expectation forward unamended for the
+  owner's disposition, claiming no figure
+  against it. The owner has charged the
+  disposition to this round, and this item
+  executes it: the cell's expectation is
+  amended by this appended record, FT-77's
+  original text standing unrewritten. The
+  guard's posture stands probed fresh at this
+  lane's hand on this round's base binary in
+  the same four argv shapes the Round 64 red
+  team used (the non-UTF8 argument in first
+  position, in second position, in third
+  position, and as a lone argument): in every
+  shape the binary exits 2 with stdout empty
+  and no digest emitted; stderr is the usage
+  text, its choice list carrying completions,
+  mcp, and mcp-config, closing with the one
+  line "flighttape: error: command line
+  arguments must be valid UTF-8"; no panic
+  text and no thread identifier stands
+  anywhere in the output, and the refusal is
+  whole-argv, identical in every position,
+  ahead of any command dispatch. The amended
+  expectation, standing as the cell's form
+  from this round forward, is that posture: a
+  non-UTF8 argument anywhere in argv refuses
+  whole-argv at exit 2 with the usage text and
+  the valid-UTF-8 error line, stdout empty,
+  and no digest emitted. The battery's cell
+  stands amended to the new expectation in the
+  lane's instrument, and the battery stands at
+  14 cells with 0 failures under it, the cell
+  passing at exit 2 with the usage text in its
+  stderr. The differential stands at 117 cases
+  with 30 divergences and 0 file divergences:
+  case 64's divergence stands in its
+  contracted form (slice deep600.json, exit 1
+  against 0, stdout and stderr differing), and
+  the twenty-nine further divergences stand
+  wholly in the usage and error-text surface,
+  seventeen of the thirty carrying a stdout
+  difference and fourteen a stderr difference
+  with case 64 counted in both, every one
+  traceable to PR 104's landed surface (the
+  usage and choice lists now carrying the
+  three added subcommands completions, mcp,
+  and mcp-config and the -V flag, and the
+  hardened error text), with exit codes
+  agreeing on all 117 cases but case 64, the
+  only exit mismatch in the run, and the
+  produced files identical on all 117. The pin
+  suite stands at 241 passed and 0 failed over
+  19 targets at the pinned tree
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e
+  (the suite's own summary counts 18 targets,
+  the Doc-tests section at zero tests standing
+  as the nineteenth line of its cargo log, the
+  same shape as Round 64's own log; the pin
+  tree's own library unittests are 3, not the
+  base tree's 7, per FT-290), the pin gate
+  binary standing at md5
+  621c8a520e4a503903e565c48b989016 at this
+  lane's pin target path. The mutation bite
+  stands: one byte at offset 17800 of the pin
+  extraction's tests/convert.rs flipped from c
+  to d and verified landed by re-reading the
+  file, cargo test on the convert target at 33
+  passed and 1 failed with exit 101, and the
+  file restored byte for byte to its pin blob
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+  The golden stands by digest alone: the
+  golden fixture of 1,661 bytes converts to a
+  tape of 1,663 bytes byte-identical on all
+  three arms, digesting to
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  with verify exit 0. The oracle final Python
+  tree
+  eca7b60dac2114ff026f8856fd19de05867d7304
+  stands verified through the local clone's
+  object store alone, its eleven
+  src/flighttape files matching the working
+  extraction with zero mismatches.
+
+- FT-400. Volume at the fresh seed 20280514.
+  The generated corpus stands at 21,035 lines
+  and 7,736,621 bytes across 27 sessions, the
+  deepest nesting 122 and the widest object
+  500, the same shape as Round 64's corpus at
+  its own seed. All nineteen volume cells
+  pass: the long-haul session of 7,500 events
+  converts, digests, verifies, validates,
+  plays, rolls up, compares against itself,
+  and slices clean, its run totals at 750,000
+  input tokens, 135,000 output tokens, 0 cache
+  creation tokens, 748,500 cache read tokens,
+  1,500 tool calls, and 4,500 messages, its
+  tape digest
+  f418e6dfa9bf15b454ecd6ffc9e657fab7ef41cbbefd7810055590e63e4687c6,
+  standing apart from Round 64's fe863a2a,
+  Round 63's a98afff4, Round 62's 0e9750ef,
+  and Round 61's 789337eb as the fresh seed
+  requires; the digest window, the day and
+  tree convert-dir runs (25 files), the
+  deep-wide conversions, and the dirty screens
+  all pass. Failures 0.
