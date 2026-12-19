@@ -19235,3 +19235,49 @@ held to the standard of the surface it feeds.
   notice beyond the owner's own claim names
   Round 65's surface, and no notice flags this
   lane's assembled gate inputs.
+
+- FT-398. Base gate and depth law on the
+  current main tree
+  530cf8399e3a99a5348b37ac0f334ede5e99f1a1,
+  assembled fresh through the API and verified
+  blob for blob (153 blobs). The base gate
+  stands green whole: cargo build exit 0 with
+  the binary at md5
+  e9ad445a49e588d1a79988d8341006ae at the
+  round's own target path, 254 cargo tests
+  passing with 0 failed in the split as it now
+  stands (library 7, cli 27, compare 19,
+  convert 34, digest_cli 5, identity 13, json
+  8, mcp 1, play 17, redaction 12, robustness
+  15, rollup 22, scale 3, schema 6, screen 15,
+  slice 24, timestamps 1, validate 25, binary
+  unit tests 0, doc tests 0) over 20 targets,
+  clippy under -D warnings exit 0, fmt check
+  exit 0, and the codepoint scan over the tree
+  at U+2014 0 and U+2013 0. The split stands
+  unmoved from Round 64's: the tree's code is
+  the launch tree's code, the only difference
+  between this round's base tree and Round
+  64's closure tree being this contract's own
+  record, and the FT-220 split stands as the
+  split of record for the pre-launch tree and
+  is not disturbed in its own items.
+  Calibration holds: the 100-event digest is
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  on all three arms (the shipped binary, the
+  standard runner, and the module route), the
+  arms identical at 1, 10, and 100 events. The
+  digest depth seams hold at wrap 0: the
+  binary accepts 997 and refuses 998, the
+  standard runner accepts 991 and refuses 992,
+  the module route accepts 989 and refuses
+  990; at wrap 4 the seams shift by exactly
+  the wrap: binary 993 and 994, standard 987
+  and 988, module 985 and 986. The identity
+  walk holds: all three arms byte-identical
+  through n=989, the binary printing
+  c8aea7c35b5ac54eed01b941 at the 997 seam
+  where both oracle arms refuse. The corpus
+  guards stand at 371 nonempty timestamp lines
+  and 6,284 number-sweep lines, counted from
+  the base tree's own fixtures.
