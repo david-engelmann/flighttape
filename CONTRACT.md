@@ -18979,3 +18979,55 @@ held to the standard of the surface it feeds.
   with the settlement of this round's pull
   request, the shell's true final form charged
   to it expressly.
+
+- FT-396. Repair record, appended after the
+  round's closure and standing outside the
+  span FT-390 to FT-395, in answer to the red
+  team's finding at the Round 64 gate. FT-395
+  states that a full scan of the closure tree
+  confirms that no rounds sentence stands
+  anywhere in the repo's public text, the
+  sentence's only standings in the tree being
+  inside this contract's own record items, and
+  the pull request body repeats the claim in
+  the same words. The claim is false against
+  the round's own head tree: the sentence
+  "(with 63 closed specification perfection
+  rounds in `CONTRACT.md`)" stands at
+  README.md line 252 and at
+  book/src/introduction.md line 252, the only
+  two standings of the word rounds in the
+  tree's public text outside this contract,
+  the remaining standings being rustdoc in
+  src/identity.rs on ECMAScript rounding, in
+  no programme sense. Rounds 60 and 61 removed
+  the earlier rounds lines from those two
+  files, as FT-395 recounts; the sentence
+  entered both files afterward in the v1.0.0
+  launch rewrite (PR 104, on Main's route,
+  outside this round), in a parenthetical form
+  the lane's scan did not catch. This repair
+  commit removes the parenthetical from both
+  files, each file otherwise byte-identical,
+  restoring the state Rounds 60 and 61
+  established, and a full scan of the repair
+  head confirms that no rounds sentence stands
+  anywhere in the repo's public text, the
+  sentence's only standings in the tree being
+  inside this contract's own record items. The
+  repair-record census stands at ten without
+  this record, FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328, and
+  FT-365, and at eleven with it, this record
+  FT-396 standing as its eleventh, named here
+  as such. FT-395 stands unrewritten, and the
+  pull request body's rounds-scan sentence
+  stands corrected on the pull request record,
+  the appendix preserved byte for byte.
+  FT-395's charge of the shell's true final
+  form, laid on the next round's settlement,
+  stands carried to that settlement, which
+  opens at FT-397. This record changes no
+  code, and the closure gate stands as
+  contracted on the closure head
+  191adf7c5bceb8bb2cbe7bfef3c14eb821535cd3.
