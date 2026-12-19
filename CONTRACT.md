@@ -19885,3 +19885,65 @@ held to the standard of the surface it feeds.
   window, the day and tree convert-dir runs
   (25 files), the deep-wide conversions, and
   the dirty screens all pass. Failures 0.
+
+- FT-407. Machinery and execution course. The
+  round's heavy legs ran locally under this
+  lane's own lock (ft66-lane.lock, flock), the
+  standing local course, and the course stands
+  disclosed whole. The Codespace course stands
+  closed account-wide on billing, starts
+  refused with HTTP 402 since 2026-12-01, so
+  no codespace attempt was spent this round
+  and the local course is the course of
+  record; a second bar stands independently of
+  the billing block, nine of the campaign's
+  twelve stages executing against the oracle
+  tree eca7b60d, reachable only through the
+  local clone's object store (FT-133) and not
+  through the API or a fresh clone, so no
+  codespace could carry the round's full gate
+  as shaped in any case. The campaign runner
+  launched bare at 2026-12-19T19:29:54Z, the
+  Round 60 deadlock lesson applied (no outer
+  flock on the file the runner flocks
+  internally for its heavy stages), and banked
+  setup, the base gate, calibration, the
+  digest seams, the identity walk, the
+  validate seams, the digest battery, the
+  command battery under the amended FT-77
+  expectation, the differential, the volume
+  run at the fresh seed, and the golden on
+  attempt 0 before a runtime restart at about
+  20:18Z killed it during the pin suite
+  stage's build, before that stage banked
+  anything, its partial work counting nowhere;
+  relaunched bare at 2026-12-19T20:20:16Z, it
+  banked the pin suite on the relaunch, every
+  stage on attempt 0, and stood down with all
+  stages banked. The mutation bite was taken
+  at this lane's own hand under a caller-held
+  flock after the pin suite finished. The
+  machinery adaptation from the Round 65 lane
+  ran by exact string pairs, 24 files, each
+  verified free of stale markers, the
+  application programming interface helper
+  copied verbatim; the chain builder's step
+  list was re-read whole after adaptation and
+  verified renumbered to this round's items,
+  the miss class the Rounds 60 to 62 lanes
+  caught in that place checked expressly at
+  this lane's own hand and not present. No
+  charged change stands beyond renumbering:
+  the command battery's FT-77 cell already
+  stood amended to the post-launch expectation
+  the disposition at FT-399 records, and the
+  campaign's differential marker already took
+  the standing post-launch account of 30
+  divergences, the figure verified from the
+  run's own log before any claim rested on it.
+  Closure gate run 1 stands at FAIL FLAG 0
+  with the binary at md5
+  4f352198556d9fca20a7f2740c7bf0b6 at that
+  path. Every figure in FT-404 to FT-406
+  traces to this campaign's banked logs and
+  this lane's direct runs.
