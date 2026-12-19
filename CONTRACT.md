@@ -19526,3 +19526,219 @@ held to the standard of the surface it feeds.
   with the settlement of this round's pull
   request, the shell's true final form charged
   to it expressly.
+
+- FT-403. Settlement of Round 65. PR 108 is
+  read whole at this lane's hand: its body at
+  30,817 characters with the bot appendix
+  preserved byte for byte at offset 30,234
+  spanning 583, the pair summing exactly; the
+  body's own appendix sentence stands at the
+  same figures (offset 30234 spanning 583
+  characters). The body was posted in one
+  patch and read back byte-identical at 30,817
+  characters on the closure head. Its census
+  stands in merged form at four issue
+  comments, zero reviews, and zero review
+  comments. The Trunk note (comment
+  7871223191) was created 2026-12-19T17:10:49Z
+  and stood at 403 characters in its open
+  form; it reached its final merged form at
+  228 characters, its last edit
+  2026-12-19T18:38:34Z, one second after the
+  merge stamp. The review shell (comment
+  7871224363) reaches its TRUE FINAL FORM at
+  this read: 11,549 characters, created
+  2026-12-19T17:10:53Z and last edited
+  2026-12-19T17:19:32Z, after the body posted
+  and before the merge and unmoved since; it
+  stood at 11,937 characters at the body's
+  writing (the edit of 17:14:29Z), and the
+  edit of 17:19:32Z re-rendered its Merge Risk
+  block to the unassessed presentation in
+  which it now stands, its standing line (no
+  actionable comments were generated in the
+  recent review) unmoved and no finding
+  introduced by the re-render. Its walkthrough
+  is accurate: CONTRACT.md adds the Round 65
+  settlement, verification, volume, execution,
+  and closure records, and it documents the
+  amended expectation for non-UTF-8 arguments,
+  including the expected exit code, output,
+  and absence of a digest. Its change
+  assessment stands at effort 2 (Simple),
+  about 10 minutes, Change: Other, priority
+  p3, pinned to the closure head 3d7a5ba4. Its
+  Merge Risk stands Minimal up to 3d7a5 in
+  that re-rendered presentation, coverage
+  source and covered commit both
+  3d7a5ba4963dd42059898c1c1ec483e9ef7f415e at
+  kind reviewed, its one sentence observing
+  that the change adds Round 65 contract
+  records and clarifies the documented
+  response to non-UTF-8 arguments, that it
+  does not change runtime behavior, and that
+  no actionable merge-blocking risk is
+  established. Its Architecture risk stands at
+  Low up to the same head. Its pre-merge
+  checks stand at four passed in the final
+  form: Title check (passed; its full
+  explanation stating that the title names the
+  flighttape project and the round (Round 65)
+  with its ticket range (FT-397 to FT-402),
+  that the changeset is a documentation-only
+  addition to CONTRACT.md recording the Round
+  64 settlement and the Round 65 verification,
+  execution, and closure records, that the
+  title therefore refers to the real subject
+  of the change but does not say that the
+  change is a documentation or records update,
+  that it also does not name the main content,
+  which is the amended non-UTF-8 argument
+  expectation, that the title is partially
+  related, identifying the round rather than
+  the substance, and that the refine prefix
+  suggests a code refinement the changeset
+  does not contain, so the title may mislead a
+  reader scanning history), Description Check
+  (skipped, CodeRabbit's high-level summary is
+  enabled), Linked Issues check (skipped, no
+  linked issues found), and Out of Scope
+  Changes check (skipped, no linked issues
+  found). Its Finishing Touches carry the two
+  unacted Generate unit tests checkboxes and
+  the unticked Autofix checkbox, and a
+  CodeRabbit Verify invitation block stands in
+  the shell carrying a billing notice and no
+  finding. Its Recent review info stands at
+  Run ID d3be80d0-1d6d-4a03-b175-39c50bff3db8,
+  review profile CHILL, plan Advanced,
+  reviewing the files that changed from the
+  base of the pull request and between
+  72701349be55e9a7a0ff4114319458d40cc4535c and
+  3d7a5ba4963dd42059898c1c1ec483e9ef7f415e,
+  files selected for processing one
+  (CONTRACT.md), the included allowance used
+  with none remaining after it. It generated
+  no actionable comments in its own words, and
+  no review object and no review comments
+  stand on the pull request; no "Addressed in
+  commit" line stands anywhere on PR 108. The
+  owner's gate record (comment 7872474769)
+  stands at 924 characters, created
+  2026-12-19T18:29:18Z and never edited: gate
+  CLEAN on the head
+  3d7a5ba4963dd42059898c1c1ec483e9ef7f415e
+  (tree
+  eba9346df2be838b90d890a0f6454d6aa3d4bb3c,
+  CONTRACT.md at 822,384 bytes, FT-1 to FT-402
+  with FT-396 outside as a repair record),
+  spec fidelity PASS with no findings (13,048
+  chars) and one observation owing no repair,
+  standards APPROVE on one record-placement
+  Minor owing no repair (7,856 chars), red
+  team APPROVE with no findings (every limb
+  executed at its own hand on fresh
+  assemblies, the closing pair equal, the
+  FT-77 cell probed in the four argv shapes
+  under its amended expectation), the FT-77
+  disposition standing executed at FT-399 by
+  appended record with the original
+  unrewritten, FT-83 standing carried open by
+  name with its ground closed in fact, and
+  hosted CI on the exact head at 20 check
+  runs, 19 success and 1 skipped, none failed,
+  read at three hands. The enqueue (comment
+  7872475284) stands at 12 characters, "/trunk
+  merge", created 2026-12-19T18:29:20Z, the
+  last created of the census, and never
+  edited. The queue pull request (PR 109,
+  branch
+  trunk-merge/pr-108/b02cc89a-dcbf-4ef0-be6d-a8ecb14c7b17)
+  stands closed and unmerged. PR 108 merged
+  2026-12-19T18:38:33Z as
+  e601bacfa3ffb7aec05c98a1b3e807215860a53c
+  with the single parent
+  72701349be55e9a7a0ff4114319458d40cc4535c;
+  its merge tree
+  eba9346df2be838b90d890a0f6454d6aa3d4bb3c is
+  identical to the closure head's tree,
+  carrying the CONTRACT blob
+  244068bd78183fe64038b4323f5e32769012b655 at
+  822,384 bytes. Hosted CI on the head stands
+  at twenty-one check runs at this read,
+  twenty at success and one skipped, and six
+  workflow runs all at success (clean-install,
+  docs, and ci on the pull_request event, ci
+  and bench on the push event, and the CodeQL
+  dynamic run), one check run appended after
+  the owner's gate read of twenty, the
+  standing appending pattern. Round 65's gate
+  stands graded CLEAN at this settlement from
+  the three reports in the ft65-reviews folder
+  of the lane's records: spec fidelity PASS
+  (13,048 chars) with no findings at any grade
+  and one observation owing no repair,
+  standards APPROVE (7,856 chars) on one
+  record-placement Minor owing no repair, and
+  red team APPROVE (9,332 chars) with no
+  findings at any grade. No landing followed
+  the merge on main: current main stands at
+  the Round 65 merge itself,
+  e601bacfa3ffb7aec05c98a1b3e807215860a53c on
+  tree
+  eba9346df2be838b90d890a0f6454d6aa3d4bb3c
+  with 153 blobs, and it is this round's base
+  of record. FT-83 stands re-read in its
+  present shape on the current tree, each home
+  read at this hand: the repository
+  description carries the line "Canonical JSON
+  flight tapes for finished AI agent runs:
+  convert, validate, play back, digest,
+  compare, slice, screen, and serve via MCP.",
+  the storefront README's lede (its line 15)
+  carries the same line, and Cargo.toml's
+  description field carries the same line, the
+  three homes byte-identical at the one
+  136-character line; the v1.0.0 launch pass
+  settled the parity under its fleet-records
+  claim, which named the FT-83 settlement
+  expressly, so the three-different-sentences
+  divergence FT-83 was opened on no longer
+  stands in fact. FT-83 stands carried open by
+  name all the same: its formal disposition
+  remains David's to set, this round touches
+  none of the three homes, and storefront item
+  3 is stated on the body as the alignment now
+  stands. The repository homepage stands set
+  to
+  https://david-engelmann.github.io/flighttape/,
+  read live at this hand. The repair-record
+  census stands complete at eleven,
+  re-verified at this hand on the landed
+  contract: FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328,
+  FT-365, and FT-396 are the whole of the
+  items headed "Repair record" in the
+  contract, FT-396 the eleventh, appended
+  after Round 64's closure and standing
+  outside the Status range, which closes at
+  FT-402. The fresh volume seed for this
+  round, 20280528, the next fourteen-day step
+  after 20280514, occurs zero times in the
+  landed contract. The coordination read
+  stands as follows: the fleet-records tree
+  stands read at its main
+  7b49319f597ad2cf604bfb4b5eb2402ff442ce39
+  through the application programming
+  interface, with 4,449 notice files of which
+  60 name flighttape; the owner's Round 66
+  CLAIM (20261219T192600Z) stands as the
+  latest owner notice naming this round's
+  surface and the Round 65 landing notice
+  stands beside it, the v1.0.0 launch claim
+  and landing and the v1.1.0 converters claim
+  naming other surfaces and standing
+  discharged or routed on their own routes; no
+  notice beyond the owner's own claim names
+  Round 66's surface, and no notice flags this
+  lane's assembled gate inputs.
