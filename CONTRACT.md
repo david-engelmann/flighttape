@@ -20256,3 +20256,99 @@ held to the standard of the surface it feeds.
   guards stand at 371 nonempty timestamp lines
   and 6,284 number-sweep lines, counted from
   the base tree's own fixtures.
+
+- FT-411. Validate seams and harnesses. The
+  shipped binary validates tapes at every
+  probed depth through 200,000 events with no
+  failure at any point; the oracle's validate
+  seams stand at wrap 0 with the standard
+  runner accepting 9,994 and refusing 9,995
+  and the module route accepting 9,991 and
+  refusing 9,992, and at wrap 4 with the
+  standard runner accepting 9,990 and refusing
+  9,991 and the module route accepting 9,987
+  and refusing 9,988. The digest battery
+  stands at 40 cells with 0 failures. The
+  command battery stands at 14 cells with 0
+  failures under the amended FT-77 expectation
+  as settled at FT-399: the cell stands in its
+  amended post-launch form (a non-UTF8
+  argument anywhere in argv refuses whole-argv
+  at exit 2 with the usage text and the
+  valid-UTF-8 error line, stdout empty, and no
+  digest emitted), FT-77's original text
+  stands unrewritten, and the battery's cell
+  passes at exit 2 with the usage text in its
+  stderr. The differential stands at 117 cases
+  with 30 divergences and 0 file divergences:
+  case 64's divergence stands in its
+  contracted form (slice deep600.json, exit 1
+  against 0, stdout and stderr differing), and
+  the twenty-nine further divergences stand
+  wholly in the usage and error-text surface,
+  seventeen of the thirty carrying a stdout
+  difference and fourteen a stderr difference
+  with case 64 counted in both, every one
+  traceable to PR 104's landed surface (the
+  usage and choice lists now carrying the
+  three added subcommands completions, mcp,
+  and mcp-config and the -V flag, and the
+  hardened error text), with exit codes
+  agreeing on all 117 cases but case 64, the
+  only exit mismatch in the run, and the
+  produced files identical on all 117. The pin
+  suite stands at 241 passed and 0 failed over
+  19 targets at the pinned tree
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e
+  (the suite's own summary counts 18 targets,
+  the Doc-tests section at zero tests standing
+  as the nineteenth line of its cargo log, the
+  same shape as Round 66's own log; the pin
+  tree's own library unittests are 3, not the
+  base tree's 7, per FT-290), the pin gate
+  binary standing at md5
+  0ffef0f81de98d72a1cda0ad78c62e3 at this
+  lane's pin target path. The mutation bite
+  stands: one byte at offset 17800 of the pin
+  extraction's tests/convert.rs flipped from c
+  to d and verified landed by re-reading the
+  file, cargo test on the convert target at 33
+  passed and 1 failed with exit 101, and the
+  file restored byte for byte to its pin blob
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+  The golden stands by digest alone: the
+  golden fixture of 1,661 bytes converts to a
+  tape of 1,663 bytes byte-identical on all
+  three arms, digesting to
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  with verify exit 0. The oracle final Python
+  tree
+  eca7b60dac2114ff026f8856fd19de05867d7304
+  stands verified through the local clone's
+  object store alone, its eleven
+  src/flighttape files matching the working
+  extraction with zero mismatches.
+
+- FT-412. Volume at the fresh seed 20280611.
+  The generated corpus stands at 21,035 lines
+  and 7,736,621 bytes across 27 sessions, the
+  deepest nesting 122 and the widest object
+  500, the same shape as Round 66's corpus at
+  its own seed. All nineteen volume cells
+  pass: the long-haul session of 7,500 events
+  converts, digests, verifies, validates,
+  plays, rolls up, compares against itself,
+  and slices clean, its run totals at 750,000
+  input tokens, 135,000 output tokens, 0 cache
+  creation tokens, 748,500 cache read tokens,
+  1,500 tool calls, and 4,500 messages, its
+  tape digest
+  529e0870a46e4cf56c07664cdbd1b4123e7d87fe420a4ff1f24654612806b925,
+  standing apart from Round 66's a656c11c,
+  Round 65's f418e6df, Round 64's fe863a2a,
+  Round 63's a98afff4, Round 62's 0e9750ef,
+  and Round 61's 789337eb as the fresh seed
+  requires; the digest window, the day and
+  tree convert-dir runs (25 files), the
+  deep-wide conversions, and the dirty screens
+  all pass. Failures 0.
