@@ -21420,3 +21420,47 @@ held to the standard of the surface it feeds.
   path. Every figure in FT-422 to FT-424
   traces to this campaign's banked logs and
   this lane's direct runs.
+
+- FT-426. Round 69 closes. The record stands
+  at FT-421 to FT-426, the closure inside the
+  span as its last item, the contract standing
+  at 904485 bytes in the closure head. No file
+  but CONTRACT.md is touched by this round: no
+  docs charge stood, and a full scan of the
+  closure tree confirms that no rounds
+  sentence stands anywhere in the repo's
+  public text, the sentence's only standings
+  in the tree being inside this contract's own
+  record items, the word's only standings
+  outside the contract being the rustdoc in
+  src/identity.rs on ECMAScript rounding, and
+  the contract is the programme's record, not
+  public copy. The closure gate stands in the
+  two-run construction on the closure tree
+  itself, both runs from the same closure-tree
+  source path with only the target path
+  differing: run 1, on the first assembly at
+  target-closure-v1, closed at FAIL FLAG 0
+  with the binary at md5
+  cc34acc7c92ffb33c63f866e4fda7904; run 2, on
+  the final tree at target-closure-final,
+  closed at FAIL FLAG 0 with the binary at the
+  same md5 cc34acc7c92ffb33c63f866e4fda7904 at
+  that path, the closing pair equal. The FT-77
+  cell stands in its amended post-launch form
+  as settled at FT-399, FT-77's original text
+  unrewritten, and the command battery stands
+  at 14 cells with 0 failures under the
+  amended expectation. FT-83 stands carried
+  open by name: the three description homes
+  stand byte-identical at the one canonical
+  line, the divergence the item was opened on
+  no longer standing in fact, and its formal
+  disposition remains David's. The remaining
+  storefront items stand as the pull request
+  body states them, item 3 standing as the
+  alignment now stands with FT-83 carried by
+  name and item 10 not rendered. The next
+  round opens at FT-427 with the settlement of
+  this round's pull request, the shell's true
+  final form charged to it expressly.
