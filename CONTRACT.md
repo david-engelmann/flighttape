@@ -21971,3 +21971,26 @@ held to the standard of the surface it feeds.
   line, the homepage stands set in both homes,
   and FT-83 stands carried open by name, its
   formal disposition David's alone.
+
+- FT-434. Repair record, appended after the
+  round's closure and standing outside the
+  span FT-427 to FT-432, in answer to the
+  review bot's second inline Minor at the
+  Round 70 gate (review 6461381968 on PR 118).
+  FT-429 states that the remaining 29 diverged
+  cases stand in the usage and error-text
+  surface, 17 cases differing on stdout and 14
+  on stderr with case 64 counted in both. As
+  attached to the 29, the stream counts are
+  false: 17 and 14 are the counts over all 30
+  diverged cases, case 64 differing on both
+  streams, and over the 29 non-contracted
+  cases the counts stand at 16 differing on
+  stdout and 13 on stderr, each of the 29
+  differing on exactly one stream, counted
+  from the run's own differential log at this
+  repair's hand. The totals stand as FT-429
+  states them: 117 cases, 30 diverged, 1
+  contracted at case 64, 0 file divergences.
+  FT-429 stands unrewritten; this record
+  corrects its sentence's attachment.
