@@ -21946,3 +21946,28 @@ held to the standard of the surface it feeds.
   whole: its shell's true final form read
   fresh, its census in merged form, and its
   gate graded from the owner's three reports.
+
+- FT-433. Repair record, appended after the
+  round's closure and standing outside the
+  span FT-427 to FT-432, in answer to the
+  review bot's first inline Minor at the Round
+  70 gate (review 6461381968 on PR 118).
+  FT-427 states that the
+  three-different-sentences divergence FT-83
+  was opened on no longer stands in fact. The
+  particular is false against FT-83's own
+  text: FT-83 records the repository
+  description and the README's lede matching
+  byte for byte, with Cargo.toml's description
+  standing as the one differing variant, two
+  distinct sentences across the three homes,
+  not three different sentences. FT-421
+  carried the same phrase at Round 69; it
+  stands unrewritten there as FT-427 stands
+  unrewritten here, and this record corrects
+  the particular for both. The parity FT-427
+  records stands as stated: the three homes
+  are byte-identical at the one 136-character
+  line, the homepage stands set in both homes,
+  and FT-83 stands carried open by name, its
+  formal disposition David's alone.
