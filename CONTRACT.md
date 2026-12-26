@@ -23481,3 +23481,263 @@ held to the standard of the surface it feeds.
   whole: its shell's true final form read
   fresh, its census in merged form, and its
   gate graded from the owner's three reports.
+
+- FT-453. Settlement of Round 73. PR 124 is
+  read whole at this lane's hand: its body at
+  31,953 characters with the bot appendix
+  preserved byte for byte at offset 31,543
+  spanning 410, the pair summing exactly; the
+  body's own appendix sentence stands at the
+  same figures (offset 31543 spanning 410
+  characters). The pull request was opened by
+  the completion lane at 2026-12-26T19:25:22Z
+  on its holding body; the full body was
+  posted in one patch on the closure head and
+  read back byte-identical at 31,953
+  characters. Its census stands in merged form
+  at four issue comments, no reviews, and no
+  review comments. The Trunk note (comment
+  8101333229) was created 2026-12-26T19:25:26Z
+  and stood at 403 characters in its open
+  form; it reached its final merged form at
+  228 characters, its last edit
+  2026-12-26T21:53:34Z, the merge stamp
+  itself, its text recording the submission at
+  2026-12-26 21:31:38 UTC and the merge at
+  2026-12-26 21:53:34 UTC. The review shell
+  (comment 8101335670) reaches its TRUE FINAL
+  FORM at this read: 11,024 characters,
+  created 2026-12-26T19:25:33Z and last edited
+  2026-12-26T21:53:38Z, after the merge and
+  unmoved since through this read; it reached
+  its completed form at 13,800 characters, its
+  last edit then at 2026-12-26T19:27:13Z, was
+  re-rendered presentationally to 11,472
+  characters after the body patch, no finding
+  introduced or withdrawn, and its final
+  re-render after the merge brought it to
+  11,024 characters, presentational only, the
+  Merge Risk presentation standing in the
+  unassessed-icon form in the final form and
+  the Title check resolving to passed in it,
+  no finding introduced or withdrawn by it.
+  Its standing line reads "No actionable
+  comments were generated in the recent
+  review." Its Merge Risk stands Minimal up to
+  f9e5d in the unassessed-icon presentation in
+  which the final form stands, coverage source
+  and covered commit both
+  f9e5d7e809944cbb5c74a2d2c47d2b65ada58160 at
+  kind reviewed, its one sentence observing
+  that this PR adds historical settlement and
+  verification records to CONTRACT.md without
+  changing runtime behavior, and that no
+  actionable merge-blocking risk is
+  established by the supplied changes. Its
+  Architecture risk stands at Low up to the
+  same head, its sentence observing that the
+  PR adds historical Round 72 campaign
+  evidence to CONTRACT.md without changing a
+  runtime responsibility or software contract.
+  Its walkthrough is accurate in three rows:
+  CONTRACT.md records the Round 72 settlement
+  (FT-447), the base gate, verification, and
+  seeded volume results (FT-448 through
+  FT-450), and the execution and closure
+  records (FT-451 and FT-452). Its change
+  assessment stands at effort 2 (Simple),
+  about 12 minutes, Change: Other, priority
+  p3, pinned to the closure head f9e5d7e8. Its
+  pre-merge checks stand at four passed in the
+  final form: Title check (passed; its full
+  explanation stating that the title names the
+  project and the round and the ticket range,
+  that the changeset is a single CONTRACT.md
+  file recording Round 72 settlement and
+  verification results, that the title points
+  at the right programme and ticket range but
+  the file content documents Round 72
+  settlement, which conflicts with the Round
+  73 label, that the title does not say what
+  the change does, and that it is a partial
+  match passing under the partially-related
+  rule; at the lane's opening read the check
+  stood inconclusive and was dispositioned no
+  action on the body, the final form resolving
+  it to passed), Linked Issues check (passed;
+  its details from the previous assessment
+  unavailable in the final form), Out of Scope
+  Changes check (passed; its details likewise
+  unavailable), and Description Check (passed,
+  skipped, CodeRabbit's high-level summary is
+  enabled). No Possibly related PRs block
+  stands in the shell's final form, and no
+  CodeRabbit Verify invitation block stands in
+  it. Its Finishing Touches carry the two
+  unacted Generate unit tests checkboxes and
+  the unticked Autofix checkbox. Its Recent
+  review info block stands in the final form:
+  Run ID 55dfec9d-dcf9-4ff4-a72e-fc24443eea77,
+  the run recorded under review profile CHILL
+  and plan Advanced, reviewing between
+  ba214ab0e2bef22bbdc7a7ca45f112a26b3e5d06 and
+  f9e5d7e809944cbb5c74a2d2c47d2b65ada58160
+  with files selected for processing one
+  (CONTRACT.md) and the included allowance
+  used with none remaining after it. No formal
+  review stands on the pull request and no
+  review comments stand; the bot's pass stands
+  in the shell alone with no findings, so no
+  repair records stood owed in Round 73 on its
+  account. No "Addressed in commit" line
+  stands anywhere on PR 124. The owner's gate
+  record (comment 8103756881) stands at 1,522
+  characters, created 2026-12-26T21:31:34Z and
+  never edited: gate CLEAN as discharged on
+  the head
+  f9e5d7e809944cbb5c74a2d2c47d2b65ada58160
+  (tree
+  00995ce77ce86622e5361a3fbe36b703f892f394,
+  CONTRACT.md at 989,513 bytes, FT-447 to
+  FT-452), spec fidelity PASS with no findings
+  (11,332 chars), standards APPROVE on one
+  Minor (6,498 chars; S-1, closure gate run
+  2's long wait on the shared build slot
+  standing in the attempts ledger in full and
+  in the body's Attempt history section but in
+  no contract item, FT-451 charging the run
+  forward and FT-452 stating run 2's outcome
+  whole without the queue that preceded it,
+  nothing concealed and no statement false,
+  corrected by the gate record's own note),
+  red team REPAIR on one Minor (11,321 chars;
+  F-1, hosted CI alone), F-1 discharged by the
+  owner's re-run cure on the exact head (the
+  two workflow runs whose macos-latest legs
+  the platform cancelled re-run at their
+  failed jobs; at the owner's gate read the
+  head stood at 20 check runs, 19 success and
+  1 skipped, none failed and none cancelled,
+  and no completed test-bearing job failed on
+  any test at any point in the course; no code
+  or contract change was made), and the
+  reviewed tree standing at 00995ce77c. The
+  enqueue (comment 8103757506) stands at 12
+  characters, "/trunk merge", created
+  2026-12-26T21:31:36Z, the last created of
+  the census, and never edited. The queue pull
+  request (PR 125, branch
+  trunk-merge/pr-124/c38d638b-ebac-4aed-b288-d228ad80cbe4)
+  stands closed and unmerged. PR 124 merged
+  2026-12-26T21:53:33Z as
+  a0e136974741fd01b32fb7bceeb4a0e8ee3ca41a
+  with the single parent
+  ba214ab0e2bef22bbdc7a7ca45f112a26b3e5d06;
+  its merge tree
+  00995ce77ce86622e5361a3fbe36b703f892f394 is
+  identical to the final head's tree, carrying
+  the CONTRACT blob
+  5ea0aa2526d4dd31085109f037b11d04969c275e at
+  989,513 bytes. Hosted CI on the head stands
+  at twenty-one check runs at this read,
+  twenty at success and one skipped, and six
+  workflow runs all at success (docs, ci, and
+  clean-install on the pull_request event, the
+  CodeQL dynamic run on the pull_request
+  event, and ci and bench on the push event),
+  one check run appended after the owner's
+  gate read of twenty, and the standing
+  appending note applies to this figure:
+  further runs may append on later pushes
+  naming the head, and the count stands as
+  read here. Hosted CI on the merge commit
+  stands at thirteen check runs at this read,
+  twelve at success and one queued, the queued
+  run being the gate job on macos-latest of
+  the ci run on the push event, standing
+  queued since 2026-12-26T21:53:36Z, and five
+  workflow runs (bench, docs, clean-install,
+  and the CodeQL Push on main dynamic run at
+  success, and ci on the push event standing
+  queued at this read), no completed job
+  failing on any test, and the standing
+  appending note applies to this figure
+  likewise. Round 73's gate stands graded
+  CLEAN as discharged at this settlement from
+  the three reports in the ft73-reviews folder
+  of the lane's records: spec fidelity PASS
+  (11,332 chars) with no findings, standards
+  APPROVE (6,498 chars) on one
+  record-placement Minor owing no repair (S-1,
+  closure gate run 2's build-slot queue
+  standing in two of three homes, nothing
+  concealed and no statement false, its
+  correction standing in the owner's
+  gate-record note), and red team REPAIR
+  (11,321 chars) on one Minor, hosted CI
+  alone, discharged by the owner's re-run cure
+  on the exact head as the gate record states,
+  the axis executed whole on fresh assemblies
+  with both closure runs whole from the same
+  source path and the closing pair equal, the
+  volume reproduced whole at seed 20280903,
+  and the mutation bite taken at its own hand;
+  the round's two-lane course (the first
+  lane's death on a database fault with the
+  campaign's twelfth stage mid-run and the
+  completion lane's verified takeover) stands
+  disclosed in the items, the ledger, and the
+  body alike. No landing followed the merge on
+  main: current main stands at the Round 73
+  merge itself,
+  a0e136974741fd01b32fb7bceeb4a0e8ee3ca41a on
+  tree
+  00995ce77ce86622e5361a3fbe36b703f892f394
+  with 153 blobs, and it is this round's base
+  of record. FT-83 stands re-read in its
+  present shape on the current tree, each home
+  read at this hand: the repository
+  description carries the line "Canonical JSON
+  flight tapes for finished AI agent runs:
+  convert, validate, play back, digest,
+  compare, slice, screen, and serve via MCP.",
+  the storefront README's lede (its line 15)
+  carries the same line, and Cargo.toml's
+  description field carries the same line, the
+  three homes byte-identical at the one
+  136-character line, its ground closed in
+  fact on the current tree: the three
+  description homes have stood byte-identical
+  at the one line, the homepage stands set to
+  the Pages URL in both its homes, and the
+  README the item named carries no rounds
+  count, the count now standing in this
+  contract alone at this settlement; FT-83
+  stands carried open by name for its formal
+  disposition, which is David's alone. The
+  repair-record census stands at thirteen,
+  re-verified at this hand on the landed
+  contract: FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328,
+  FT-365, FT-396, FT-433, and FT-434 are the
+  whole of the items headed "Repair record" in
+  the contract, FT-433 and FT-434 appended
+  after Round 70's closure and standing
+  outside the span FT-427 to FT-432, the
+  contract's items running FT-1 to FT-452. The
+  fresh volume seed for this round, 20280917,
+  the next fourteen-day step after 20280903,
+  occurs zero times in the landed contract.
+  The coordination read stands as follows: the
+  fleet-records tree stands read at its main
+  1d5d27ce06eeb5bc55e36b829c9933c5040ce9cc
+  through the application programming
+  interface, with 5,209 notice files of which
+  76 name flighttape; the owner's Round 74
+  CLAIM (20261226T110100Z) stands as the
+  latest owner notice naming this round's
+  surface and the Round 73 landing notice
+  (20261226T110000Z) stands beside it; no
+  notice beyond the owner's own claim names
+  Round 74's surface, and no notice flags this
+  lane's assembled gate inputs.
