@@ -22422,3 +22422,68 @@ held to the standard of the surface it feeds.
   750,000 tokens in, 135,000 out, 0 cache
   creation, 748,500 cache read, 1,500 tool
   calls, and 4,500 messages.
+
+- FT-439. Machinery and execution course. The
+  round's machinery stands adapted from Round
+  70's by exact string pairs, 28 files, each
+  stale-checked against its source before its
+  pairs were applied and read back after; the
+  API helper stands copied verbatim, byte for
+  byte. The pairs carry the scratch and
+  worktree names, the lane lock's name, the
+  base and tree of record
+  (a01813aa485e6a3a15d6293ab7610f7993afa51c
+  and
+  ea075940520fb421214a73acddca89f365e50514),
+  the branch refine/ft-round71, the item range
+  FT-435 to FT-440, the fresh volume seed
+  20280806, and the settlement's pull request
+  number; the push chain's five steps stand
+  re-read whole after adaptation and verified
+  renumbered (FT-435 alone; FT-436 alone;
+  FT-437 to FT-438; FT-439 alone; FT-440
+  alone), its wrap width 46 and its trailer
+  exactly once per commit. Codespaces stands
+  attempted first within the bound of three:
+  three creation attempts for a flighttape
+  build machine (2026-12-26T07:08:57Z,
+  07:09:07Z, and 07:09:17Z) were each refused
+  with HTTP 402, the account out of its
+  monthly free usage or over its Codespaces
+  budget, and the disclosed local course under
+  the lane lock is the course of record, as it
+  has stood since the billing refusal began.
+  The campaign launched bare at
+  2026-12-26T07:13:13Z, no outer flock on the
+  lane lock (the runner flocks ft71-lane.lock
+  internally for its heavy stages, and the
+  Round 60 deadlock lesson stands); a service
+  restart killed the runner during the setup
+  stage's first attempt, its window already
+  open, with no stage banked and the worktree
+  unmaterialized, and the campaign was
+  relaunched bare at 2026-12-26T07:25:41Z and
+  ran its twelve stages in order (setup,
+  gate-base, calib, digest, identity,
+  validate, battery, battery2, differential,
+  volume, golden, pingsuite), every stage of
+  the relaunch banking on its first attempt
+  with no further death, ALL STAGES BANKED at
+  2026-12-26T08:07:34Z. The mutation bite was
+  then taken at this lane's hand under a
+  caller-held flock on the lane lock, in the
+  form FT-437 states. The chain stands pushed
+  in the standing order: step 1 (FT-435) ahead
+  of the campaign, steps 2 and 3 after the
+  campaign banked, each one server-side commit
+  carrying CONTRACT.md alone with its tree
+  asserted before the ref moved and the
+  contract blob read back. Closure gate run 1
+  then ran whole on the first assembly at
+  target-closure-v1: build exit 0, cargo test
+  254 passed and 0 failed, clippy exit 0, fmt
+  exit 0, the codepoint scan clean, FAIL FLAG
+  0, its gate binary md5 standing at
+  a330e832c4cfe4bd74f03a87ae634e96 at the
+  run's own target path. The closure gate's
+  second run is charged to FT-440.
