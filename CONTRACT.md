@@ -22279,3 +22279,58 @@ held to the standard of the surface it feeds.
   notice beyond the owner's own claim names
   Round 71's surface, and no notice flags this
   lane's assembled gate inputs.
+
+- FT-436. Base gate and depth law. The base
+  worktree (flighttape-r71) stands assembled
+  fresh through the API from the merged base
+  tree
+  ea075940520fb421214a73acddca89f365e50514,
+  all 153 blobs hash-verified, write-tree
+  asserted equal to that tree, local base
+  commit 21ae2ec3. The base gate ran whole on
+  it under the lane lock: build exit 0 (the
+  gate binary's md5 stands at
+  27d5b3a3b77f1752cc539f2ed74aec4f at this
+  lane's target path, build-path scoped as
+  ever, and it is the closing pair's base
+  value), cargo test 254 passed and 0 failed
+  over 20 targets, exit 0, in target order
+  library 7, binary unit 0, cli 27, compare
+  19, convert 34, digest_cli 5, identity 13,
+  json 8, mcp 1, play 17, redaction 12,
+  robustness 15, rollup 22, scale 3, schema 6,
+  screen 15, slice 24, timestamps 1, validate
+  25, doc 0; clippy exit 0 and fmt exit 0; the
+  tree codepoint scan stands at U+2014 0 and
+  U+2013 0. The calibration stands whole: the
+  binary, the standard-library module, and the
+  module print the identical digest
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  at 100 events, and at 1 and 10 events alike,
+  CALIB OK on all three arms. The digest depth
+  seams stand at their standing points: at
+  wrap 0 the binary accepts 997 and refuses
+  998, the standard form accepts 991 and
+  refuses 992, and the module accepts 989 and
+  refuses 990, each refusal the
+  interpreter-limit error at exit 1; at wrap 4
+  each point stands shifted by exactly four
+  (binary 993 and 994, standard 987 and 988,
+  module 985 and 986). The identity probe
+  stands byte-identical across the three arms
+  through depth 989; at 997 the binary prints
+  the digest beginning
+  c8aea7c35b5ac54eed01b941 while both oracle
+  arms refuse, as contracted. The validate
+  depth law stands: the binary validates
+  uncapped through depth 200,000 with no
+  failures; the oracle's validate seams stand
+  at standard 9,994 accepts and 9,995 refuses
+  and module 9,991 accepts and 9,992 refuses
+  at wrap 0, each refusal the not-valid-JSON
+  defect at exit 1, and at wrap 4 at standard
+  9,990 and 9,991 and module 9,987 and 9,988.
+  The corpus guards stand at their standing
+  counts: the timestamp corpus holds 371
+  nonempty lines and the number sweep holds
+  6,284 lines.
