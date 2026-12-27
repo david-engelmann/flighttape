@@ -25061,3 +25061,23 @@ held to the standard of the surface it feeds.
   stand at FT-466 to FT-471 on the pushed
   chain, one commit per family, CONTRACT.md
   alone in each. Round 77 opens at FT-472.
+
+- FT-472. Repair record: FT-467's calibration
+  statement names the one digest
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  as printing identical on all three arms at
+  1, 10, and 100 nested arrays. The quoted
+  digest is the 100-array result alone: at 1
+  nested array the three arms agree at
+  139e9b91dd25a5e76fafe7866df0659869617f72586febf40c700a9298461085,
+  at 10 nested arrays they agree at
+  ea8256cc957972acb6166f967cdbe57a24c3abf9f83bfa4669803865444eac80,
+  and at 100 nested arrays they agree at the
+  quoted digest, the calibration's point being
+  the three arms' agreement at each of the
+  three depths, not one digest standing at
+  three depths, exactly as FT-465's corrected
+  account of the calibration records. FT-467's
+  sentence stands corrected in this record to
+  that statement; FT-467's original text
+  stands unrewritten.
