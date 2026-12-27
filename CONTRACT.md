@@ -25095,3 +25095,341 @@ held to the standard of the surface it feeds.
   in this record to that statement; FT-471's
   and FT-472's original texts stand
   unrewritten.
+
+- FT-474. Settlement of Round 76. PR 130 is
+  read whole at this lane's hand: its body at
+  42,762 characters with the bot appendix
+  preserved byte for byte at offset 42,269
+  spanning 493, the pair summing exactly; the
+  body's own appendix sentence stands at the
+  same figures (offset 42269 spanning 493
+  characters). The pull request was opened by
+  the Round 76 build lane at
+  2026-12-27T10:11:05Z on its holding body;
+  the full body was posted in one patch on the
+  pre-repair head and read back byte-identical
+  at 41,688 characters; after the repair push
+  the bot re-rendered its appendix, the body
+  then standing at 41,622 characters, and the
+  repair lane's patch brought the body to its
+  final 42,762 characters, read back
+  byte-identical. Its census stands in merged
+  form at four issue comments, one review, and
+  no review comments. The Trunk note (comment
+  8117711377) was created 2026-12-27T10:11:08Z
+  and stood at 403 characters in its open
+  form; it reached its final merged form at
+  228 characters, its last edit
+  2026-12-27T21:18:25Z, its text recording the
+  submission at 2026-12-27 21:02:21 UTC and
+  the merge at 2026-12-27 21:18:24 UTC. The
+  review shell (comment 8117714389) reaches
+  its TRUE FINAL FORM at this read: 11,553
+  characters, created 2026-12-27T10:11:19Z and
+  last edited 2026-12-27T21:18:29Z, after the
+  merge and unmoved since through this read;
+  it reached its completed form at 10,871
+  characters, its last edit then at
+  2026-12-27T10:13:16Z; after the FT-472 push
+  its re-review attempt reached the bot's
+  review limit, and the shell re-rendered to
+  13,182 characters, its last edit at
+  2026-12-27T10:21:13Z, carrying the
+  rate-limit block (Run ID
+  f76fdd16-66e6-4817-a6e0-c4d344326b14,
+  reviewing between
+  8dde447b6068d8cd228cf8c8d9a4f1230535e846 and
+  9c4cc4c729a5632686a3357f133e5aa7586b26f5,
+  the next included review available in 50
+  minutes at that render) above the first
+  review's carried-forward content; a later
+  re-render brought it to 9,283 characters,
+  its last edit at 2026-12-27T11:04:20Z, no
+  finding introduced or withdrawn; after the
+  FT-473 repair push it re-rendered to 12,001
+  characters, its last edit at
+  2026-12-27T19:55:04Z, covering the repair
+  commit and recording the FT-474 correction,
+  no new finding standing; and its final
+  re-render after the merge brought it to
+  11,553 characters, the course characterized
+  at this hand by this lane's own diff against
+  the repair lane's saved read of the
+  12,001-character form: the recent-review
+  status stands at the shell's head recording
+  that no actionable comments were generated
+  in the recent review, its Merge Risk stands
+  re-rendered to Minimal up to 70c30, its
+  walkthrough stands at four rows with the
+  record corrections carried in their own row,
+  its change assessment stands re-pinned to
+  the repair head, its pre-merge checks stand
+  re-rendered to four passed with the Title
+  check passing, and a Recent review info
+  block stands in the final form where none
+  stood in the saved read; no finding was
+  introduced or withdrawn by any re-render
+  after the first. Its Merge Risk stands
+  Minimal up to 70c30 in the icon presentation
+  in which the final form stands, coverage
+  source and covered commit both
+  70c3088f694a288f2f0399440c13c8f20cb1f918 at
+  kind reviewed, its one sentence observing
+  that this documentation-only change records
+  Round 76 results and explicitly corrects the
+  calibration wording and next-round pointer,
+  and that no actionable merge-blocking risk
+  remains. Its Architecture risk stands at Low
+  up to 8dde4, its sentence observing that the
+  normative tape record now preserves Round 75
+  and 76 measurements and verification and
+  closure results alongside its existing
+  content. Its walkthrough is accurate in four
+  rows: settlement and depth measurements,
+  verification and volume results, execution
+  and closure, and record corrections. Its
+  change assessment stands at effort 2
+  (Simple), about 15 minutes, Change: Other,
+  priority p3, pinned to the repair head
+  70c3088f. A Possibly related PRs block
+  stands in the shell's final form, naming
+  pull request 128, its sentence observing
+  that this PR's FT-466 item records the
+  settlement of PR 128, so it continues that
+  round's record-keeping without changing its
+  code. Its pre-merge checks stand at four
+  passed in the final form: Title check
+  (passed; its explanation holding that the
+  title matches the PR's main content, the
+  title naming the round and the record range
+  while not mentioning the settlement of PR
+  128 or the two repair records, those being
+  secondary to the main change), Linked Issues
+  check (passed; its details from the previous
+  assessment unavailable in the final form),
+  Out of Scope Changes check (passed; its
+  details likewise unavailable), and
+  Description Check (passed, skipped,
+  CodeRabbit's high-level summary is enabled).
+  The Title check's earlier inconclusive on
+  this same shell stands superseded by its
+  passing form in the final render, the title
+  standing unchanged in the standing mirror
+  form read live from PR 128, and no action
+  stands owed on either form. Its Finishing
+  Touches carry the two unacted Generate unit
+  tests checkboxes and the unticked Autofix
+  checkbox. No CodeRabbit Verify invitation
+  block stands in the shell's final form: the
+  block stood in the completed render with a
+  billing notice and no finding, and the later
+  re-renders removed it. A Recent review info
+  block stands in the shell's final form, its
+  run info as follows: Run ID
+  423de3e0-e176-4ac2-825c-80885229694c, the
+  run recorded under review profile CHILL and
+  plan Advanced, reviewing between
+  8dde447b6068d8cd228cf8c8d9a4f1230535e846 and
+  70c3088f694a288f2f0399440c13c8f20cb1f918
+  with files selected for processing one
+  (CONTRACT.md) and the included allowance
+  used with none remaining after it; that
+  re-review produced no formal review object
+  and no actionable comments, the census
+  standing as stated. The formal review
+  (6520621190, COMMENTED, submitted
+  2026-12-27T10:13:12Z, 5,892 characters, on
+  the closure head 8dde447b) carries the
+  original pass's one finding: a Minor
+  (Functional Correctness, Low value),
+  "Identify the depth for the quoted digest",
+  at CONTRACT.md lines 24800 to 24804, holding
+  that FT-467's calibration sentence names the
+  digest 6acd59fa as printing identical on all
+  three arms at 1, 10, and 100 nested arrays
+  where FT-465 records the quoted digest as
+  the 100-array result, and asking that the
+  sentence state the arms' agreement at each
+  depth and identify the quoted digest as the
+  100-array result; the finding stands
+  sustained in substance at the Round 76
+  lane's hand against the round's own
+  calibration log and FIXED in the round by
+  the appended repair record FT-472, FT-467's
+  text unrewritten. Its review info stands in
+  the formal review: Run ID
+  6c5fb01d-ef63-48a6-aeed-ac27eaa42dd2, the
+  run recorded under review profile CHILL and
+  plan Advanced, reviewing between
+  fa69874aab8c9ef328660092d2034941fed1c77f and
+  8dde447b6068d8cd228cf8c8d9a4f1230535e846
+  with files selected for processing one
+  (CONTRACT.md) and the included allowance
+  used with none remaining after it. No
+  "Addressed in commit" line stands anywhere
+  on PR 130; the phrase stands only in the
+  body's own sentences recording its absence.
+  The owner's gate record (comment 8130388788)
+  stands at 1,784 characters, created
+  2026-12-27T21:02:17Z and never edited: the
+  gate CLEAN on the post-repair head
+  70c3088f694a288f2f0399440c13c8f20cb1f918
+  (tree
+  b48f0c92cb517805b679c5ee9fd277ab9b36b908,
+  CONTRACT.md at 1,057,472 bytes), the round's
+  one defect cured in the round and discharged
+  at both delta axes, and the red team's
+  execution withholding discharged by
+  execution; spec fidelity PASS on one Minor
+  (F-1, the FT-471 pointer sentence falsified
+  by FT-472's consumption of its number;
+  11,081 chars) and PASS on the repair delta
+  (8,613 chars, no findings); standards
+  APPROVE on one Minor (S-1, the same defect)
+  and APPROVE on the repair delta (6,189
+  chars, S-1 discharged); red team APPROVE on
+  the executed limbs whole at the third
+  completion seating (9,122 chars, every limb
+  executed at its own hand: the closure gate's
+  two runs from the same source path with the
+  closing pair equal, digest and validate
+  points whole, batteries 40 and 14 at 0,
+  differential 117 at the standing account,
+  pin suite 241 over exactly 19, mutation bite
+  contracted, golden by digest alone, volume
+  at seed 20281015 with its long-haul digest
+  reproduced), the earlier seatings' readable
+  verification standing unrebutted in their
+  reports; the repair record FT-473 standing
+  appended unrewriting FT-471 and FT-472,
+  restating the pointer in the standing form,
+  Round 77 opens at FT-474, repair census
+  sixteen; the bot's one Minor (the FT-467
+  calibration account) sustained and FIXED in
+  the round by FT-472; and hosted CI on the
+  exact head standing all green, 20 check
+  runs, 19 success and 1 skipped, none failed,
+  the pre-repair head's platform-cancelled
+  macos leg re-run twice by the owner and
+  cancelled by the platform both times, no
+  test-bearing job failed on any test in any
+  course. The enqueue (comment 8130389282)
+  stands at 12 characters, "/trunk merge",
+  created 2026-12-27T21:02:19Z, the last
+  created of the census, and never edited. The
+  queue pull request (PR 131, branch
+  trunk-merge/pr-130/9062ae2a-7542-4d0f-b753-dcd57a71e2c7)
+  stands closed and unmerged. PR 130 merged
+  2026-12-27T21:18:23Z as
+  be10306b6555b8d6d8efe44805af84910203d5e7
+  with the single parent
+  fa69874aab8c9ef328660092d2034941fed1c77f;
+  its merge tree
+  b48f0c92cb517805b679c5ee9fd277ab9b36b908 is
+  identical to the final head's tree, carrying
+  the CONTRACT blob
+  94d2c9ed37ca644f4b05a7889b9d3a5fef1dfb5a at
+  1,057,472 bytes. Hosted CI on the head
+  stands at twenty-one check runs at this
+  read, twenty at success and one skipped, and
+  six workflow runs all at success
+  (clean-install, ci, and docs on the
+  pull_request event, the CodeQL dynamic run
+  on the pull_request event, and bench and ci
+  on the push event), one check run appended
+  after the owner's gate read of twenty, and
+  the standing appending note applies to this
+  figure: further runs may append on later
+  pushes naming the head, and the count stands
+  as read here. Hosted CI on the merge commit
+  stands at fourteen check runs at this read,
+  thirteen at success and one queued (the
+  clean-install run on the push event standing
+  queued and unfailed), and five workflow runs
+  (bench, docs, and ci on the push event and
+  the CodeQL Push on main dynamic run at
+  success, clean-install queued), the count
+  appended from thirteen at this settlement's
+  first read under the same standing note, no
+  completed job failing on any test, and the
+  standing appending note applies to this
+  figure likewise. Round 76's gate stands
+  graded CLEAN on the post-repair head at this
+  settlement from the reports in the
+  ft76-reviews folder of the lane's records:
+  spec fidelity PASS (11,081 chars) on one
+  Minor F-1 with its delta PASS (8,613 chars,
+  no findings) discharging it, standards
+  APPROVE (7,358 chars) on one Minor S-1 with
+  its delta APPROVE (6,189 chars, no findings)
+  discharging it, and red team APPROVE on the
+  executed limbs whole at two independent
+  third completion seatings (9,122 chars and
+  10,504 chars, agreeing in every figure), the
+  axis's earlier seatings standing as the
+  disclosed course (the first seating's
+  APPROVE WITHHELD at 13,161 chars on F-1 and
+  on the execution limbs the box's write fault
+  left unexecuted in its lineage, and the two
+  completion seatings' reports at 8,490 and
+  3,700 chars standing in the same
+  withholding), the withholding discharged by
+  execution and not by equivalence, and F-1
+  cured by the appended FT-473 in the OR-314
+  construction with FT-471 and FT-472
+  unrewritten. No landing followed the merge
+  on main: current main stands at the Round 76
+  merge itself,
+  be10306b6555b8d6d8efe44805af84910203d5e7 on
+  tree
+  b48f0c92cb517805b679c5ee9fd277ab9b36b908
+  with 153 blobs, and it is this round's base
+  of record. FT-83 stands re-read in its
+  present shape on the current tree, each home
+  read at this hand: the repository
+  description carries the line "Canonical JSON
+  flight tapes for finished AI agent runs:
+  convert, validate, play back, digest,
+  compare, slice, screen, and serve via MCP.",
+  the storefront README's lede (its line 15)
+  carries the same line, and Cargo.toml's
+  description field carries the same line, the
+  three homes byte-identical at the one
+  136-character line, its ground closed in
+  fact on the current tree: the three
+  description homes have stood byte-identical
+  at the one line, the homepage stands set to
+  the Pages URL in both its homes, and the
+  README the item named carries no rounds
+  count, the count now standing in this
+  contract alone at this settlement; FT-83
+  stands carried open by name for its formal
+  disposition, which is David's alone. The
+  repair-record census stands at sixteen,
+  re-verified at this hand on the landed
+  contract: FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328,
+  FT-365, FT-396, FT-433, FT-434, FT-465,
+  FT-472, and FT-473 are the whole of the
+  items headed "Repair record" in the
+  contract, FT-472 and FT-473 appended after
+  Round 76's closure and standing outside the
+  span FT-466 to FT-471, the contract's items
+  running FT-1 to FT-473. The fresh volume
+  seed for this round, 20281029, the next
+  fourteen-day step after 20281015, occurs
+  zero times in the landed contract. The
+  coordination read stands as follows: the
+  fleet-records tree stands read at its main
+  b1b9d0ca4736610cd08f5ea595aaed801cdc9eaf
+  through the local clone, pulled fresh at
+  this seating, with 5,485 notice files of
+  which 82 name flighttape; the owner's Round
+  77 CLAIM (20261227T043100Z) stands as the
+  latest owner notice naming this round's
+  surface and the Round 76 landing notice
+  (20261227T043000Z) stands beside it, both
+  read whole; no notice beyond the owner's own
+  claim names Round 77's surface, and no
+  notice flags this lane's assembled gate
+  inputs.
