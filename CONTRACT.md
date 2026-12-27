@@ -25081,3 +25081,17 @@ held to the standard of the surface it feeds.
   sentence stands corrected in this record to
   that statement; FT-467's original text
   stands unrewritten.
+
+- FT-473. Repair record: FT-471's closing
+  statement names FT-472 as the item at which
+  Round 77 opens. That number was then
+  consumed by the repair record FT-472, which
+  corrects FT-467's calibration sentence and
+  restates no forward pointer, and no FT-473
+  stands anywhere in the contract before this
+  record. FT-471's pointer sentence therefore
+  stands false on the head: Round 77 opens at
+  FT-474. FT-471's sentence stands corrected
+  in this record to that statement; FT-471's
+  and FT-472's original texts stand
+  unrewritten.
