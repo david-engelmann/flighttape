@@ -24901,3 +24901,136 @@ held to the standard of the surface it feeds.
   f418e6df, Round 64 fe863a2a, Round 63
   a98afff4, Round 62 0e9750ef, Round 61
   789337eb).
+
+- FT-470. The machinery and execution course
+  of the round stand as follows. Codespaces
+  execution stands refused from the record:
+  starts are refused account-wide on billing
+  (HTTP 402, out of monthly free usage or
+  budget exceeded), and the local course under
+  the shared build slot is the working route;
+  a second bar stands in any case, the final
+  Python tree
+  (eca7b60dac2114ff026f8856fd19de05867d7304)
+  being reachable only through the local
+  clone's object store, so no codespace could
+  carry the full gate. Disk relief at the
+  lane's start pruned the spent target
+  directories of landed Round 75 (its target,
+  target-closure-v1, target-closure-final, and
+  pin-target, about 1.4G of build artifacts;
+  its logs and records stand untouched). The
+  round's machinery stands in the ft76-scratch
+  folder of the lane's records: twenty-four
+  files adapted from the Round 75 machinery by
+  exact pairs (the application programming
+  interface helper verbatim among them), every
+  adapted file stale-checked and read back
+  byte for byte, and seven files written at
+  this lane's hand: the adaptation driver
+  itself, a settlement supplement, and this
+  lane's own equivalents of the five pieces a
+  security notice flagged across this round's
+  two seatings (the pin suite, the golden
+  execution, the mutation bite, the PR opener,
+  and the body patcher), each written from the
+  prose standing forms the contract items and
+  lane records state. This round sat in two
+  seatings, stated whole. A first Round 76
+  lane stopped during orientation when a
+  system security notice flagged the prior
+  round's pin mutation-bite script (the
+  ft75-scratch bite script); it executed,
+  wrote, and pushed nothing. The owner
+  re-issued the scoped ruling expressly for
+  this continuation: the repo's own code and
+  the pinned tree's code may execute for
+  gates, batteries, and proofs provided every
+  input is assembled fresh through the
+  application programming interface at this
+  lane's own target paths and verified blob
+  for blob and mode for mode against the live
+  trees before reliance; the flagged script
+  file itself is confined to plain metadata
+  viewing, never run, imported, sourced, or
+  copied; machinery is written at this lane's
+  hand or adapted from unflagged standing
+  forms verified the same way; and if a fresh
+  notice flags this lane's own freshly
+  assembled and verified inputs specifically,
+  the lane stops and reports. During this
+  continuation lane's orientation reads, a
+  second system security notice fired on a
+  batch reading four more Round 75 machinery
+  scripts (the pin suite, the golden
+  execution, the PR opener, and the body
+  patcher; the notice did not identify which
+  of the four); the lane's recorded decision
+  confines those four files, with the bite
+  script five in total, to plain text viewing,
+  none run, imported, sourced, or copied, and
+  this lane wrote its own equivalents of the
+  five from the prose standing forms, the
+  remaining Round 75 machinery read without a
+  flag and adapted by exact pairs in the
+  standing form. No notice has flagged this
+  lane's own freshly assembled and verified
+  inputs, and the course proceeded. The
+  campaign runner was launched bare (the
+  runner flocks the lane lock internally per
+  heavy stage; the Round 60 deadlock lesson)
+  at 2026-12-27T08:18:11Z and banked all
+  twelve stages on their first attempts, ALL
+  STAGES BANKED standing at
+  2026-12-27T08:45:44Z. The mutation bite was
+  taken at this hand after the campaign under
+  a caller-held flock on the lane lock. The
+  chain's first three steps stand pushed in
+  order, one commit per family, CONTRACT.md
+  alone in each, the signed-off-by trailer
+  standing exactly once in each commit
+  message, every push made with the parent
+  head asserted before it and the pushed tree
+  read back and diffed against the local
+  expectation: step 1 (FT-466, the settlement)
+  as commit
+  a51b748afa04ff4800769b41010f8b927d6ce844 on
+  tree
+  c02d45584330c4253dd2e7c55428ecdb4d336cf5,
+  the contract 1,031,939 to 1,043,960 bytes;
+  step 2 (FT-467, the base gate and depth law)
+  as commit
+  5911fbb6669361b81c48b4e7830407109dcedce3 on
+  tree
+  f5971af51d3a0c296925723f0d7a602451ae2949,
+  the contract 1,043,960 to 1,046,110 bytes;
+  and step 3 (FT-468 to FT-469, the harnesses,
+  volume, and bite) as commit
+  9ffe26f9df4f63e0d7ca42df93874cb3387e7a79 on
+  tree
+  08768bce497657b6cc99381f886aa5cb4feebda3,
+  the contract 1,046,110 to 1,049,386 bytes,
+  its push landed whole on its first attempt
+  while the push script's own read-back assert
+  failed after the fact, the contract at that
+  size crossing the Contents API's 1 MiB
+  content boundary and its read returning
+  empty; the pushed contract stands verified
+  byte for byte through the Git Blobs route
+  against the chain's own append, the prefix
+  law holding and every junction carrying the
+  standing blank line, and the chain helper's
+  read function stands re-pointed to the blob
+  route at this hand for the remaining steps,
+  no step re-pushed. The closure gate's first
+  run stands complete on the first assembly of
+  the closure tree at target-closure-v1:
+  build, test, clippy, and fmt all passing and
+  the codepoint scan clean over the closure
+  tree, CLOSURE GATE FAIL FLAG: 0, the run's
+  binary carrying md5
+  8f51df5e1dd78ee1f783272912d0f1fe, the
+  contract then standing at 1,049,386 bytes on
+  the pushed chain; the gate's second run, on
+  the final tree at target-closure-final,
+  stands charged to FT-471.
