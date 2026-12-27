@@ -24414,3 +24414,47 @@ held to the standard of the surface it feeds.
   standing at fde5e79e8eafa3aba81a721dd677a22d
   at the run's own target path. The closure
   gate's second run is charged to FT-464.
+
+- FT-464. Closure. The closure gate ran whole
+  TWICE from the same closure-tree source
+  path, as this item states both runs in the
+  item itself. Run 1 ran on the first assembly
+  at target-closure-v1: build exit 0, cargo
+  test 254 passed and 0 failed, clippy exit 0,
+  fmt exit 0, the codepoint scan clean, FAIL
+  FLAG 0, its gate binary md5 standing at
+  fde5e79e8eafa3aba81a721dd677a22d at the
+  run's own target path. Run 2 then ran on the
+  final tree at target-closure-final: build
+  exit 0, cargo test 254 passed and 0 failed,
+  clippy exit 0, fmt exit 0, the codepoint
+  scan clean, FAIL FLAG 0, its gate binary md5
+  standing at fde5e79e8eafa3aba81a721dd677a22d
+  at the run's own target path; the closing
+  pair stands equal at
+  fde5e79e8eafa3aba81a721dd677a22d, the
+  contracted property, the two runs' target
+  directories the only difference between
+  them, and the base value
+  ca3df9c99e3c6bf7cc71728750d064ca stands
+  apart from the pair as ever, gate binary
+  md5s being build-path scoped. The pushed
+  closure tree stands extracted fresh through
+  the API and compared byte for byte against
+  the gated assembly: 153 blobs, no
+  mismatches, no extras. The record stands at
+  FT-459 to FT-464, the closure inside the
+  span as its last item, the contract standing
+  at 1030694 bytes in the closure head. No
+  file but CONTRACT.md is touched by this
+  round: no docs charge stood, and a full scan
+  of the closure tree confirms that no rounds
+  sentence stands in the repo's public text
+  besides the two ECMAScript-rounding mentions
+  in src/identity.rs. FT-83 stands carried
+  open by name into Round 76, its formal
+  disposition David's alone. Round 76's
+  settlement is charged with PR 128's record
+  whole: its shell's true final form read
+  fresh, its census in merged form, and its
+  gate graded from the owner's three reports.
