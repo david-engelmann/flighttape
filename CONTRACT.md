@@ -24355,3 +24355,62 @@ held to the standard of the surface it feeds.
   f418e6df, Round 64 fe863a2a, Round 63
   a98afff4, Round 62 0e9750ef, Round 61
   789337eb).
+
+- FT-463. Machinery and execution course. The
+  round's machinery stands adapted from Round
+  74's by exact string pairs, 29 files, each
+  stale-checked against its source before its
+  pairs were applied and read back after; the
+  API helper stands copied verbatim, byte for
+  byte. The pairs carry the scratch and
+  worktree names, the lane lock's name, the
+  base and tree of record
+  (f0592c0ab893856b2ab9afacfd62c324cd9a859c
+  and
+  d073c5ea0f9b171d8091a99178a53314419182bd),
+  the branch refine/ft-round75, the item range
+  FT-459 to FT-464, the fresh volume seed
+  20281001, and the settlement's pull request
+  number; the push chain's five steps stand
+  re-read whole after adaptation and verified
+  renumbered (FT-459 alone; FT-460 alone;
+  FT-461 to FT-462; FT-463 alone; FT-464
+  alone), its wrap width 46 and its trailer
+  exactly once per commit. Codespaces stands
+  charged by the owner to be stated from the
+  record this round, and no fresh attempts
+  were burned: the account-wide billing
+  refusal (HTTP 402, the account out of its
+  monthly free usage or over its Codespaces
+  budget) stands established from the record
+  of the earlier rounds, and the disclosed
+  local course under the lane lock is the
+  course of record, as it has stood since the
+  billing refusal began. The campaign launched
+  bare at 2026-12-27T02:52:57Z, no outer flock
+  on the lane lock (the runner flocks
+  ft75-lane.lock internally for its heavy
+  stages, and the Round 60 deadlock lesson
+  stands), and ran its twelve stages in order
+  (setup, gate-base, calib, digest, identity,
+  validate, battery, battery2, differential,
+  volume, golden, pingsuite), every stage
+  banking on its first attempt, ALL STAGES
+  BANKED at 2026-12-27T03:41:18Z. The mutation
+  bite was then taken at this lane's hand
+  under a caller-held flock on the lane lock,
+  in the form FT-461 states. The chain stands
+  pushed in the standing order: step 1
+  (FT-459) ahead of the campaign, steps 2 and
+  3 after the campaign banked, each one
+  server-side commit carrying CONTRACT.md
+  alone with its tree asserted before the ref
+  moved and the contract blob read back.
+  Closure gate run 1 then ran whole on the
+  first assembly at target-closure-v1: build
+  exit 0, cargo test 254 passed and 0 failed,
+  clippy exit 0, fmt exit 0, the codepoint
+  scan clean, FAIL FLAG 0, its gate binary md5
+  standing at fde5e79e8eafa3aba81a721dd677a22d
+  at the run's own target path. The closure
+  gate's second run is charged to FT-464.
