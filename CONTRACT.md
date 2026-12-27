@@ -25491,3 +25491,85 @@ held to the standard of the surface it feeds.
   and 9,988. The corpus guards stand exact:
   the timestamp corpus at 371 nonempty lines
   and the number sweep at 6,284 lines.
+
+- FT-476. The verification family re-runs
+  whole at this lane's hand. The digest
+  battery passes 40 cells with 0 failures. The
+  command battery passes 14 cells with 0
+  failures under the amended FT-77 expectation
+  (exit 2, usage text, no digest); FT-77's
+  original text stands unrewritten, its
+  disposition standing at FT-399. The
+  differential stands at 117 cases, 30
+  diverged, and 0 file divergences: case 64
+  stands contracted (slice at depth 600, the
+  binary exits 1 against the oracle's 0, and
+  both streams differ), and the remaining 29
+  stand in the usage and error-text surface;
+  of the 30 diverged cases, 17 differ on
+  stdout and 14 on stderr with case 64 counted
+  in both, and over the remaining 29 the
+  counts stand at 16 on stdout and 13 on
+  stderr, each of the 29 differing on exactly
+  one stream, per FT-434's correction, the
+  split counted at this hand from this round's
+  own differential log. The oracle comparison
+  stands at 0 mismatches over the eleven
+  src/flighttape files of the oracle tree
+  eca7b60dac2114ff026f8856fd19de05867d7304,
+  reachable only through the local clone's
+  object store. The pin suite at the fleet pin
+  (74a83298aeb31c82e62b9fb0c613f5bc8600799e,
+  tree
+  afd4d7d13520411e003762548fc79082a1b9cf6e, 50
+  blobs) passes 241 and fails 0 over exactly
+  19 result lines (the summary counts 18, the
+  Doc-tests line the nineteenth; the pin
+  tree's own library unittests stand at 3 per
+  FT-290). The golden tape stands
+  byte-identical across the three arms at
+  1,663 bytes, and the golden digest
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  prints on all three arms, the golden
+  identity contracted by the digest alone. The
+  mutation bite stands taken at this hand
+  after the pin suite under the lane lock:
+  byte 17800 of the pin tree's
+  tests/convert.rs flipped from c to d and
+  verified landed, the convert suite then
+  reporting 33 passed and 1 failed at exit
+  101, the byte restored and the file's blob
+  identity verified back at
+  3d15c928fffc57ad74fadfa83a301ffea53d2467.
+
+- FT-477. The volume harness reproduces whole
+  at the fresh seed 20281029, the next
+  fourteen-day step after 20281015 and never
+  used before. The corpus shape stands at its
+  standing form at this seed as at every seed:
+  21,035 lines, 7,736,621 bytes, 27 sessions,
+  deepest nesting 122, widest object 500. All
+  19 cells pass. The long-haul tape stands at
+  7,500 events with totals of 750,000 tokens
+  in, 135,000 out, 0 cache creation, 748,500
+  cache read, 1,500 tool calls, and 4,500
+  messages. The long-haul digest at this seed
+  is
+  22841b39aa844304f4707c0fb8099f552e125207ea95b4c78d0cfc0a8df02535,
+  stated apart from every earlier round's
+  digest (Round 76
+  e5eabda5117e2fc3fc0be038774718f54e0f9f9e60e158b1394d080ab1dabe54,
+  Round 75
+  791ed9f1b16e4d97854a56abb3d0c28f9126b2e2290c1dd07a9d683bc9db65f9,
+  Round 74
+  dd07b89089477f7572d657adce0b39f9bdfece1259b8c17887a8977e1e7f6643,
+  Round 73
+  2a7c044a9e5beb12fe65ec949caea185a1ce18a6449b13fdb30b2ebe282f502,
+  Round 72
+  bdb5ab895180a303b64a0ff18cf64ff58dad4dbff19796652931b038780d798b,
+  Round 71 ebe70703, Round 70 3ee0d435, Round
+  69 a016ade3, Round 68 66d2d1b7, Round 67
+  529e0870, Round 66 a656c11c, Round 65
+  f418e6df, Round 64 fe863a2a, Round 63
+  a98afff4, Round 62 0e9750ef, Round 61
+  789337eb).
