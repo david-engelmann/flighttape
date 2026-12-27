@@ -24458,3 +24458,32 @@ held to the standard of the surface it feeds.
   whole: its shell's true final form read
   fresh, its census in merged form, and its
   gate graded from the owner's three reports.
+
+- FT-465. Repair record. FT-460's depth-law
+  summary mislabels two counted units, and the
+  correction is recorded here at the review's
+  instance, verified at this hand against the
+  probe's own construction. The depth probe
+  (drivers/depth_probe.py, FT-119's shape)
+  builds its tapes by string construction: a
+  single tool_call event whose input carries
+  the payload, the counted unit being the
+  nested arrays wrapping the scalar 1 inside
+  the input. The calibration therefore runs at
+  1, 10, and 100 nested arrays, not at 1, 10,
+  and 100 events, and the quoted digest
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038
+  is the 100-array result, identical on all
+  three arms. The binary's validate sweep runs
+  on tapes of the same construction, so the
+  binary's validate stands uncapped through a
+  nesting depth of 200,000 arrays with no
+  failures, not through 200,000 events.
+  FT-460's text stands unrewritten; this
+  record corrects it. The identical wording in
+  FT-454 stands corrected by the same record.
+  This record stands appended after the
+  closure on the same pull request, outside
+  the closed span FT-459 to FT-464; the
+  closure record at FT-464 stands as gated, on
+  the closure head it names.
