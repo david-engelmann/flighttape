@@ -25750,3 +25750,39 @@ held to the standard of the surface it feeds.
   and the pointer stands restated in this
   record: Round 78 opens at FT-481. FT-479's
   original text stands unrewritten.
+
+- FT-481. Repair record: FT-477's volume
+  statement lists the earlier rounds'
+  long-haul digests, and its Round 73 entry
+  names
+  2a7c044a9e5beb12fe65ec949caea185a1ce18a6449b13fdb30b2ebe282f502,
+  a string of 63 characters. The Round 73
+  long-haul digest stands recorded in this
+  contract at its own round and in the
+  standing lists of FT-456, FT-462, and FT-469
+  at 64 characters:
+  2a7c044a9e5beb12fe65ec949caea185a1ce18a6449b13fdb30b2ebe282f502a.
+  FT-477's entry drops the final character, so
+  the entry names no recorded digest, and
+  FT-477's statement that this round's digest
+  stands apart from every earlier round's
+  digest cannot be matched at that entry.
+  FT-477's sentence stands corrected in this
+  record to that statement: the Round 73
+  digest stands whole at
+  2a7c044a9e5beb12fe65ec949caea185a1ce18a6449b13fdb30b2ebe282f502a,
+  and FT-477's remaining entries stand as
+  written. FT-477's original text stands
+  unrewritten. FT-480's closing statement
+  names FT-481 as the item at which Round 78
+  opens; that number stands consumed by this
+  record, and the pointer stands restated in
+  this record: Round 78 opens at FT-482.
+  FT-480's original text stands unrewritten.
+  This record stands appended after the
+  post-closure record on the same pull
+  request, outside the closed span FT-474 to
+  FT-479; the closure record at FT-479 stands
+  as gated, on the closure head it names; the
+  repair-record census stands at seventeen
+  with this record.
