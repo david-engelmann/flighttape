@@ -153,7 +153,7 @@ fn convert_dir_writes_a_tape_and_a_summary() {
 
 const TOP_USAGE_ERR: &str = concat!(
     "usage: flighttape [-h] [-V]\n",
-    "                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,completions,mcp,mcp-config}\n",
+    "                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,export-html,completions,mcp,mcp-config}\n",
     "                  ...\n",
 );
 
@@ -265,7 +265,7 @@ fn convert_dir_names_both_missing_arguments() {
     assert_eq!(code, 2);
     assert_eq!(
         stderr,
-        "usage: flighttape convert-dir [-h] -o OUTPUT_DIR source_dir\nflighttape convert-dir: error: the following arguments are required: source_dir, -o/--output-dir\n"
+        "usage: flighttape convert-dir [-h] [--harness HARNESS] [--classify-tools]\n                              -o OUTPUT_DIR\n                              source_dir\nflighttape convert-dir: error: the following arguments are required: source_dir, -o/--output-dir\n"
     );
 }
 
@@ -327,7 +327,7 @@ fn the_ho_cluster_without_a_value_is_the_output_error() {
     assert_eq!(stdout, "");
     assert_eq!(
         stderr,
-        "usage: flighttape convert [-h] [-o OUTPUT] source\nflighttape convert: error: argument -o/--output: expected one argument\n"
+        "usage: flighttape convert [-h] [--harness HARNESS] [--classify-tools]\n                          [-o OUTPUT]\n                          source\nflighttape convert: error: argument -o/--output: expected one argument\n"
     );
 }
 
@@ -343,7 +343,8 @@ fn the_ho_cluster_with_a_value_prints_the_help() {
     ]);
     assert_eq!(code, 0);
     assert!(
-        stdout.starts_with("usage: flighttape convert [-h] [-o OUTPUT] source\n"),
+        stdout
+            .starts_with("usage: flighttape convert [-h] [--harness HARNESS] [--classify-tools]\n"),
         "stdout {}",
         stdout
     );

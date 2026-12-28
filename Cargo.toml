@@ -1,6 +1,6 @@
 [package]
 name = "flighttape"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.78"
 description = "Canonical JSON flight tapes for finished AI agent runs: convert, validate, play back, digest, compare, slice, screen, and serve via MCP."
@@ -28,6 +28,7 @@ exclude = [
   "gemini-extension.json",
   "gemini-extension.md",
   "skills/**",
+  "corpus/**",
 ]
 
 [lib]

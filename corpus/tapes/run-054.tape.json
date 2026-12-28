@@ -1,0 +1,102 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "openai-jsonl",
+    "session_id": "cron-tz-openai-jsonl-054",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 512,
+      "output_tokens": 304,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-10T22:19:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:01.000Z",
+      "role": "user",
+      "text": "Handle DST spring-forward gap in scheduler in cron.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:03.000Z",
+      "role": "assistant",
+      "text": "Scanning repository references."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:03.000Z",
+      "call_id": "oai_cron-tz-openai-jsonl-054_1",
+      "tool": "search_files",
+      "input": {
+        "pattern": "TODO",
+        "path": "cron-tz"
+      },
+      "tool_class": "search"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:05.000Z",
+      "call_id": "oai_cron-tz-openai-jsonl-054_1",
+      "is_error": false,
+      "content": "src/cron.rs:42: TODO tighten check"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:07.000Z",
+      "role": "assistant",
+      "text": "Inspecting full implementation before refactoring."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:07.000Z",
+      "call_id": "oai_cron-tz-openai-jsonl-054_2",
+      "tool": "open_file",
+      "input": {
+        "path": "cron.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:09.000Z",
+      "call_id": "oai_cron-tz-openai-jsonl-054_2",
+      "is_error": false,
+      "content": "// src/cron.rs: 180 lines"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:19:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
+    }
+  ],
+  "outcome": {
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
+  }
+}

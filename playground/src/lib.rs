@@ -3,8 +3,9 @@
 use flighttape::slice::{check_selection, parse_bound, SliceErrorOrDigest};
 use flighttape::value::object;
 use flighttape::{
-    compare_tapes, convert_lines, dumps_indent, parse, render_tape, screen_tape, slice_tape,
-    tape_digest, validate_tape, ParseError, Text, Value,
+    compare_tapes, convert_bytes_with, convert_lines, dumps_indent, parse, render_tape,
+    render_tape_html, screen_tape, slice_tape, tape_digest, validate_tape, ConvertOptions,
+    Harness, ParseError, Text, Value,
 };
 use wasm_bindgen::prelude::*;
 
@@ -76,6 +77,83 @@ pub fn convert_jsonl_json(jsonl: &str) -> String {
         ("tape", tape),
         ("tape_json", txt(&tape_json)),
     ]))
+}
+
+/// Convert raw agent session text (`auto`, `claude-code`, `codex`, `gemini`, or `openai-jsonl`)
+/// into a validated, path-redacted `1.0` tape with optional canonical `tool_class` annotations.
+#[wasm_bindgen]
+pub fn convert_session_json(raw: &str, harness: &str, classify_tools: bool) -> String {
+    let parsed_harness = match Harness::parse(harness) {
+        Some(h) => h,
+        None => {
+            return err_doc(&format!(
+                "unsupported harness '{harness}' (expected auto, claude-code, codex, gemini, or openai-jsonl)"
+            ))
+        }
+    };
+    let tape = convert_bytes_with(
+        raw.as_bytes(),
+        ConvertOptions {
+            harness: parsed_harness,
+            classify_tools,
+        },
+    );
+    let defects = validate_tape(&tape);
+    if !defects.is_empty() {
+        let defect_vals: Vec<Value> = defects.iter().map(|d| txt(d)).collect();
+        return to_pretty_json(&object(vec![
+            ("ok", Value::Bool(false)),
+            (
+                "error",
+                txt(&format!(
+                    "converted tape is invalid: {}",
+                    defects.join("; ")
+                )),
+            ),
+            ("defects", Value::Array(defect_vals)),
+        ]));
+    }
+    let digest = match tape_digest(&tape) {
+        Ok(d) => d,
+        Err(e) => return err_doc(&format!("cannot digest tape: {}", e.0)),
+    };
+    let screen = match screen_tape(&tape) {
+        Ok(r) => r,
+        Err(e) => return err_doc(&format!("cannot screen tape: {}", e.0)),
+    };
+    let playback = render_tape(&tape);
+    let tape_json = format!("{}\n", dumps_indent(&tape));
+    to_pretty_json(&object(vec![
+        ("ok", Value::Bool(true)),
+        ("valid", Value::Bool(true)),
+        ("defects", Value::Array(Vec::new())),
+        ("digest", txt(&digest)),
+        ("screen", screen),
+        ("playback", txt(&playback)),
+        ("tape", tape),
+        ("tape_json", txt(&tape_json)),
+    ]))
+}
+
+/// Export a validated tape JSON document as a standalone zero-network offline HTML viewer.
+#[wasm_bindgen]
+pub fn export_html_from_tape(tape_json: &str) -> String {
+    let tape = match parse_tape_input(tape_json, "tape") {
+        Ok(t) => t,
+        Err(msg) => return err_doc(&msg),
+    };
+    let defects = validate_tape(&tape);
+    if !defects.is_empty() {
+        return err_doc(&format!("tape is invalid: {}", defects.join("; ")));
+    }
+    match render_tape_html(&tape) {
+        Ok(html) => to_pretty_json(&object(vec![
+            ("ok", Value::Bool(true)),
+            ("html", txt(&html)),
+            ("bytes", Value::Int(html.len().to_string())),
+        ])),
+        Err(e) => err_doc(&format!("cannot export HTML: {}", e.0)),
+    }
 }
 
 /// Parse, validate, digest, verify against `expected_digest`, screen, and render
@@ -286,5 +364,16 @@ mod tests {
         };
         let cmp = parse(&compare_tapes_json(&tape_json, &sliced_json)).unwrap();
         assert_eq!(cmp.get("ok"), Some(&Value::Bool(true)));
+
+        let multi = parse(&convert_session_json(SAMPLE_JSONL, "auto", true)).unwrap();
+        assert_eq!(multi.get("ok"), Some(&Value::Bool(true)));
+        let multi_json = match multi.get("tape_json").unwrap() {
+            Value::Str(t) => t.as_str().unwrap(),
+            _ => panic!("multi tape_json"),
+        };
+        assert!(multi_json.contains("\"tool_class\": \"read_file\""));
+
+        let html_res = parse(&export_html_from_tape(&multi_json)).unwrap();
+        assert_eq!(html_res.get("ok"), Some(&Value::Bool(true)));
     }
 }

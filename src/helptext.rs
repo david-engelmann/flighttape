@@ -1,15 +1,15 @@
 //! Help and usage texts for the `flighttape` CLI.
 
 pub const TOP_USAGE: &str = r##"usage: flighttape [-h] [-V]
-                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,completions,mcp,mcp-config}
+                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,export-html,completions,mcp,mcp-config}
                   ..."##;
 
 pub const TOP_HELP: &str = r##"usage: flighttape [-h] [-V]
-                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,completions,mcp,mcp-config}
+                  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,export-html,completions,mcp,mcp-config}
                   ...
 
 positional arguments:
-  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,completions,mcp,mcp-config}
+  {convert,convert-dir,validate,play,digest,verify,compare,rollup,slice,screen,export-html,completions,mcp,mcp-config}
     convert             convert a session file to a tape
     convert-dir         convert every session file in a directory
     validate            validate a tape file
@@ -20,6 +20,7 @@ positional arguments:
     rollup              roll up every tape in a directory
     slice               cut a slice out of a tape
     screen              screen a tape for absolute paths
+    export-html         export a tape as a standalone offline HTML viewer
     completions         print shell completion script
     mcp                 run local stdio MCP server
     mcp-config          print MCP client configuration snippet
@@ -32,25 +33,33 @@ options:
 pub fn sub_help(command: &str) -> &'static str {
     match command {
         "convert" => {
-            r##"usage: flighttape convert [-h] [-o OUTPUT] source
+            r##"usage: flighttape convert [-h] [--harness HARNESS] [--classify-tools]
+                          [-o OUTPUT]
+                          source
 
 positional arguments:
-  source                path to a raw Claude Code JSONL session file
+  source                path to a raw agent session file (JSONL or JSON)
 
 options:
   -h, --help            show this help message and exit
+  --harness HARNESS     session format: auto, claude-code, codex, gemini, openai-jsonl
+  --classify-tools      annotate tool_call events with canonical tool_class
   -o OUTPUT, --output OUTPUT
                         write the converted tape atomically to OUTPUT
 "##
         }
         "convert-dir" => {
-            r##"usage: flighttape convert-dir [-h] -o OUTPUT_DIR source_dir
+            r##"usage: flighttape convert-dir [-h] [--harness HARNESS] [--classify-tools]
+                              -o OUTPUT_DIR
+                              source_dir
 
 positional arguments:
-  source_dir            directory containing .jsonl session files
+  source_dir            directory containing .jsonl or .json session files
 
 options:
   -h, --help            show this help message and exit
+  --harness HARNESS     session format: auto, claude-code, codex, gemini, openai-jsonl
+  --classify-tools      annotate tool_call events with canonical tool_class
   -o OUTPUT_DIR, --output-dir OUTPUT_DIR
                         directory to write converted tapes and summary.json
 "##
@@ -145,6 +154,18 @@ options:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
                         write the screening report atomically to OUTPUT
+"##
+        }
+        "export-html" => {
+            r##"usage: flighttape export-html [-h] [-o OUTPUT] tape
+
+positional arguments:
+  tape                  path to a tape JSON file
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        write the standalone offline HTML viewer to OUTPUT
 "##
         }
         "completions" => {

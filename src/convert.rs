@@ -771,3 +771,1023 @@ pub fn convert_file(path: &std::path::Path) -> std::io::Result<Value> {
     }
     Ok(convert_lines(lines))
 }
+
+/// Supported agent session transcript formats for v1.1+ multi-harness conversion.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Harness {
+    Auto,
+    ClaudeCode,
+    Codex,
+    Gemini,
+    OpenAiJsonl,
+}
+
+impl Harness {
+    /// Parse a harness flag or alias (case-insensitive).
+    pub fn parse(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "auto" => Some(Self::Auto),
+            "claude-code" | "claude-code-jsonl" | "claude" => Some(Self::ClaudeCode),
+            "codex" | "codex-jsonl" => Some(Self::Codex),
+            "gemini" | "gemini-json" | "gemini-cli" => Some(Self::Gemini),
+            "openai-jsonl" | "openai" => Some(Self::OpenAiJsonl),
+            _ => None,
+        }
+    }
+
+    /// Canonical `run.harness` identifier.
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::ClaudeCode => "claude-code",
+            Self::Codex => "codex",
+            Self::Gemini => "gemini",
+            Self::OpenAiJsonl => "openai-jsonl",
+        }
+    }
+
+    /// Canonical `run.source_format` identifier.
+    pub fn source_format(&self) -> &'static str {
+        match self {
+            Self::Auto | Self::ClaudeCode => "claude-code-jsonl",
+            Self::Codex => "codex-jsonl",
+            Self::Gemini => "gemini-json",
+            Self::OpenAiJsonl => "openai-jsonl",
+        }
+    }
+}
+
+/// Options controlling multi-harness conversion and optional canonical tool classification.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ConvertOptions {
+    pub harness: Harness,
+    pub classify_tools: bool,
+}
+
+impl Default for ConvertOptions {
+    fn default() -> Self {
+        Self {
+            harness: Harness::Auto,
+            classify_tools: false,
+        }
+    }
+}
+
+/// Map a harness-specific tool name to one canonical cross-harness class.
+///
+/// Examples:
+/// - `Bash`, `exec_command`, `run_shell_command` -> `"shell"`
+/// - `Read`, `read_file`, `view_file` -> `"read_file"`
+/// - `Edit`, `Write`, `apply_patch` -> `"edit_file"`
+/// - `Grep`, `Glob`, `ripgrep` -> `"search"`
+/// - `WebFetch`, `search_web` -> `"web_fetch"`
+/// - `Task`, `invoke_subagent` -> `"agent"`
+/// - `mcp__github__list_prs` -> `"mcp:github.list_prs"`
+pub fn classify_tool(name: &str) -> String {
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        return "other".to_string();
+    }
+    if let Some(rest) = trimmed.strip_prefix("mcp:") {
+        if let Some((server, tool)) = rest.split_once('.') {
+            if !server.is_empty() && !tool.is_empty() {
+                return format!("mcp:{}.{}", server.to_ascii_lowercase(), tool);
+            }
+        }
+    }
+    if let Some(rest) = trimmed.strip_prefix("mcp__") {
+        if let Some((server, tool)) = rest.split_once("__") {
+            if !server.is_empty() && !tool.is_empty() {
+                return format!("mcp:{}.{}", server.to_ascii_lowercase(), tool);
+            }
+        }
+    }
+    if let Some(rest) = trimmed.strip_prefix("mcp_") {
+        if let Some((server, tool)) = rest.split_once('_') {
+            if !server.is_empty() && !tool.is_empty() {
+                return format!("mcp:{}.{}", server.to_ascii_lowercase(), tool);
+            }
+        }
+    }
+    let low = trimmed.to_ascii_lowercase();
+    match low.as_str() {
+        "bash" | "shell" | "exec_command" | "run_command" | "run_shell_command" | "terminal"
+        | "sh" | "zsh" | "execute_command" | "shell_command" | "powershell" => "shell".to_string(),
+        "read" | "read_file" | "view_file" | "cat" | "open_file" | "list_dir" | "ls"
+        | "list_directory" | "read_many_files" => "read_file".to_string(),
+        "edit"
+        | "write"
+        | "multiedit"
+        | "notebookedit"
+        | "apply_patch"
+        | "edit_file"
+        | "write_file"
+        | "replace_file_content"
+        | "multi_replace_file_content"
+        | "write_to_file"
+        | "replace"
+        | "patch_file"
+        | "create_file" => "edit_file".to_string(),
+        "grep"
+        | "glob"
+        | "grep_search"
+        | "find_by_name"
+        | "ripgrep"
+        | "search_files"
+        | "codebase_search"
+        | "search_file_content"
+        | "find" => "search".to_string(),
+        "webfetch" | "websearch" | "web_fetch" | "web_search" | "search_web"
+        | "read_url_content" | "fetch" | "google_web_search" => "web_fetch".to_string(),
+        "task" | "agent" | "invoke_subagent" | "send_message" | "spawn_agent" => {
+            "agent".to_string()
+        }
+        _ => "other".to_string(),
+    }
+}
+
+/// Detect the session harness from raw UTF-8/byte contents.
+pub fn detect_harness(data: &[u8]) -> Harness {
+    if let Ok(text) = std::str::from_utf8(data) {
+        let trimmed = text.trim_matches(|ch: char| is_space(ch as u32));
+        if trimmed.starts_with('{') {
+            if let Ok(Value::Object(pairs)) = crate::json::parse(trimmed) {
+                let has_messages = pairs
+                    .iter()
+                    .any(|(k, v)| k == &"messages" && v.as_array().is_some());
+                let has_type = pairs.iter().any(|(k, _)| k == &"type");
+                if has_messages && !has_type {
+                    return Harness::Gemini;
+                }
+            }
+        }
+        let mut checked = 0usize;
+        for raw_line in trimmed.split('\n') {
+            let line_trimmed = raw_line.trim_matches(|ch: char| is_space(ch as u32));
+            if line_trimmed.is_empty() {
+                continue;
+            }
+            let Ok(obj) = crate::json::parse(line_trimmed) else {
+                continue;
+            };
+            if obj.as_object().is_none() {
+                continue;
+            }
+            checked += 1;
+            if let Some(Value::Str(t)) = obj.get("type") {
+                if let Some(ts) = t.as_str() {
+                    match ts.as_str() {
+                        "session_meta" | "response_item" | "event_msg" | "turn_context"
+                        | "token_usage_record" => return Harness::Codex,
+                        "gemini" => return Harness::Gemini,
+                        "user" | "assistant" => {
+                            if obj.get("message").is_some() {
+                                return Harness::ClaudeCode;
+                            }
+                            if obj.get("toolCalls").is_some() {
+                                return Harness::Gemini;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            if obj.get("toolCalls").is_some() {
+                return Harness::Gemini;
+            }
+            if obj.get("message").is_none() {
+                if let Some(Value::Str(r)) = obj.get("role") {
+                    if let Some(rs) = r.as_str() {
+                        if matches!(rs.as_str(), "user" | "assistant" | "tool" | "system") {
+                            return Harness::OpenAiJsonl;
+                        }
+                    }
+                }
+            }
+            if checked >= 8 {
+                break;
+            }
+        }
+    }
+    Harness::ClaudeCode
+}
+
+fn attach_tool_class_to_tape(tape: &mut Value) {
+    if let Value::Object(pairs) = tape {
+        for (k, v) in pairs.iter_mut() {
+            if k == &"events" {
+                if let Value::Array(events) = v {
+                    for ev in events.iter_mut() {
+                        if let Value::Object(epairs) = ev {
+                            let is_call = epairs.iter().any(|(ek, ev)| {
+                                ek == &"kind" && ev == &Value::Str(Text::from_str("tool_call"))
+                            });
+                            if !is_call {
+                                continue;
+                            }
+                            let already = epairs.iter().any(|(ek, _)| ek == &"tool_class");
+                            if already {
+                                continue;
+                            }
+                            let tool_name =
+                                epairs
+                                    .iter()
+                                    .find(|(ek, _)| ek == &"tool")
+                                    .and_then(|(_, tv)| match tv {
+                                        Value::Str(t) => t.as_str(),
+                                        _ => None,
+                                    });
+                            if let Some(name) = tool_name {
+                                epairs.push((
+                                    Text::from_str("tool_class"),
+                                    Value::Str(Text::from_str(&classify_tool(&name))),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn non_empty_str(val: Option<&Value>) -> Option<String> {
+    match val {
+        Some(Value::Str(t)) => {
+            let s = t.as_str()?;
+            if s.is_empty() {
+                None
+            } else {
+                Some(s)
+            }
+        }
+        _ => None,
+    }
+}
+
+fn monotonic_timestamp(raw: Option<&Value>, last_ts: &mut Option<i128>) -> Option<Value> {
+    let val = raw?;
+    if !truthy(val) {
+        return None;
+    }
+    let Value::Str(text) = val else {
+        return None;
+    };
+    let rendered = text.as_str()?;
+    let parsed = crate::timeparse::parse_timestamp(&rendered)?;
+    if let Some(prev) = *last_ts {
+        if parsed < prev {
+            // Omit backward timestamp so converted tape always validates cleanly.
+            return None;
+        }
+    }
+    *last_ts = Some(parsed);
+    Some(Value::Str(text.clone()))
+}
+
+fn parse_tool_input(raw: Option<&Value>, redactions: &mut u64) -> Value {
+    let val = match raw {
+        Some(Value::Str(t)) => {
+            if let Some(s) = t.as_str() {
+                let st = s.trim();
+                if st.starts_with('{') || st.starts_with('[') {
+                    crate::json::parse(st)
+                        .unwrap_or_else(|_| object(vec![("raw", Value::Str(t.clone()))]))
+                } else if st.is_empty() {
+                    Value::Object(Vec::new())
+                } else {
+                    object(vec![("raw", Value::Str(t.clone()))])
+                }
+            } else {
+                Value::Object(Vec::new())
+            }
+        }
+        Some(v) if truthy(v) => v.clone(),
+        _ => Value::Object(Vec::new()),
+    };
+    sanitize(&val, redactions)
+}
+
+fn value_to_plain_text(raw: Option<&Value>) -> Text {
+    match raw {
+        Some(Value::Str(t)) => t.clone(),
+        Some(Value::Array(items)) => {
+            let mut parts: Vec<Text> = Vec::new();
+            for item in items {
+                if let Some(Value::Str(t)) = item.get("text") {
+                    parts.push(t.clone());
+                } else if let Some(Value::Str(t)) = item.get("content") {
+                    parts.push(t.clone());
+                } else if let Value::Str(t) = item {
+                    parts.push(t.clone());
+                }
+            }
+            let mut joined: Vec<u16> = Vec::new();
+            for (i, part) in parts.iter().enumerate() {
+                if i > 0 {
+                    joined.push(b'\n' as u16);
+                }
+                joined.extend_from_slice(part.units());
+            }
+            Text::from_units(joined)
+        }
+        Some(Value::Object(_)) => {
+            if let Some(Value::Str(t)) = raw.and_then(|v| v.get("output")) {
+                return t.clone();
+            }
+            if let Some(Value::Str(t)) = raw.and_then(|v| v.get("text")) {
+                return t.clone();
+            }
+            if let Some(Value::Str(t)) = raw.and_then(|v| v.get("result")) {
+                return t.clone();
+            }
+            raw.map(|v| Text::from_str(&crate::dumps::dumps_sorted(v)))
+                .unwrap_or_else(|| Text::from_str(""))
+        }
+        Some(Value::Null) | None => Text::from_str(""),
+        Some(v) => py_str(v),
+    }
+}
+
+struct BundleParts {
+    harness: Harness,
+    session_id: Option<String>,
+    started_at: Option<Value>,
+    skipped: Counts,
+    totals: Totals,
+    redactions: u64,
+    events: Vec<Value>,
+    classify_tools: bool,
+}
+
+fn build_tape_bundle(parts: BundleParts) -> Value {
+    let BundleParts {
+        harness,
+        session_id,
+        started_at,
+        skipped,
+        totals,
+        redactions,
+        events,
+        classify_tools,
+    } = parts;
+    let sid = session_id
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "unknown".to_string());
+    let mut run_pairs: Vec<(Text, Value)> = vec![
+        (
+            Text::from_str("harness"),
+            Value::Str(Text::from_str(harness.as_str())),
+        ),
+        (
+            Text::from_str("session_id"),
+            Value::Str(Text::from_str(&sid)),
+        ),
+        (
+            Text::from_str("source_format"),
+            Value::Str(Text::from_str(harness.source_format())),
+        ),
+        (Text::from_str("skipped_lines"), skipped.to_value()),
+        (
+            Text::from_str("redacted_values"),
+            Value::Int(redactions.to_string()),
+        ),
+        (Text::from_str("totals"), totals.to_value()),
+    ];
+    if let Some(started) = started_at {
+        if truthy(&started) {
+            run_pairs.push((Text::from_str("started_at"), started));
+        }
+    }
+    let events_value = Value::Array(events);
+    let outcome = determine_outcome(&events_value);
+    let mut tape = object(vec![
+        ("tape_version", Value::Str(Text::from_str(TAPE_VERSION))),
+        ("run", Value::Object(run_pairs)),
+        ("events", events_value),
+        ("outcome", outcome),
+    ]);
+    if classify_tools {
+        attach_tool_class_to_tape(&mut tape);
+    }
+    tape
+}
+
+fn push_event(
+    events: &mut Vec<Value>,
+    kind: &str,
+    timestamp: Option<Value>,
+    fields: Vec<(&str, Value)>,
+) {
+    let mut pairs: Vec<(Text, Value)> = vec![
+        (Text::from_str("seq"), Value::Int(events.len().to_string())),
+        (Text::from_str("kind"), Value::Str(Text::from_str(kind))),
+        (Text::from_str("sidechain"), Value::Bool(false)),
+    ];
+    if let Some(ts) = timestamp {
+        pairs.push((Text::from_str("timestamp"), ts));
+    }
+    for (k, v) in fields {
+        pairs.push((Text::from_str(k), v));
+    }
+    events.push(Value::Object(pairs));
+}
+
+fn add_int_if_present(totals: &mut Totals, dst_key: &str, val: Option<&Value>) {
+    if let Some(Value::Int(digits)) = val {
+        if !digits.starts_with('-') {
+            totals.add(dst_key, digits);
+        }
+    }
+}
+
+fn convert_codex_lines(lines: Vec<Option<String>>, classify_tools: bool) -> Value {
+    let mut events: Vec<Value> = Vec::new();
+    let mut skipped = Counts::new();
+    let mut totals = Totals::new();
+    let mut redactions: u64 = 0;
+    let mut session_id: Option<String> = None;
+    let mut started_at: Option<Value> = None;
+    let mut last_ts: Option<i128> = None;
+    let mut seen_calls: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut call_seq: usize = 0;
+
+    for raw in &lines {
+        let Some(raw) = raw else {
+            skipped.bump(Text::from_str("undecodable"));
+            continue;
+        };
+        let trimmed = raw.trim_matches(|ch: char| is_space(ch as u32));
+        if trimmed.is_empty() {
+            continue;
+        }
+        let Ok(line) = crate::json::parse(trimmed) else {
+            skipped.bump(Text::from_str("unparseable"));
+            continue;
+        };
+        if line.as_object().is_none() {
+            skipped.bump(Text::from_str("non-object"));
+            continue;
+        }
+        if crate::value::container_depth(&line) > 1000 {
+            skipped.bump(Text::from_str("too-deep"));
+            continue;
+        }
+        let line_ts = line.get("timestamp");
+        if started_at.is_none() {
+            if let Some(ts @ Value::Str(t)) = line_ts {
+                if t.as_str()
+                    .and_then(|s| crate::timeparse::parse_timestamp(&s))
+                    .is_some()
+                {
+                    started_at = Some(ts.clone());
+                }
+            }
+        }
+        let ltype = non_empty_str(line.get("type")).unwrap_or_default();
+        let payload = line.get("payload");
+        match ltype.as_str() {
+            "session_meta" => {
+                if session_id.is_none() {
+                    session_id = payload
+                        .and_then(|p| {
+                            non_empty_str(p.get("session_id"))
+                                .or_else(|| non_empty_str(p.get("id")))
+                        })
+                        .or_else(|| non_empty_str(line.get("session_id")));
+                }
+                if started_at.is_none() {
+                    if let Some(ts @ Value::Str(t)) = payload.and_then(|p| p.get("timestamp")) {
+                        if t.as_str()
+                            .and_then(|s| crate::timeparse::parse_timestamp(&s))
+                            .is_some()
+                        {
+                            started_at = Some(ts.clone());
+                        }
+                    }
+                }
+            }
+            "token_usage_record" => {
+                if let Some(usage) = payload
+                    .and_then(|p| p.get("usage"))
+                    .or_else(|| line.get("usage"))
+                {
+                    add_int_if_present(&mut totals, "input_tokens", usage.get("input_tokens"));
+                    add_int_if_present(&mut totals, "output_tokens", usage.get("output_tokens"));
+                    add_int_if_present(
+                        &mut totals,
+                        "cache_read_input_tokens",
+                        usage.get("cached_input_tokens"),
+                    );
+                }
+            }
+            "event_msg" => {
+                let ptype = payload
+                    .and_then(|p| non_empty_str(p.get("type")))
+                    .unwrap_or_default();
+                if ptype == "token_count" {
+                    let info = payload.and_then(|p| p.get("info"));
+                    if let Some(u) = info.and_then(|i| i.get("last_token_usage")) {
+                        add_int_if_present(&mut totals, "input_tokens", u.get("input_tokens"));
+                        add_int_if_present(&mut totals, "output_tokens", u.get("output_tokens"));
+                        add_int_if_present(
+                            &mut totals,
+                            "cache_read_input_tokens",
+                            u.get("cached_input_tokens"),
+                        );
+                    }
+                } else {
+                    skipped.bump(Text::from_str(&format!(
+                        "event_msg:{}",
+                        if ptype.is_empty() { "unknown" } else { &ptype }
+                    )));
+                }
+            }
+            "response_item" => {
+                let Some(p) = payload else {
+                    skipped.bump(Text::from_str("malformed:payload"));
+                    continue;
+                };
+                let ptype = non_empty_str(p.get("type")).unwrap_or_default();
+                match ptype.as_str() {
+                    "message" => {
+                        let role =
+                            non_empty_str(p.get("role")).unwrap_or_else(|| "assistant".to_string());
+                        if role == "developer" || role == "system" {
+                            skipped.bump(Text::from_str(&format!("role:{}", role)));
+                            continue;
+                        }
+                        let txt = value_to_plain_text(p.get("content"));
+                        if txt.units().is_empty() {
+                            skipped.bump(Text::from_str("contentless:message"));
+                            continue;
+                        }
+                        let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                        let redacted = redact_text(&Value::Str(txt), &mut redactions);
+                        push_event(
+                            &mut events,
+                            "message",
+                            ts,
+                            vec![
+                                ("role", Value::Str(Text::from_str(&role))),
+                                ("text", redacted),
+                            ],
+                        );
+                        totals.add_count("messages");
+                    }
+                    "function_call" | "custom_tool_call" => {
+                        call_seq += 1;
+                        let mut call_id = non_empty_str(p.get("call_id"))
+                            .or_else(|| non_empty_str(p.get("id")))
+                            .unwrap_or_else(|| format!("codex_call_{call_seq}"));
+                        if seen_calls.contains(&call_id) {
+                            call_id = format!("{call_id}_{call_seq}");
+                        }
+                        seen_calls.insert(call_id.clone());
+                        let name =
+                            non_empty_str(p.get("name")).unwrap_or_else(|| "shell".to_string());
+                        let raw_input = p.get("arguments").or_else(|| p.get("input"));
+                        let input = parse_tool_input(raw_input, &mut redactions);
+                        let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                        push_event(
+                            &mut events,
+                            "tool_call",
+                            ts,
+                            vec![
+                                ("call_id", Value::Str(Text::from_str(&call_id))),
+                                ("tool", Value::Str(Text::from_str(&name))),
+                                ("input", input),
+                            ],
+                        );
+                        totals.add_count("tool_calls");
+                    }
+                    "function_call_output" | "custom_tool_call_output" => {
+                        let Some(call_id) = non_empty_str(p.get("call_id")) else {
+                            skipped.bump(Text::from_str("orphan-tool-result"));
+                            continue;
+                        };
+                        if !seen_calls.contains(&call_id) {
+                            skipped.bump(Text::from_str("orphan-tool-result"));
+                            continue;
+                        }
+                        let raw_out = p.get("output");
+                        let text = value_to_plain_text(raw_out);
+                        let is_err = match raw_out {
+                            Some(Value::Object(_)) => {
+                                if let Some(Value::Int(code)) = raw_out
+                                    .and_then(|o| o.get("metadata"))
+                                    .and_then(|m| m.get("exit_code"))
+                                {
+                                    code != "0"
+                                } else {
+                                    truthy(
+                                        raw_out
+                                            .and_then(|o| o.get("is_error"))
+                                            .unwrap_or(&Value::Bool(false)),
+                                    )
+                                }
+                            }
+                            _ => false,
+                        };
+                        let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                        let redacted = redact_text(&Value::Str(text), &mut redactions);
+                        push_event(
+                            &mut events,
+                            "tool_result",
+                            ts,
+                            vec![
+                                ("call_id", Value::Str(Text::from_str(&call_id))),
+                                ("is_error", Value::Bool(is_err)),
+                                ("content", redacted),
+                            ],
+                        );
+                    }
+                    "reasoning" => skipped.bump(Text::from_str("block:reasoning")),
+                    other => skipped.bump(Text::from_str(&format!(
+                        "response_item:{}",
+                        if other.is_empty() { "unknown" } else { other }
+                    ))),
+                }
+            }
+            "turn_context" | "world_state" => skipped.bump(Text::from_str(&ltype)),
+            "" => skipped.bump(Text::from_str("missing-type")),
+            other => skipped.bump(Text::from_str(other)),
+        }
+    }
+
+    build_tape_bundle(BundleParts {
+        harness: Harness::Codex,
+        session_id,
+        started_at,
+        skipped,
+        totals,
+        redactions,
+        events,
+        classify_tools,
+    })
+}
+
+fn convert_gemini_bytes(data: &[u8], classify_tools: bool) -> Value {
+    let mut events: Vec<Value> = Vec::new();
+    let mut skipped = Counts::new();
+    let mut totals = Totals::new();
+    let mut redactions: u64 = 0;
+    let mut session_id: Option<String> = None;
+    let mut started_at: Option<Value> = None;
+    let mut last_ts: Option<i128> = None;
+    let mut seen_calls: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut call_seq: usize = 0;
+
+    let Ok(full_text) = std::str::from_utf8(data) else {
+        skipped.bump(Text::from_str("undecodable"));
+        return build_tape_bundle(BundleParts {
+            harness: Harness::Gemini,
+            session_id: None,
+            started_at: None,
+            skipped,
+            totals,
+            redactions,
+            events,
+            classify_tools,
+        });
+    };
+    let trimmed = full_text.trim_matches(|ch: char| is_space(ch as u32));
+    let mut messages: Vec<Value> = Vec::new();
+    if let Ok(root @ Value::Object(_)) = crate::json::parse(trimmed) {
+        session_id =
+            non_empty_str(root.get("sessionId")).or_else(|| non_empty_str(root.get("session_id")));
+        if let Some(ts @ Value::Str(t)) = root.get("startTime").or_else(|| root.get("started_at")) {
+            if t.as_str()
+                .and_then(|s| crate::timeparse::parse_timestamp(&s))
+                .is_some()
+            {
+                started_at = Some(ts.clone());
+            }
+        }
+        if let Some(Value::Array(arr)) = root.get("messages") {
+            messages = arr.clone();
+        } else {
+            messages.push(root);
+        }
+    } else {
+        for raw_line in trimmed.split('\n') {
+            let lt = raw_line.trim_matches(|ch: char| is_space(ch as u32));
+            if lt.is_empty() {
+                continue;
+            }
+            match crate::json::parse(lt) {
+                Ok(obj @ Value::Object(_)) => messages.push(obj),
+                Ok(_) => skipped.bump(Text::from_str("non-object")),
+                Err(_) => skipped.bump(Text::from_str("unparseable")),
+            }
+        }
+    }
+
+    for msg in &messages {
+        if session_id.is_none() {
+            session_id = non_empty_str(msg.get("sessionId"))
+                .or_else(|| non_empty_str(msg.get("session_id")));
+        }
+        let mtype = non_empty_str(msg.get("type")).unwrap_or_default();
+        let role = match mtype.as_str() {
+            "user" => "user",
+            "gemini" | "assistant" | "model" => "assistant",
+            "info" | "warning" | "error" => {
+                skipped.bump(Text::from_str(&mtype));
+                continue;
+            }
+            other => {
+                skipped.bump(Text::from_str(if other.is_empty() {
+                    "missing-type"
+                } else {
+                    other
+                }));
+                continue;
+            }
+        };
+        if let Some(tokens) = msg.get("tokens") {
+            add_int_if_present(&mut totals, "input_tokens", tokens.get("input"));
+            add_int_if_present(&mut totals, "output_tokens", tokens.get("output"));
+            add_int_if_present(&mut totals, "cache_read_input_tokens", tokens.get("cached"));
+        }
+        let msg_ts_raw = msg.get("timestamp");
+        if started_at.is_none() {
+            if let Some(ts @ Value::Str(t)) = msg_ts_raw {
+                if t.as_str()
+                    .and_then(|s| crate::timeparse::parse_timestamp(&s))
+                    .is_some()
+                {
+                    started_at = Some(ts.clone());
+                }
+            }
+        }
+        let txt = value_to_plain_text(msg.get("content"));
+        if !txt.units().is_empty() {
+            let ts = monotonic_timestamp(msg_ts_raw, &mut last_ts);
+            let redacted = redact_text(&Value::Str(txt), &mut redactions);
+            push_event(
+                &mut events,
+                "message",
+                ts,
+                vec![
+                    ("role", Value::Str(Text::from_str(role))),
+                    ("text", redacted),
+                ],
+            );
+            totals.add_count("messages");
+        }
+        if let Some(Value::Array(calls)) = msg.get("toolCalls") {
+            for call in calls {
+                if call.as_object().is_none() {
+                    skipped.bump(Text::from_str("malformed:toolCall"));
+                    continue;
+                }
+                call_seq += 1;
+                let mut call_id = non_empty_str(call.get("id"))
+                    .unwrap_or_else(|| format!("gemini_call_{call_seq}"));
+                if seen_calls.contains(&call_id) {
+                    call_id = format!("{call_id}_{call_seq}");
+                }
+                seen_calls.insert(call_id.clone());
+                let name = non_empty_str(call.get("name"))
+                    .unwrap_or_else(|| "run_shell_command".to_string());
+                let input = parse_tool_input(call.get("args"), &mut redactions);
+                let ts_call =
+                    monotonic_timestamp(call.get("timestamp").or(msg_ts_raw), &mut last_ts);
+                push_event(
+                    &mut events,
+                    "tool_call",
+                    ts_call,
+                    vec![
+                        ("call_id", Value::Str(Text::from_str(&call_id))),
+                        ("tool", Value::Str(Text::from_str(&name))),
+                        ("input", input),
+                    ],
+                );
+                totals.add_count("tool_calls");
+                if let Some(res) = call.get("result") {
+                    let res_text = value_to_plain_text(Some(res));
+                    let status_low = non_empty_str(call.get("status"))
+                        .map(|s| s.to_ascii_lowercase())
+                        .unwrap_or_default();
+                    let is_err = status_low == "error"
+                        || status_low == "failed"
+                        || truthy(call.get("isError").unwrap_or(&Value::Bool(false)));
+                    let ts_res = monotonic_timestamp(
+                        call.get("resultTimestamp").or(msg_ts_raw),
+                        &mut last_ts,
+                    );
+                    let redacted = redact_text(&Value::Str(res_text), &mut redactions);
+                    push_event(
+                        &mut events,
+                        "tool_result",
+                        ts_res,
+                        vec![
+                            ("call_id", Value::Str(Text::from_str(&call_id))),
+                            ("is_error", Value::Bool(is_err)),
+                            ("content", redacted),
+                        ],
+                    );
+                }
+            }
+        }
+    }
+
+    build_tape_bundle(BundleParts {
+        harness: Harness::Gemini,
+        session_id,
+        started_at,
+        skipped,
+        totals,
+        redactions,
+        events,
+        classify_tools,
+    })
+}
+
+fn convert_openai_lines(lines: Vec<Option<String>>, classify_tools: bool) -> Value {
+    let mut events: Vec<Value> = Vec::new();
+    let mut skipped = Counts::new();
+    let mut totals = Totals::new();
+    let mut redactions: u64 = 0;
+    let mut session_id: Option<String> = None;
+    let mut started_at: Option<Value> = None;
+    let mut last_ts: Option<i128> = None;
+    let mut seen_calls: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut call_seq: usize = 0;
+
+    for raw in &lines {
+        let Some(raw) = raw else {
+            skipped.bump(Text::from_str("undecodable"));
+            continue;
+        };
+        let trimmed = raw.trim_matches(|ch: char| is_space(ch as u32));
+        if trimmed.is_empty() {
+            continue;
+        }
+        let Ok(line) = crate::json::parse(trimmed) else {
+            skipped.bump(Text::from_str("unparseable"));
+            continue;
+        };
+        if line.as_object().is_none() {
+            skipped.bump(Text::from_str("non-object"));
+            continue;
+        }
+        if crate::value::container_depth(&line) > 1000 {
+            skipped.bump(Text::from_str("too-deep"));
+            continue;
+        }
+        if session_id.is_none() {
+            session_id = non_empty_str(line.get("session_id"))
+                .or_else(|| non_empty_str(line.get("sessionId")));
+        }
+        let line_ts = line.get("timestamp");
+        if started_at.is_none() {
+            if let Some(ts @ Value::Str(t)) = line_ts {
+                if t.as_str()
+                    .and_then(|s| crate::timeparse::parse_timestamp(&s))
+                    .is_some()
+                {
+                    started_at = Some(ts.clone());
+                }
+            }
+        }
+        if let Some(usage) = line.get("usage") {
+            add_int_if_present(
+                &mut totals,
+                "input_tokens",
+                usage
+                    .get("prompt_tokens")
+                    .or_else(|| usage.get("input_tokens")),
+            );
+            add_int_if_present(
+                &mut totals,
+                "output_tokens",
+                usage
+                    .get("completion_tokens")
+                    .or_else(|| usage.get("output_tokens")),
+            );
+        }
+        let role = non_empty_str(line.get("role")).unwrap_or_default();
+        match role.as_str() {
+            "system" | "developer" => {
+                skipped.bump(Text::from_str(&format!("role:{}", role)));
+            }
+            "user" | "assistant" => {
+                let txt = value_to_plain_text(line.get("content"));
+                if !txt.units().is_empty() {
+                    let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                    let redacted = redact_text(&Value::Str(txt), &mut redactions);
+                    push_event(
+                        &mut events,
+                        "message",
+                        ts,
+                        vec![
+                            ("role", Value::Str(Text::from_str(&role))),
+                            ("text", redacted),
+                        ],
+                    );
+                    totals.add_count("messages");
+                }
+                if let Some(Value::Array(calls)) = line.get("tool_calls") {
+                    for call in calls {
+                        call_seq += 1;
+                        let mut call_id = non_empty_str(call.get("id"))
+                            .unwrap_or_else(|| format!("oai_call_{call_seq}"));
+                        if seen_calls.contains(&call_id) {
+                            call_id = format!("{call_id}_{call_seq}");
+                        }
+                        seen_calls.insert(call_id.clone());
+                        let func = call.get("function");
+                        let name = func
+                            .and_then(|f| non_empty_str(f.get("name")))
+                            .or_else(|| non_empty_str(call.get("name")))
+                            .unwrap_or_else(|| "tool".to_string());
+                        let raw_args = func
+                            .and_then(|f| f.get("arguments"))
+                            .or_else(|| call.get("arguments"));
+                        let input = parse_tool_input(raw_args, &mut redactions);
+                        let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                        push_event(
+                            &mut events,
+                            "tool_call",
+                            ts,
+                            vec![
+                                ("call_id", Value::Str(Text::from_str(&call_id))),
+                                ("tool", Value::Str(Text::from_str(&name))),
+                                ("input", input),
+                            ],
+                        );
+                        totals.add_count("tool_calls");
+                    }
+                }
+            }
+            "tool" => {
+                let Some(call_id) = non_empty_str(line.get("tool_call_id")) else {
+                    skipped.bump(Text::from_str("orphan-tool-result"));
+                    continue;
+                };
+                if !seen_calls.contains(&call_id) {
+                    skipped.bump(Text::from_str("orphan-tool-result"));
+                    continue;
+                }
+                let txt = value_to_plain_text(line.get("content"));
+                let is_err = truthy(line.get("is_error").unwrap_or(&Value::Bool(false)));
+                let ts = monotonic_timestamp(line_ts, &mut last_ts);
+                let redacted = redact_text(&Value::Str(txt), &mut redactions);
+                push_event(
+                    &mut events,
+                    "tool_result",
+                    ts,
+                    vec![
+                        ("call_id", Value::Str(Text::from_str(&call_id))),
+                        ("is_error", Value::Bool(is_err)),
+                        ("content", redacted),
+                    ],
+                );
+            }
+            "" => skipped.bump(Text::from_str("missing-role")),
+            other => skipped.bump(Text::from_str(&format!("role:{}", other))),
+        }
+    }
+
+    build_tape_bundle(BundleParts {
+        harness: Harness::OpenAiJsonl,
+        session_id,
+        started_at,
+        skipped,
+        totals,
+        redactions,
+        events,
+        classify_tools,
+    })
+}
+
+/// Convert raw session bytes using auto-detection or an explicit harness and options.
+pub fn convert_bytes_with(data: &[u8], opts: ConvertOptions) -> Value {
+    let resolved = match opts.harness {
+        Harness::Auto => detect_harness(data),
+        other => other,
+    };
+    let lines = || {
+        data.split(|byte| *byte == b'\n')
+            .map(|raw| String::from_utf8(raw.to_vec()).ok())
+            .collect::<Vec<_>>()
+    };
+    let mut tape = match resolved {
+        Harness::Auto | Harness::ClaudeCode => convert_lines(lines()),
+        Harness::Codex => convert_codex_lines(lines(), opts.classify_tools),
+        Harness::Gemini => convert_gemini_bytes(data, opts.classify_tools),
+        Harness::OpenAiJsonl => convert_openai_lines(lines(), opts.classify_tools),
+    };
+    if opts.classify_tools && matches!(resolved, Harness::Auto | Harness::ClaudeCode) {
+        attach_tool_class_to_tape(&mut tape);
+    }
+    tape
+}
+
+/// Convert a session file on disk using auto-detection or an explicit harness and options.
+pub fn convert_file_with(path: &std::path::Path, opts: ConvertOptions) -> std::io::Result<Value> {
+    let data = std::fs::read(path)?;
+    Ok(convert_bytes_with(&data, opts))
+}

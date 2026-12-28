@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DOCS_MEDIA = REPO_ROOT / "docs" / "media"
 DOCS_ASSETS = REPO_ROOT / "docs" / "assets"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 VERSION_TAG = f"v{VERSION}"
 
 THEMES = {
@@ -233,11 +233,11 @@ def render_hero_svg(mode: str) -> str:
 def render_how_it_works_svg(mode: str) -> str:
     p = THEMES[mode]
     stages = [
-        ("1. INGEST LOG", "Claude Code JSONL", "Skips corrupt lines cleanly", p["blue_bg"], p["blue_ink"], p["blue_ink"]),
+        ("1. INGEST LOG", "Claude / Codex / Gemini / OAI", "Auto-detect + tool_class", p["blue_bg"], p["blue_ink"], p["blue_ink"]),
         ("2. REDACT PATHS", "Multi-segment POSIX", "Basename + redacted count", p["amber_bg"], p["amber_ink"], p["accent"]),
         ("3. VALIDATE TAPE", "Schema + seq + pairing", "Monotonic ISO timestamps", p["green_bg"], p["green_ink"], p["green_ink"]),
         ("4. CANONICAL PIN", "Canonical Form 1 SHA-256", "Digest never stored in file", p["purple_bg"], p["purple_ink"], p["purple_ink"]),
-        ("5. READ &amp; GATE", "CLI, MCP &amp; WASM Studio", "compare --check + screen", p["red_bg"], p["red_ink"], p["red_ink"]),
+        ("5. READ &amp; GATE", "CLI, MCP, HTML &amp; Deck", "100-Run WASM Tape Deck", p["red_bg"], p["red_ink"], p["red_ink"]),
     ]
     cards = []
     for idx, (title, sub, metric, bg, ink, border) in enumerate(stages):
@@ -660,21 +660,21 @@ SOCIAL_CARD_HTML = f"""<!DOCTYPE html>
           <h1>flighttape</h1>
         </div>
         <div class="headline">Canonical flight tapes for finished AI agent runs</div>
-        <div class="sub">Path-redacted 1.0 JSON bundles, Canonical Form 1 SHA-256 digests, run diffs, slicing, local MCP server, and live WASM Tape Studio.</div>
+        <div class="sub">Multi-harness 1.0 JSON bundles (Claude Code, Codex, Gemini, OpenAI), Canonical Form 1 SHA-256 digests, offline HTML export, stdio MCP server, and 100-Run WASM Flight Tape Deck.</div>
       </div>
       <div class="panel">
-        <div class="row r-amber"><span>flighttape convert run.jsonl</span><span class="tag">CONVERT &amp; REDACT</span></div>
+        <div class="row r-amber"><span>flighttape convert --harness auto</span><span class="tag">4 HARNESSES</span></div>
         <div class="row r-sound"><span>flighttape validate run.json</span><span class="tag">VALID (0 DEFECTS)</span></div>
-        <div class="row r-blue"><span>flighttape digest run.json</span><span class="tag">SHA-256 CANONICAL</span></div>
-        <div class="row r-clean"><span>flighttape screen run.json</span><span class="tag">CLEAN (0 LEAKS)</span></div>
+        <div class="row r-blue"><span>flighttape export-html run.json</span><span class="tag">OFFLINE VIEWER</span></div>
+        <div class="row r-clean"><span>flighttape screen run.json</span><span class="tag">100/100 CLEAN</span></div>
       </div>
     </div>
     <div class="footer">
-      <div class="pill acc">cargo install flighttape</div>
+      <div class="pill acc">100-Run WASM Deck</div>
+      <div class="pill">4 Harnesses</div>
       <div class="pill">flighttape mcp</div>
-      <div class="pill">WASM Tape Studio</div>
+      <div class="pill">export-html</div>
       <div class="pill">Single-Dep Rust</div>
-      <div class="pill">Zero Server</div>
     </div>
   </div>
 </body>
@@ -864,6 +864,58 @@ def render_demo_gif_and_poster() -> None:
         png_dimensions(poster_path)
 
 
+def render_profile_card_svg(mode: str) -> str:
+    p = THEMES[mode]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="flighttape {VERSION_TAG} GitHub profile showcase card">
+  <defs>
+    <linearGradient id="ft-pc-bg-{mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{p['bg0']}"/>
+      <stop offset="55%" stop-color="{p['bg1']}"/>
+      <stop offset="100%" stop-color="{p['bg2']}"/>
+    </linearGradient>
+    <pattern id="ft-pc-grid-{mode}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="{p['muted']}" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="272" rx="18" fill="url(#ft-pc-bg-{mode})" stroke="{p['frame']}" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="272" rx="18" fill="url(#ft-pc-grid-{mode})"/>
+
+  <rect x="34" y="34" width="76" height="76" rx="18" fill="{p['surface2']}" stroke="{p['accent']}" stroke-width="2.2"/>
+  <circle cx="59" cy="64" r="11" fill="none" stroke="{p['accent']}" stroke-width="2.8"/>
+  <circle cx="85" cy="64" r="11" fill="none" stroke="{p['accent']}" stroke-width="2.8"/>
+  <circle cx="59" cy="64" r="3" fill="{p['accent']}"/>
+  <circle cx="85" cy="64" r="3" fill="{p['accent']}"/>
+  <line x1="59" y1="75" x2="85" y2="75" stroke="{p['head']}" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="48" y1="89" x2="96" y2="89" stroke="{p['accent2']}" stroke-width="2.6" stroke-linecap="round"/>
+
+  <text x="130" y="68" font-family='{FONT_SANS}' font-size="38" font-weight="800" fill="{p['title']}" letter-spacing="-1">flighttape</text>
+  <rect x="322" y="42" width="78" height="26" rx="13" fill="{p['amber_bg']}" stroke="{p['accent']}" stroke-width="1.2"/>
+  <text x="361" y="59" text-anchor="middle" font-family='{FONT_MONO}' font-size="13" font-weight="700" fill="{p['amber_ink']}">{VERSION_TAG}</text>
+  <text x="130" y="99" font-family='{FONT_SANS}' font-size="16" font-weight="500" fill="{p['muted']}">Black-box flight recorder for AI agent runs. Open 100 audited runs live in your browser.</text>
+
+  <rect x="34" y="138" width="268" height="106" rx="14" fill="{p['surface']}" stroke="{p['accent']}" stroke-width="1.3"/>
+  <text x="52" y="168" font-family='{FONT_MONO}' font-size="11.5" font-weight="700" fill="{p['amber_ink']}">100-RUN PUBLIC DECK</text>
+  <text x="52" y="200" font-family='{FONT_SANS}' font-size="22" font-weight="800" fill="{p['title']}">100 / 100 Verified</text>
+  <text x="52" y="226" font-family='{FONT_MONO}' font-size="11.5" fill="{p['muted']}">/deck/ | WASM SHA-256 live</text>
+
+  <rect x="320" y="138" width="268" height="106" rx="14" fill="{p['surface']}" stroke="{p['blue_ink']}" stroke-width="1.3"/>
+  <text x="338" y="168" font-family='{FONT_MONO}' font-size="11.5" font-weight="700" fill="{p['blue_ink']}">MULTI-HARNESS CORE</text>
+  <text x="338" y="200" font-family='{FONT_SANS}' font-size="22" font-weight="800" fill="{p['title']}">4 Native Formats</text>
+  <text x="338" y="226" font-family='{FONT_MONO}' font-size="11.5" fill="{p['muted']}">Claude | Codex | Gemini | OAI</text>
+
+  <rect x="606" y="138" width="268" height="106" rx="14" fill="{p['surface']}" stroke="{p['green_ink']}" stroke-width="1.3"/>
+  <text x="624" y="168" font-family='{FONT_MONO}' font-size="11.5" font-weight="700" fill="{p['green_ink']}">PRIVACY &amp; EXPORT</text>
+  <text x="624" y="200" font-family='{FONT_SANS}' font-size="22" font-weight="800" fill="{p['title']}">Zero-Server HTML</text>
+  <text x="624" y="226" font-family='{FONT_MONO}' font-size="11.5" fill="{p['muted']}">screen audit | export-html</text>
+
+  <rect x="892" y="138" width="274" height="106" rx="14" fill="{p['surface']}" stroke="{p['purple_ink']}" stroke-width="1.3"/>
+  <text x="910" y="168" font-family='{FONT_MONO}' font-size="11.5" font-weight="700" fill="{p['purple_ink']}">SINGLE-DEP RUST</text>
+  <text x="910" y="200" font-family='{FONT_SANS}' font-size="22" font-weight="800" fill="{p['title']}">14 CLI + 8 MCP</text>
+  <text x="910" y="226" font-family='{FONT_MONO}' font-size="11.5" fill="{p['muted']}">sha2 only | OIDC trustpub</text>
+</svg>
+"""
+
+
 def generated_svgs() -> dict[Path, str]:
     out: dict[Path, str] = {
         DOCS_MEDIA / "icon.svg": render_icon_svg(),
@@ -878,6 +930,7 @@ def generated_svgs() -> dict[Path, str]:
         out[DOCS_ASSETS / f"hero-{mode}.svg"] = render_hero_svg(mode)
         out[DOCS_MEDIA / f"flighttape-lockup-{mode}.svg"] = render_lockup_svg(mode)
         out[DOCS_MEDIA / f"lockup-{mode}.svg"] = render_lockup_svg(mode)
+        out[DOCS_MEDIA / f"flighttape-profile-card-{mode}.svg"] = render_profile_card_svg(mode)
         out[DOCS_MEDIA / f"how-it-works-{mode}.svg"] = render_how_it_works_svg(mode)
         out[DOCS_MEDIA / f"canonical-vs-tamper-{mode}.svg"] = render_canonical_vs_tamper_svg(mode)
         out[DOCS_MEDIA / f"benchmark-chart-{mode}.svg"] = render_benchmark_chart_svg(mode)

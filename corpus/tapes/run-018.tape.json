@@ -1,0 +1,102 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "openai-jsonl",
+    "session_id": "otel-span-openai-jsonl-018",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 368,
+      "output_tokens": 216,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-10T12:07:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:01.000Z",
+      "role": "user",
+      "text": "Emit error status attribute on panicking task in trace.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:03.000Z",
+      "role": "assistant",
+      "text": "Scanning repository references."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:03.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-018_1",
+      "tool": "search_files",
+      "input": {
+        "pattern": "TODO",
+        "path": "otel-span"
+      },
+      "tool_class": "search"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:05.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-018_1",
+      "is_error": false,
+      "content": "src/trace.rs:42: TODO tighten check"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:07.000Z",
+      "role": "assistant",
+      "text": "Inspecting full implementation before refactoring."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:07.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-018_2",
+      "tool": "open_file",
+      "input": {
+        "path": "trace.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:09.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-018_2",
+      "is_error": false,
+      "content": "// src/trace.rs: 180 lines"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T12:07:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
+    }
+  ],
+  "outcome": {
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
+  }
+}

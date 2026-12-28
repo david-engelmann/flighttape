@@ -5,14 +5,14 @@ _flighttape() {
     cur="${COMP_WORDS[COMP_CWORD]}"
     prev="${COMP_WORDS[COMP_CWORD-1]}"
     if [[ ${COMP_CWORD} -eq 1 ]]; then
-        COMPREPLY=( $(compgen -W "convert convert-dir validate digest verify play compare rollup slice screen completions mcp mcp-config -h --help -V --version" -- "${cur}") )
+        COMPREPLY=( $(compgen -W "convert convert-dir validate digest verify play compare rollup slice screen export-html completions mcp mcp-config -h --help -V --version" -- "${cur}") )
         return 0
     fi
     sub="${COMP_WORDS[1]}"
     sub_opts="-h --help"
     case "${sub}" in
-        convert) sub_opts="-o --output -h --help" ;;
-        convert-dir) sub_opts="-o --output-dir -h --help" ;;
+        convert) sub_opts="--harness --classify-tools -o --output -h --help" ;;
+        convert-dir) sub_opts="--harness --classify-tools -o --output-dir -h --help" ;;
         validate) sub_opts="-h --help" ;;
         digest) sub_opts="-h --help" ;;
         verify) sub_opts="-h --help" ;;
@@ -21,6 +21,7 @@ _flighttape() {
         rollup) sub_opts="-h --help" ;;
         slice) sub_opts="--from --to --kind -o --output -h --help" ;;
         screen) sub_opts="-o --output -h --help" ;;
+        export-html) sub_opts="-o --output -h --help" ;;
         completions)
             if [[ "${cur}" == -* ]]; then
                 COMPREPLY=( $(compgen -W "-h --help" -- "${cur}") )

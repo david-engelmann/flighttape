@@ -134,6 +134,11 @@
             "type": "string",
             "minLength": 1
           },
+          "tool_class": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional canonical cross-harness tool class (shell, read_file, edit_file, search, web_fetch, agent, mcp:<server>.<tool>, or other)."
+          },
           "input": {
             "description": "Tool invocation input payload."
           },

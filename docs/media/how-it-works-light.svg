@@ -16,9 +16,9 @@
   <rect x="32" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
   <rect x="46" y="112" width="182" height="30" rx="8" fill="#eff6ff"/>
   <text x="137" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#1d4ed8">1. INGEST LOG</text>
-  <text x="137" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Claude Code JSONL</text>
+  <text x="137" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">Claude / Codex / Gemini / OAI</text>
   <rect x="48" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="137" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Skips corrupt lines cleanly</text>
+  <text x="137" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">Auto-detect + tool_class</text>
   <line x1="244" y1="201" x2="260" y2="201" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
   <rect x="262" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
   <rect x="276" y="112" width="182" height="30" rx="8" fill="#fffbeb"/>
@@ -44,7 +44,7 @@
   <rect x="952" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4"/>
   <rect x="966" y="112" width="182" height="30" rx="8" fill="#fef2f2"/>
   <text x="1057" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#b91c1c">5. READ &amp; GATE</text>
-  <text x="1057" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">CLI, MCP &amp; WASM Studio</text>
+  <text x="1057" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="600" fill="#1e293b">CLI, MCP, HTML &amp; Deck</text>
   <rect x="968" y="246" width="178" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="1057" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">compare --check + screen</text>
+  <text x="1057" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="600" fill="#334155">100-Run WASM Tape Deck</text>
 </svg>
