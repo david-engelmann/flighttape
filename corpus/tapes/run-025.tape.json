@@ -1,129 +1,100 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "gemini",
-    "session_id": "rate-limit-gemini-025",
-    "source_format": "gemini-json",
+    "harness": "claude-code",
+    "session_id": "cache-lru-claude-code-025",
+    "source_format": "claude-code-jsonl",
     "skipped_lines": {},
-    "redacted_values": 2,
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 1802,
-      "output_tokens": 283,
+      "input_tokens": 1034,
+      "output_tokens": 238,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 141,
-      "tool_calls": 3,
-      "messages": 5
+      "cache_read_input_tokens": 306,
+      "tool_calls": 2,
+      "messages": 4
     },
-    "started_at": "2026-02-10T14:06:00.000Z"
+    "started_at": "2026-02-10T14:40:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:00.000Z",
+      "timestamp": "2026-02-10T14:40:00.000Z",
       "role": "user",
-      "text": "Add sliding-window burst cap to token bucket in limiter.rs."
+      "text": "Prevent eviction race during concurrent get in cache.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:02.000Z",
+      "timestamp": "2026-02-10T14:40:02.000Z",
       "role": "assistant",
-      "text": "Reproducing the failure first."
+      "text": "Scanning repository references."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:03.000Z",
-      "call_id": "gem_rate-limit-gemini-025_1",
-      "tool": "run_shell_command",
+      "timestamp": "2026-02-10T14:40:02.000Z",
+      "call_id": "toolu_cache-lru-claude-code-025_1",
+      "tool": "Grep",
       "input": {
-        "cmd": "cargo test limiter"
+        "pattern": "TODO",
+        "path": "cache-lru"
       },
-      "tool_class": "shell"
+      "tool_class": "search"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:04.000Z",
-      "call_id": "gem_rate-limit-gemini-025_1",
-      "is_error": true,
-      "content": "running 6 tests\ntest rate_limit::edge_case ... FAILED\nassertion `left == right` failed\n  left: 41\n right: 42\n\ntest result: FAILED. 5 passed; 1 failed"
+      "timestamp": "2026-02-10T14:40:04.000Z",
+      "call_id": "toolu_cache-lru-claude-code-025_1",
+      "is_error": false,
+      "content": "src/cache.rs:42: TODO tighten check"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:06.000Z",
+      "timestamp": "2026-02-10T14:40:06.000Z",
       "role": "assistant",
-      "text": "Adjusting the failing boundary condition."
+      "text": "Inspecting full implementation before refactoring."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:07.000Z",
-      "call_id": "gem_rate-limit-gemini-025_2",
-      "tool": "write_file",
+      "timestamp": "2026-02-10T14:40:06.000Z",
+      "call_id": "toolu_cache-lru-claude-code-025_2",
+      "tool": "Read",
       "input": {
-        "path": "limiter.rs",
-        "change": "fix off-by-one boundary"
+        "path": "cache.rs"
       },
-      "tool_class": "edit_file"
+      "tool_class": "read_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:08.000Z",
-      "call_id": "gem_rate-limit-gemini-025_2",
+      "timestamp": "2026-02-10T14:40:08.000Z",
+      "call_id": "toolu_cache-lru-claude-code-025_2",
       "is_error": false,
-      "content": "--- a/src/limiter.rs\n+++ b/src/limiter.rs\n@@ -18,3 +18,5 @@\n-    count.saturating_sub(1)\n+    // include terminal item when range is inclusive\n+    count"
+      "content": "// src/cache.rs: 180 lines"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T14:06:10.000Z",
-      "role": "assistant",
-      "text": "Re-running tests after fix."
-    },
-    {
-      "seq": 8,
-      "kind": "tool_call",
-      "sidechain": false,
-      "timestamp": "2026-02-10T14:06:11.000Z",
-      "call_id": "gem_rate-limit-gemini-025_3",
-      "tool": "run_shell_command",
-      "input": {
-        "cmd": "cargo test limiter"
-      },
-      "tool_class": "shell"
-    },
-    {
-      "seq": 9,
-      "kind": "tool_result",
-      "sidechain": false,
-      "timestamp": "2026-02-10T14:06:12.000Z",
-      "call_id": "gem_rate-limit-gemini-025_3",
-      "is_error": false,
-      "content": "running 6 tests\ntest rate_limit::edge_case ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-10T14:06:14.000Z",
-      "role": "assistant",
-      "text": "Initial test failed on the boundary case; patched src/limiter.rs and re-ran `cargo test limiter` to green."
+      "timestamp": "2026-02-10T14:40:10.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
   }
 }

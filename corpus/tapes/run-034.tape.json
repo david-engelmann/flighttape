@@ -1,131 +1,100 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "openai-jsonl",
-    "session_id": "cron-tz-openai-jsonl-034",
-    "source_format": "openai-jsonl",
-    "skipped_lines": {
-      "role:system": 1
-    },
-    "redacted_values": 2,
+    "harness": "codex",
+    "session_id": "mcp-line-codex-034",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 1449,
-      "output_tokens": 322,
+      "input_tokens": 860,
+      "output_tokens": 260,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 0,
-      "tool_calls": 3,
-      "messages": 5
+      "cache_read_input_tokens": 300,
+      "tool_calls": 2,
+      "messages": 4
     },
-    "started_at": "2026-02-10T16:39:00.000Z"
+    "started_at": "2026-02-10T17:13:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:01.000Z",
+      "timestamp": "2026-02-10T17:13:01.000Z",
       "role": "user",
-      "text": "Handle DST spring-forward gap in scheduler in cron.rs."
+      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:03.000Z",
+      "timestamp": "2026-02-10T17:13:03.000Z",
       "role": "assistant",
-      "text": "Reproducing the failure first."
+      "text": "Scanning repository references."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:03.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_1",
-      "tool": "shell",
+      "timestamp": "2026-02-10T17:13:04.000Z",
+      "call_id": "cdx_mcp-line-codex-034_1",
+      "tool": "grep_search",
       "input": {
-        "cmd": "cargo test cron"
+        "pattern": "TODO",
+        "path": "mcp-line"
       },
-      "tool_class": "shell"
+      "tool_class": "search"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:05.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_1",
-      "is_error": true,
-      "content": "running 9 tests\ntest cron_tz::edge_case ... FAILED\nassertion `left == right` failed\n  left: 41\n right: 42\n\ntest result: FAILED. 8 passed; 1 failed"
+      "timestamp": "2026-02-10T17:13:05.000Z",
+      "call_id": "cdx_mcp-line-codex-034_1",
+      "is_error": false,
+      "content": "src/mcp.rs:42: TODO tighten check"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:07.000Z",
+      "timestamp": "2026-02-10T17:13:07.000Z",
       "role": "assistant",
-      "text": "Adjusting the failing boundary condition."
+      "text": "Inspecting full implementation before refactoring."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:07.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_2",
-      "tool": "edit_file",
+      "timestamp": "2026-02-10T17:13:08.000Z",
+      "call_id": "cdx_mcp-line-codex-034_2",
+      "tool": "read_file",
       "input": {
-        "path": "cron.rs",
-        "change": "fix off-by-one boundary"
+        "path": "mcp.rs"
       },
-      "tool_class": "edit_file"
+      "tool_class": "read_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:09.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_2",
+      "timestamp": "2026-02-10T17:13:09.000Z",
+      "call_id": "cdx_mcp-line-codex-034_2",
       "is_error": false,
-      "content": "--- a/src/cron.rs\n+++ b/src/cron.rs\n@@ -18,3 +18,5 @@\n-    count.saturating_sub(1)\n+    // include terminal item when range is inclusive\n+    count"
+      "content": "// src/mcp.rs: 180 lines"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T16:39:11.000Z",
-      "role": "assistant",
-      "text": "Re-running tests after fix."
-    },
-    {
-      "seq": 8,
-      "kind": "tool_call",
-      "sidechain": false,
-      "timestamp": "2026-02-10T16:39:11.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_3",
-      "tool": "shell",
-      "input": {
-        "cmd": "cargo test cron"
-      },
-      "tool_class": "shell"
-    },
-    {
-      "seq": 9,
-      "kind": "tool_result",
-      "sidechain": false,
-      "timestamp": "2026-02-10T16:39:13.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-034_3",
-      "is_error": false,
-      "content": "running 9 tests\ntest cron_tz::edge_case ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-10T16:39:15.000Z",
-      "role": "assistant",
-      "text": "Initial test failed on the boundary case; patched src/cron.rs and re-ran `cargo test cron` to green."
+      "timestamp": "2026-02-10T17:13:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
   }
 }

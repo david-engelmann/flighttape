@@ -2,36 +2,36 @@
   "tape_version": "1.0",
   "run": {
     "harness": "openai-jsonl",
-    "session_id": "mcp-line-openai-jsonl-012",
+    "session_id": "schema-diff-openai-jsonl-012",
     "source_format": "openai-jsonl",
     "skipped_lines": {
       "role:system": 1
     },
     "redacted_values": 3,
     "totals": {
-      "input_tokens": 1553,
-      "output_tokens": 539,
+      "input_tokens": 1849,
+      "output_tokens": 672,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-10T10:25:00.000Z"
+    "started_at": "2026-02-10T10:59:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:01.000Z",
+      "timestamp": "2026-02-10T10:59:01.000Z",
       "role": "user",
-      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
+      "text": "Detect removed enum variant as breaking change in schema.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:03.000Z",
+      "timestamp": "2026-02-10T10:59:03.000Z",
       "role": "assistant",
       "text": "Inspecting current behavior."
     },
@@ -39,11 +39,11 @@
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:03.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_1",
+      "timestamp": "2026-02-10T10:59:03.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_1",
       "tool": "open_file",
       "input": {
-        "path": "mcp.rs"
+        "path": "schema.rs"
       },
       "tool_class": "read_file"
     },
@@ -51,16 +51,16 @@
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:05.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_1",
+      "timestamp": "2026-02-10T10:59:05.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_1",
       "is_error": false,
-      "content": "// src/mcp.rs: baseline implementation"
+      "content": "// src/schema.rs: baseline implementation"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:07.000Z",
+      "timestamp": "2026-02-10T10:59:07.000Z",
       "role": "assistant",
       "text": "Applying patch."
     },
@@ -68,11 +68,11 @@
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:07.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_2",
+      "timestamp": "2026-02-10T10:59:07.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_2",
       "tool": "edit_file",
       "input": {
-        "path": "mcp.rs",
+        "path": "schema.rs",
         "change": "minimal deterministic fix"
       },
       "tool_class": "edit_file"
@@ -81,16 +81,16 @@
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:09.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_2",
+      "timestamp": "2026-02-10T10:59:09.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_2",
       "is_error": false,
-      "content": "updated src/mcp.rs"
+      "content": "updated src/schema.rs"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:11.000Z",
+      "timestamp": "2026-02-10T10:59:11.000Z",
       "role": "assistant",
       "text": "Verifying with unit tests."
     },
@@ -98,11 +98,11 @@
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:11.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_3",
+      "timestamp": "2026-02-10T10:59:11.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_3",
       "tool": "shell",
       "input": {
-        "cmd": "cargo test mcp"
+        "cmd": "cargo test schema"
       },
       "tool_class": "shell"
     },
@@ -110,8 +110,8 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:13.000Z",
-      "call_id": "oai_mcp-line-openai-jsonl-012_3",
+      "timestamp": "2026-02-10T10:59:13.000Z",
+      "call_id": "oai_schema-diff-openai-jsonl-012_3",
       "is_error": false,
       "content": "test result: ok. 6 passed; 0 failed"
     },
@@ -119,9 +119,9 @@
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T10:25:15.000Z",
+      "timestamp": "2026-02-10T10:59:15.000Z",
       "role": "assistant",
-      "text": "Resolved enforce 1 mib line budget on stdio rpc loop in src/mcp.rs; `cargo test mcp` passes with zero warnings."
+      "text": "Resolved detect removed enum variant as breaking change in src/schema.rs; `cargo test schema` passes with zero warnings."
     }
   ],
   "outcome": {

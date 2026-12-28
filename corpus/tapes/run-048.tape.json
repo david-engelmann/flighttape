@@ -1,77 +1,79 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "codex",
-    "session_id": "parser-utf8-codex-048",
-    "source_format": "codex-jsonl",
-    "skipped_lines": {},
-    "redacted_values": 2,
+    "harness": "openai-jsonl",
+    "session_id": "wasm-heap-openai-jsonl-048",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 1362,
-      "output_tokens": 594,
+      "input_tokens": 2137,
+      "output_tokens": 266,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 198,
+      "cache_read_input_tokens": 0,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-10T20:37:00.000Z"
+    "started_at": "2026-02-10T21:11:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:01.000Z",
+      "timestamp": "2026-02-10T21:11:01.000Z",
       "role": "user",
-      "text": "Reject lone surrogate escapes in strict JSON in parser.rs."
+      "text": "Clamp oversized transcript buffer in WASM in wasm.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:03.000Z",
+      "timestamp": "2026-02-10T21:11:03.000Z",
       "role": "assistant",
-      "text": "Mapping affected files."
+      "text": "Checking manifest pins."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:04.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_1",
-      "tool": "find_by_name",
+      "timestamp": "2026-02-10T21:11:03.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_1",
+      "tool": "open_file",
       "input": {
-        "pattern": "src/**/*.rs"
+        "path": "Cargo.toml"
       },
-      "tool_class": "search"
+      "tool_class": "read_file"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:05.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_1",
+      "timestamp": "2026-02-10T21:11:05.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_1",
       "is_error": false,
-      "content": "src/parser.rs, src/lib.rs, tests/unit.rs"
+      "content": "[dependencies]\nsha2 = \"0.10\""
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:07.000Z",
+      "timestamp": "2026-02-10T21:11:07.000Z",
       "role": "assistant",
-      "text": "Extracting shared helper."
+      "text": "Updating deprecated API call."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:08.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_2",
-      "tool": "apply_patch",
+      "timestamp": "2026-02-10T21:11:07.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_2",
+      "tool": "edit_file",
       "input": {
-        "path": "parser.rs",
-        "change": "extract cohesive helper"
+        "path": "wasm.rs",
+        "change": "adopt updated API signature"
       },
       "tool_class": "edit_file"
     },
@@ -79,28 +81,28 @@
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:09.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_2",
+      "timestamp": "2026-02-10T21:11:09.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_2",
       "is_error": false,
-      "content": "updated 2 modules"
+      "content": "updated import and call site"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:11.000Z",
+      "timestamp": "2026-02-10T21:11:11.000Z",
       "role": "assistant",
-      "text": "Running full module suite."
+      "text": "Verifying build and tests after upgrade."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:12.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_3",
-      "tool": "exec_command",
+      "timestamp": "2026-02-10T21:11:11.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_3",
+      "tool": "shell",
       "input": {
-        "cmd": "cargo test parser"
+        "cmd": "wasm-pack test"
       },
       "tool_class": "shell"
     },
@@ -108,18 +110,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:13.000Z",
-      "call_id": "cdx_parser-utf8-codex-048_3",
+      "timestamp": "2026-02-10T21:11:13.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-048_3",
       "is_error": false,
-      "content": "test result: ok. 12 passed; 0 failed"
+      "content": "test result: ok. 9 passed; 0 failed"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T20:37:15.000Z",
+      "timestamp": "2026-02-10T21:11:15.000Z",
       "role": "assistant",
-      "text": "Refactored src/parser.rs and call sites cleanly; `cargo test parser` is green."
+      "text": "Bumped dependency cleanly and updated src/wasm.rs for the new API; `wasm-pack test` passes."
     }
   ],
   "outcome": {

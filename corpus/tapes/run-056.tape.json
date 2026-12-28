@@ -1,107 +1,107 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "codex",
-    "session_id": "mcp-line-codex-056",
-    "source_format": "codex-jsonl",
-    "skipped_lines": {},
-    "redacted_values": 3,
+    "harness": "openai-jsonl",
+    "session_id": "otel-span-openai-jsonl-056",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 2,
     "totals": {
-      "input_tokens": 990,
-      "output_tokens": 570,
+      "input_tokens": 1641,
+      "output_tokens": 238,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 30,
+      "cache_read_input_tokens": 0,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-10T22:53:00.000Z"
+    "started_at": "2026-02-10T23:27:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:01.000Z",
+      "timestamp": "2026-02-10T23:27:01.000Z",
       "role": "user",
-      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
+      "text": "Emit error status attribute on panicking task in trace.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:03.000Z",
+      "timestamp": "2026-02-10T23:27:03.000Z",
       "role": "assistant",
-      "text": "Scanning for unsafe patterns."
+      "text": "Validating bundle via MCP."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:04.000Z",
-      "call_id": "cdx_mcp-line-codex-056_1",
-      "tool": "grep_search",
+      "timestamp": "2026-02-10T23:27:03.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_1",
+      "tool": "mcp__flighttape__validate_tape",
       "input": {
-        "pattern": "unsafe|unwrap|eval",
-        "path": "mcp-line"
+        "path": "run.tape.json"
       },
-      "tool_class": "search"
+      "tool_class": "mcp:flighttape.validate_tape"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:05.000Z",
-      "call_id": "cdx_mcp-line-codex-056_1",
+      "timestamp": "2026-02-10T23:27:05.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_1",
       "is_error": false,
-      "content": "src/mcp.rs:19: unchecked input slice"
+      "content": "valid tape, 6 events"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:07.000Z",
+      "timestamp": "2026-02-10T23:27:07.000Z",
       "role": "assistant",
-      "text": "Hardening input validation."
+      "text": "Checking open PRs via MCP."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:08.000Z",
-      "call_id": "cdx_mcp-line-codex-056_2",
-      "tool": "apply_patch",
+      "timestamp": "2026-02-10T23:27:07.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_2",
+      "tool": "mcp__github__list_prs",
       "input": {
-        "path": "mcp.rs",
-        "change": "bounds-checked parsing"
+        "repo": "otel-span"
       },
-      "tool_class": "edit_file"
+      "tool_class": "mcp:github.list_prs"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:09.000Z",
-      "call_id": "cdx_mcp-line-codex-056_2",
+      "timestamp": "2026-02-10T23:27:09.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_2",
       "is_error": false,
-      "content": "patched src/mcp.rs (+11/-4)"
+      "content": "[]"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:11.000Z",
+      "timestamp": "2026-02-10T23:27:11.000Z",
       "role": "assistant",
-      "text": "Confirming security regression tests pass."
+      "text": "Running local verification suite."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:12.000Z",
-      "call_id": "cdx_mcp-line-codex-056_3",
-      "tool": "exec_command",
+      "timestamp": "2026-02-10T23:27:11.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_3",
+      "tool": "shell",
       "input": {
-        "cmd": "cargo test mcp"
+        "cmd": "cargo test trace"
       },
       "tool_class": "shell"
     },
@@ -109,18 +109,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:13.000Z",
-      "call_id": "cdx_mcp-line-codex-056_3",
+      "timestamp": "2026-02-10T23:27:13.000Z",
+      "call_id": "oai_otel-span-openai-jsonl-056_3",
       "is_error": false,
-      "content": "test result: ok. 7 passed; 0 failed"
+      "content": "test result: ok. 4 passed; 0 failed"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T22:53:15.000Z",
+      "timestamp": "2026-02-10T23:27:15.000Z",
       "role": "assistant",
-      "text": "Replaced unchecked slice handling in src/mcp.rs and verified `cargo test mcp`."
+      "text": "Validated and screened via MCP tools; `cargo test trace` passes."
     }
   ],
   "outcome": {

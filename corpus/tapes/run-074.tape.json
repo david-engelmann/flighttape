@@ -1,109 +1,105 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "openai-jsonl",
-    "session_id": "cron-tz-openai-jsonl-074",
-    "source_format": "openai-jsonl",
-    "skipped_lines": {
-      "role:system": 1
-    },
-    "redacted_values": 3,
+    "harness": "codex",
+    "session_id": "mcp-line-codex-074",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 2,
     "totals": {
-      "input_tokens": 2329,
-      "output_tokens": 182,
+      "input_tokens": 690,
+      "output_tokens": 270,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 0,
+      "cache_read_input_tokens": 330,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-11T03:59:00.000Z"
+    "started_at": "2026-02-11T04:33:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:01.000Z",
+      "timestamp": "2026-02-11T04:33:01.000Z",
       "role": "user",
-      "text": "Handle DST spring-forward gap in scheduler in cron.rs."
+      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:03.000Z",
+      "timestamp": "2026-02-11T04:33:03.000Z",
       "role": "assistant",
-      "text": "Scanning for unsafe patterns."
+      "text": "Validating bundle via MCP."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:03.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_1",
-      "tool": "search_files",
+      "timestamp": "2026-02-11T04:33:04.000Z",
+      "call_id": "cdx_mcp-line-codex-074_1",
+      "tool": "mcp__flighttape__validate_tape",
       "input": {
-        "pattern": "unsafe|unwrap|eval",
-        "path": "cron-tz"
+        "path": "run.tape.json"
       },
-      "tool_class": "search"
+      "tool_class": "mcp:flighttape.validate_tape"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:05.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_1",
+      "timestamp": "2026-02-11T04:33:05.000Z",
+      "call_id": "cdx_mcp-line-codex-074_1",
       "is_error": false,
-      "content": "src/cron.rs:19: unchecked input slice"
+      "content": "valid tape, 6 events"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:07.000Z",
+      "timestamp": "2026-02-11T04:33:07.000Z",
       "role": "assistant",
-      "text": "Hardening input validation."
+      "text": "Checking open PRs via MCP."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:07.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_2",
-      "tool": "edit_file",
+      "timestamp": "2026-02-11T04:33:08.000Z",
+      "call_id": "cdx_mcp-line-codex-074_2",
+      "tool": "mcp__github__list_prs",
       "input": {
-        "path": "cron.rs",
-        "change": "bounds-checked parsing"
+        "repo": "mcp-line"
       },
-      "tool_class": "edit_file"
+      "tool_class": "mcp:github.list_prs"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:09.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_2",
+      "timestamp": "2026-02-11T04:33:09.000Z",
+      "call_id": "cdx_mcp-line-codex-074_2",
       "is_error": false,
-      "content": "patched src/cron.rs (+11/-4)"
+      "content": "[]"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:11.000Z",
+      "timestamp": "2026-02-11T04:33:11.000Z",
       "role": "assistant",
-      "text": "Confirming security regression tests pass."
+      "text": "Running local verification suite."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:11.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_3",
-      "tool": "shell",
+      "timestamp": "2026-02-11T04:33:12.000Z",
+      "call_id": "cdx_mcp-line-codex-074_3",
+      "tool": "exec_command",
       "input": {
-        "cmd": "cargo test cron"
+        "cmd": "cargo test mcp"
       },
       "tool_class": "shell"
     },
@@ -111,18 +107,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:13.000Z",
-      "call_id": "oai_cron-tz-openai-jsonl-074_3",
+      "timestamp": "2026-02-11T04:33:13.000Z",
+      "call_id": "cdx_mcp-line-codex-074_3",
       "is_error": false,
-      "content": "test result: ok. 7 passed; 0 failed"
+      "content": "test result: ok. 4 passed; 0 failed"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T03:59:15.000Z",
+      "timestamp": "2026-02-11T04:33:15.000Z",
       "role": "assistant",
-      "text": "Replaced unchecked slice handling in src/cron.rs and verified `cargo test cron`."
+      "text": "Validated and screened via MCP tools; `cargo test mcp` passes."
     }
   ],
   "outcome": {

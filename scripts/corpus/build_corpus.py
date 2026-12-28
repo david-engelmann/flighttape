@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Build the audited 100-run public flighttape corpus (corpus/).
 
-Tier 1: Real public-OSS sessions read EXCLUSIVELY from the 7 confirmed PUBLIC
-github.com/david-engelmann repositories (mesh, maidan, atproto, david-engelmann,
-peira, aerospace, westering). Every accepted tape is strictly scrubbed,
+Tier 1: Optional real public-OSS sessions passed explicitly via --claude-dir
+<repo=path> and --codex-repo <name>. Every accepted tape is strictly scrubbed,
 capped for instant browser rendering, validated, path-screened (0 hits), and
-audited against secret/PII regexes (0 hits).
+audited against secret/PII/host-path/ticket-key regexes (0 hits).
 
 Tier 2: Deterministically generated native raw session logs across all 4
 supported harnesses (claude-code-jsonl, codex-jsonl, gemini-json, openai-jsonl)
@@ -16,6 +15,7 @@ by running the real `flighttape convert --harness <h> --classify-tools` binary.
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import pathlib
@@ -33,17 +33,9 @@ BIN = REPO_ROOT / "target" / "release" / "flighttape"
 CORPUS_DIR = REPO_ROOT / "corpus"
 TAPES_DIR = CORPUS_DIR / "tapes"
 
-PUBLIC_CLAUDE_DIRS = [
-    ("mesh", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-personal-mesh"),
-    ("maidan", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-bg-maidan"),
-    ("atproto", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-personal-atproto"),
-    ("david-engelmann", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-personal-david-engelmann"),
-    ("peira", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-personal-control-center-peira"),
-    ("westering", pathlib.Path.home() / ".claude" / "projects" / "-Users-david-personal-westering"),
-    ("aerospace", pathlib.Path.home() / ".claude" / "projects" / "-Users-david--config-aerospace"),
-]
-
-PUBLIC_CODEX_REPOS = {"mesh"}
+# Pass real public-OSS sources explicitly via CLI flags (--claude-dir, --codex-repo)
+# so no machine-local paths are ever hardcoded in this script.
+DEFAULT_CODEX_REPOS = ["mesh"]
 
 SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bsk-ant-[A-Za-z0-9_\-]{12,}\b"), "[redacted-secret]"),
@@ -269,9 +261,6 @@ def process_and_audit_real_session(
         return None
     if verify_corpus.find_secret_hits(serialized):
         return None
-    low_ser = serialized.lower()
-    if "usman" in low_ser or "llmfoundry" in low_ser:
-        return None
     dig = run_cli(["digest", str(tmp_file)])
     if dig.returncode != 0:
         return None
@@ -305,10 +294,14 @@ def process_and_audit_real_session(
     return tape, serialized, meta
 
 
-def collect_real_sessions(scratch: pathlib.Path) -> list[tuple[dict, str, dict]]:
+def collect_real_sessions(
+    scratch: pathlib.Path,
+    claude_dirs: list[tuple[str, pathlib.Path]],
+    codex_repos: set[str],
+) -> list[tuple[dict, str, dict]]:
     accepted: list[tuple[dict, str, dict]] = []
     idx = 0
-    for repo, directory in PUBLIC_CLAUDE_DIRS:
+    for repo, directory in claude_dirs:
         if not directory.is_dir():
             continue
         for jf in sorted(directory.glob("*.jsonl")):
@@ -320,7 +313,7 @@ def collect_real_sessions(scratch: pathlib.Path) -> list[tuple[dict, str, dict]]
                 accepted.append(res)
 
     codex_root = pathlib.Path.home() / ".codex" / "sessions"
-    if codex_root.is_dir():
+    if codex_repos and codex_root.is_dir():
         for cf in sorted(codex_root.rglob("*.jsonl")):
             if cf.stat().st_size < 1500:
                 continue
@@ -330,7 +323,7 @@ def collect_real_sessions(scratch: pathlib.Path) -> list[tuple[dict, str, dict]]
                 payload = obj.get("payload") if isinstance(obj, dict) and isinstance(obj.get("payload"), dict) else {}
                 cwd = str(payload.get("cwd") or "")
                 base = pathlib.Path(cwd).name.lower() if cwd else ""
-                if base not in PUBLIC_CODEX_REPOS:
+                if base not in codex_repos:
                     continue
             except Exception:
                 continue
@@ -742,7 +735,37 @@ def build_benchmark_runs(needed: int, scratch: pathlib.Path, start_num: int) -> 
     return results
 
 
+def parse_claude_dir(raw: str) -> tuple[str, pathlib.Path]:
+    if "=" not in raw:
+        raise argparse.ArgumentTypeError(f"expected repo=path, got {raw!r}")
+    repo, path_str = raw.split("=", 1)
+    repo = repo.strip()
+    path_str = path_str.strip()
+    if not repo or not path_str:
+        raise argparse.ArgumentTypeError(f"expected non-empty repo=path, got {raw!r}")
+    return repo, pathlib.Path(path_str).expanduser()
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Build the audited 100-run public flighttape corpus")
+    parser.add_argument(
+        "--claude-dir",
+        action="append",
+        default=[],
+        type=parse_claude_dir,
+        metavar="REPO=PATH",
+        help="Optional public-OSS Claude Code project directory to ingest (repeatable).",
+    )
+    parser.add_argument(
+        "--codex-repo",
+        action="append",
+        default=None,
+        metavar="NAME",
+        help="Optional public-OSS Codex repo basename to ingest (repeatable; defaults to mesh).",
+    )
+    args = parser.parse_args()
+    codex_repos = {name.strip().lower() for name in (args.codex_repo if args.codex_repo is not None else DEFAULT_CODEX_REPOS) if name.strip()}
+
     assert BIN.is_file(), f"build release binary first at {BIN}"
     if TAPES_DIR.exists():
         shutil.rmtree(TAPES_DIR)
@@ -750,7 +773,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory() as tmpdir:
         scratch = pathlib.Path(tmpdir)
-        real_runs = collect_real_sessions(scratch)
+        real_runs = collect_real_sessions(scratch, args.claude_dir, codex_repos)
         # Keep up to 31 real runs (guaranteed room for rich 4-harness benchmark set)
         real_runs = real_runs[:31]
         needed = 100 - len(real_runs)
@@ -767,7 +790,8 @@ def main() -> int:
             entry = {"id": run_id, "file": fname, **meta}
             manifest_entries.append(entry)
 
-    roll = run_cli(["rollup", str(TAPES_DIR)])
+    # Use a repo-relative directory path so corpus/rollup.json never records a host absolute path.
+    roll = subprocess.run([str(BIN), "rollup", "corpus/tapes"], cwd=str(REPO_ROOT), capture_output=True, text=True)
     if roll.returncode != 0:
         raise RuntimeError(f"rollup failed: {roll.stderr}")
     (CORPUS_DIR / "rollup.json").write_text(roll.stdout, encoding="utf-8")
@@ -785,7 +809,7 @@ def main() -> int:
     }
     (CORPUS_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Built corpus: 100 tapes ({real_count} real public-OSS, {bench_count} multi-harness benchmark)")
-    return verify_corpus.main()
+    return verify_corpus.main(BIN)
 
 
 if __name__ == "__main__":

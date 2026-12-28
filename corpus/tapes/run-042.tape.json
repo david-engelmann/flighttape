@@ -1,49 +1,47 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "openai-jsonl",
-    "session_id": "glob-sym-openai-jsonl-042",
-    "source_format": "openai-jsonl",
-    "skipped_lines": {
-      "role:system": 1
-    },
-    "redacted_values": 3,
+    "harness": "codex",
+    "session_id": "auth-jwt-codex-042",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 2,
     "totals": {
-      "input_tokens": 953,
-      "output_tokens": 294,
+      "input_tokens": 918,
+      "output_tokens": 366,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 0,
+      "cache_read_input_tokens": 282,
       "tool_calls": 3,
-      "messages": 5
+      "messages": 4
     },
-    "started_at": "2026-02-10T18:55:00.000Z"
+    "started_at": "2026-02-10T19:29:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:01.000Z",
+      "timestamp": "2026-02-10T19:29:01.000Z",
       "role": "user",
-      "text": "Guard directory walk against symlink loops in walk.rs."
+      "text": "Fix clock-skew leeway in JWT expiry check in auth.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:03.000Z",
+      "timestamp": "2026-02-10T19:29:03.000Z",
       "role": "assistant",
-      "text": "Reading the target file first."
+      "text": "Inspecting failing module."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:03.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_1",
-      "tool": "open_file",
+      "timestamp": "2026-02-10T19:29:04.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_1",
+      "tool": "read_file",
       "input": {
-        "path": "walk.rs"
+        "path": "auth.rs"
       },
       "tool_class": "read_file"
     },
@@ -51,58 +49,57 @@
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:05.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_1",
+      "timestamp": "2026-02-10T19:29:05.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_1",
       "is_error": false,
-      "content": "1  // src/walk.rs\n2  pub fn check(val: i64, limit: i64) -> bool {\n3      val < limit  // off-by-one when val == limit\n4  }"
+      "content": "1  // src/auth.rs: requires live endpoint or mock flag\n2  pub fn connect(addr: &str) -> Result<(), Error> { ... }"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:07.000Z",
+      "timestamp": "2026-02-10T19:29:07.000Z",
       "role": "assistant",
-      "text": "Applying minimal fix."
+      "text": "Running test suite."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:07.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_2",
-      "tool": "edit_file",
+      "timestamp": "2026-02-10T19:29:08.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_2",
+      "tool": "exec_command",
       "input": {
-        "path": "walk.rs",
-        "change": "handle boundary condition"
+        "cmd": "cargo test auth"
       },
-      "tool_class": "edit_file"
+      "tool_class": "shell"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:09.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_2",
-      "is_error": false,
-      "content": "--- a/src/walk.rs\n+++ b/src/walk.rs\n@@ -1,4 +1,4 @@\n-    val < limit  // off-by-one when val == limit\n+    val <= limit"
+      "timestamp": "2026-02-10T19:29:09.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_2",
+      "is_error": true,
+      "content": "error[E0432]: unresolved feature flag in build profile `auth-jwt`\n  --> src/auth.rs:12:5\nnote: enable `--features integration` or run unit tests offline"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:11.000Z",
+      "timestamp": "2026-02-10T19:29:11.000Z",
       "role": "assistant",
-      "text": "Running targeted unit tests."
+      "text": "Retrying with all features enabled."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:11.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_3",
-      "tool": "shell",
+      "timestamp": "2026-02-10T19:29:12.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_3",
+      "tool": "exec_command",
       "input": {
-        "cmd": "cargo test walk"
+        "cmd": "cargo test auth --all-features"
       },
       "tool_class": "shell"
     },
@@ -110,22 +107,14 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T18:55:13.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-042_3",
-      "is_error": false,
-      "content": "running 7 tests\ntest glob_sym::boundary_exact ... ok\ntest glob_sym::under_limit ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-10T18:55:15.000Z",
-      "role": "assistant",
-      "text": "Updated src/walk.rs and verified `cargo test walk` passes."
+      "timestamp": "2026-02-10T19:29:13.000Z",
+      "call_id": "cdx_auth-jwt-codex-042_3",
+      "is_error": true,
+      "content": "test auth_jwt::live_roundtrip ... FAILED\nError: Os { code: 61, kind: ConnectionRefused, message: \"Connection refused\" }\n\ntest result: FAILED. 0 passed; 1 failed"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "failed",
+    "basis": "final-error-result"
   }
 }

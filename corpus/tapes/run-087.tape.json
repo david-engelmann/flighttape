@@ -1,47 +1,47 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "claude-code",
-    "session_id": "cache-lru-claude-code-087",
-    "source_format": "claude-code-jsonl",
+    "harness": "gemini",
+    "session_id": "cli-exit-gemini-087",
+    "source_format": "gemini-json",
     "skipped_lines": {},
-    "redacted_values": 3,
+    "redacted_values": 2,
     "totals": {
-      "input_tokens": 908,
-      "output_tokens": 486,
+      "input_tokens": 873,
+      "output_tokens": 531,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 639,
+      "cache_read_input_tokens": 237,
       "tool_calls": 3,
-      "messages": 5
+      "messages": 4
     },
-    "started_at": "2026-02-11T07:40:00.000Z"
+    "started_at": "2026-02-11T08:14:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:00.000Z",
+      "timestamp": "2026-02-11T08:14:00.000Z",
       "role": "user",
-      "text": "Prevent eviction race during concurrent get in cache.rs."
+      "text": "Propagate broken-pipe write errors with exit 1 in cli.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:02.000Z",
+      "timestamp": "2026-02-11T08:14:02.000Z",
       "role": "assistant",
-      "text": "Reading the target file first."
+      "text": "Inspecting failing module."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:02.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_1",
-      "tool": "Read",
+      "timestamp": "2026-02-11T08:14:03.000Z",
+      "call_id": "gem_cli-exit-gemini-087_1",
+      "tool": "view_file",
       "input": {
-        "path": "cache.rs"
+        "path": "cli.rs"
       },
       "tool_class": "read_file"
     },
@@ -49,58 +49,57 @@
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:04.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_1",
+      "timestamp": "2026-02-11T08:14:04.000Z",
+      "call_id": "gem_cli-exit-gemini-087_1",
       "is_error": false,
-      "content": "1  // src/cache.rs\n2  pub fn check(val: i64, limit: i64) -> bool {\n3      val < limit  // off-by-one when val == limit\n4  }"
+      "content": "1  // src/cli.rs: requires live endpoint or mock flag\n2  pub fn connect(addr: &str) -> Result<(), Error> { ... }"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:06.000Z",
+      "timestamp": "2026-02-11T08:14:06.000Z",
       "role": "assistant",
-      "text": "Applying minimal fix."
+      "text": "Running test suite."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:06.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_2",
-      "tool": "Edit",
+      "timestamp": "2026-02-11T08:14:07.000Z",
+      "call_id": "gem_cli-exit-gemini-087_2",
+      "tool": "run_shell_command",
       "input": {
-        "path": "cache.rs",
-        "change": "handle boundary condition"
+        "cmd": "cargo test cli"
       },
-      "tool_class": "edit_file"
+      "tool_class": "shell"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:08.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_2",
-      "is_error": false,
-      "content": "--- a/src/cache.rs\n+++ b/src/cache.rs\n@@ -1,4 +1,4 @@\n-    val < limit  // off-by-one when val == limit\n+    val <= limit"
+      "timestamp": "2026-02-11T08:14:08.000Z",
+      "call_id": "gem_cli-exit-gemini-087_2",
+      "is_error": true,
+      "content": "error[E0432]: unresolved feature flag in build profile `cli-exit`\n  --> src/cli.rs:12:5\nnote: enable `--features integration` or run unit tests offline"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:10.000Z",
+      "timestamp": "2026-02-11T08:14:10.000Z",
       "role": "assistant",
-      "text": "Running targeted unit tests."
+      "text": "Retrying with all features enabled."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:10.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_3",
-      "tool": "Bash",
+      "timestamp": "2026-02-11T08:14:11.000Z",
+      "call_id": "gem_cli-exit-gemini-087_3",
+      "tool": "run_shell_command",
       "input": {
-        "cmd": "cargo test cache"
+        "cmd": "cargo test cli --all-features"
       },
       "tool_class": "shell"
     },
@@ -108,22 +107,14 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:40:12.000Z",
-      "call_id": "toolu_cache-lru-claude-code-087_3",
-      "is_error": false,
-      "content": "running 4 tests\ntest cache_lru::boundary_exact ... ok\ntest cache_lru::under_limit ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-11T07:40:14.000Z",
-      "role": "assistant",
-      "text": "Updated src/cache.rs and verified `cargo test cache` passes."
+      "timestamp": "2026-02-11T08:14:12.000Z",
+      "call_id": "gem_cli-exit-gemini-087_3",
+      "is_error": true,
+      "content": "test cli_exit::live_roundtrip ... FAILED\nError: Os { code: 61, kind: ConnectionRefused, message: \"Connection refused\" }\n\ntest result: FAILED. 0 passed; 1 failed"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "failed",
+    "basis": "final-error-result"
   }
 }

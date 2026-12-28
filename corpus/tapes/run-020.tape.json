@@ -1,107 +1,107 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "codex",
-    "session_id": "graph-cycle-codex-020",
-    "source_format": "codex-jsonl",
-    "skipped_lines": {},
-    "redacted_values": 3,
+    "harness": "openai-jsonl",
+    "session_id": "glob-sym-openai-jsonl-020",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 2,
     "totals": {
-      "input_tokens": 774,
-      "output_tokens": 438,
+      "input_tokens": 1353,
+      "output_tokens": 644,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 66,
+      "cache_read_input_tokens": 0,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-10T12:41:00.000Z"
+    "started_at": "2026-02-10T13:15:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:01.000Z",
+      "timestamp": "2026-02-10T13:15:01.000Z",
       "role": "user",
-      "text": "Break topological sort cleanly on cycle edge in graph.rs."
+      "text": "Guard directory walk against symlink loops in walk.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:03.000Z",
+      "timestamp": "2026-02-10T13:15:03.000Z",
       "role": "assistant",
-      "text": "Scanning for unsafe patterns."
+      "text": "Validating bundle via MCP."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:04.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_1",
-      "tool": "grep_search",
+      "timestamp": "2026-02-10T13:15:03.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_1",
+      "tool": "mcp__flighttape__validate_tape",
       "input": {
-        "pattern": "unsafe|unwrap|eval",
-        "path": "graph-cycle"
+        "path": "run.tape.json"
       },
-      "tool_class": "search"
+      "tool_class": "mcp:flighttape.validate_tape"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:05.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_1",
+      "timestamp": "2026-02-10T13:15:05.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_1",
       "is_error": false,
-      "content": "src/graph.rs:19: unchecked input slice"
+      "content": "valid tape, 6 events"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:07.000Z",
+      "timestamp": "2026-02-10T13:15:07.000Z",
       "role": "assistant",
-      "text": "Hardening input validation."
+      "text": "Checking open PRs via MCP."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:08.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_2",
-      "tool": "apply_patch",
+      "timestamp": "2026-02-10T13:15:07.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_2",
+      "tool": "mcp__github__list_prs",
       "input": {
-        "path": "graph.rs",
-        "change": "bounds-checked parsing"
+        "repo": "glob-sym"
       },
-      "tool_class": "edit_file"
+      "tool_class": "mcp:github.list_prs"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:09.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_2",
+      "timestamp": "2026-02-10T13:15:09.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_2",
       "is_error": false,
-      "content": "patched src/graph.rs (+11/-4)"
+      "content": "[]"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:11.000Z",
+      "timestamp": "2026-02-10T13:15:11.000Z",
       "role": "assistant",
-      "text": "Confirming security regression tests pass."
+      "text": "Running local verification suite."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:12.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_3",
-      "tool": "exec_command",
+      "timestamp": "2026-02-10T13:15:11.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_3",
+      "tool": "shell",
       "input": {
-        "cmd": "cargo test graph"
+        "cmd": "cargo test walk"
       },
       "tool_class": "shell"
     },
@@ -109,18 +109,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:13.000Z",
-      "call_id": "cdx_graph-cycle-codex-020_3",
+      "timestamp": "2026-02-10T13:15:13.000Z",
+      "call_id": "oai_glob-sym-openai-jsonl-020_3",
       "is_error": false,
-      "content": "test result: ok. 7 passed; 0 failed"
+      "content": "test result: ok. 4 passed; 0 failed"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T12:41:15.000Z",
+      "timestamp": "2026-02-10T13:15:15.000Z",
       "role": "assistant",
-      "text": "Replaced unchecked slice handling in src/graph.rs and verified `cargo test graph`."
+      "text": "Validated and screened via MCP tools; `cargo test walk` passes."
     }
   ],
   "outcome": {

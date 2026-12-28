@@ -1,129 +1,102 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "codex",
-    "session_id": "parser-utf8-codex-088",
-    "source_format": "codex-jsonl",
-    "skipped_lines": {},
-    "redacted_values": 2,
-    "totals": {
-      "input_tokens": 762,
-      "output_tokens": 474,
-      "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 78,
-      "tool_calls": 3,
-      "messages": 5
+    "harness": "openai-jsonl",
+    "session_id": "wasm-heap-openai-jsonl-088",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
     },
-    "started_at": "2026-02-11T07:57:00.000Z"
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 656,
+      "output_tokens": 392,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-11T08:31:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:01.000Z",
+      "timestamp": "2026-02-11T08:31:01.000Z",
       "role": "user",
-      "text": "Reject lone surrogate escapes in strict JSON in parser.rs."
+      "text": "Clamp oversized transcript buffer in WASM in wasm.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:03.000Z",
+      "timestamp": "2026-02-11T08:31:03.000Z",
       "role": "assistant",
-      "text": "Reproducing the failure first."
+      "text": "Scanning repository references."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:04.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_1",
-      "tool": "exec_command",
+      "timestamp": "2026-02-11T08:31:03.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_1",
+      "tool": "search_files",
       "input": {
-        "cmd": "cargo test parser"
+        "pattern": "TODO",
+        "path": "wasm-heap"
       },
-      "tool_class": "shell"
+      "tool_class": "search"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:05.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_1",
-      "is_error": true,
-      "content": "running 9 tests\ntest parser_utf8::edge_case ... FAILED\nassertion `left == right` failed\n  left: 41\n right: 42\n\ntest result: FAILED. 8 passed; 1 failed"
+      "timestamp": "2026-02-11T08:31:05.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_1",
+      "is_error": false,
+      "content": "src/wasm.rs:42: TODO tighten check"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:07.000Z",
+      "timestamp": "2026-02-11T08:31:07.000Z",
       "role": "assistant",
-      "text": "Adjusting the failing boundary condition."
+      "text": "Inspecting full implementation before refactoring."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:08.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_2",
-      "tool": "apply_patch",
+      "timestamp": "2026-02-11T08:31:07.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_2",
+      "tool": "open_file",
       "input": {
-        "path": "parser.rs",
-        "change": "fix off-by-one boundary"
+        "path": "wasm.rs"
       },
-      "tool_class": "edit_file"
+      "tool_class": "read_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:09.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_2",
+      "timestamp": "2026-02-11T08:31:09.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_2",
       "is_error": false,
-      "content": "--- a/src/parser.rs\n+++ b/src/parser.rs\n@@ -18,3 +18,5 @@\n-    count.saturating_sub(1)\n+    // include terminal item when range is inclusive\n+    count"
+      "content": "// src/wasm.rs: 180 lines"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T07:57:11.000Z",
-      "role": "assistant",
-      "text": "Re-running tests after fix."
-    },
-    {
-      "seq": 8,
-      "kind": "tool_call",
-      "sidechain": false,
-      "timestamp": "2026-02-11T07:57:12.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_3",
-      "tool": "exec_command",
-      "input": {
-        "cmd": "cargo test parser"
-      },
-      "tool_class": "shell"
-    },
-    {
-      "seq": 9,
-      "kind": "tool_result",
-      "sidechain": false,
-      "timestamp": "2026-02-11T07:57:13.000Z",
-      "call_id": "cdx_parser-utf8-codex-088_3",
-      "is_error": false,
-      "content": "running 9 tests\ntest parser_utf8::edge_case ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-11T07:57:15.000Z",
-      "role": "assistant",
-      "text": "Initial test failed on the boundary case; patched src/parser.rs and re-ran `cargo test parser` to green."
+      "timestamp": "2026-02-11T08:31:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
   }
 }

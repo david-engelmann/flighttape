@@ -22,16 +22,16 @@ Flighttape defines one self-contained `tape_version` `"1.0"` JSON bundle for a f
 
 ## Open 100 agent runs live in your browser
 
-**[Launch the 100-Run Public Flight Tape Deck](https://david-engelmann.github.io/flighttape/deck/)** - 100 strictly audited, path-screened tapes (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, verified in CI by `scripts/corpus/verify_corpus.py`: `6` real public-OSS sessions from `mesh` and `maidan` plus `94` deterministic multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL). Every run you click is verified live in browser WebAssembly against its Canonical Form 1 SHA-256 digest, with one-click **Tamper 1 Byte**, **Side-by-Side Compare**, **Export Offline HTML**, and **drag-and-drop local session loading**.
+**[Launch the 100-Run Public Flight Tape Deck](https://david-engelmann.github.io/flighttape/deck/)** - 100 strictly audited, path-screened tapes (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, verified in CI by `scripts/corpus/verify_corpus.py`: `4` real public-OSS sessions from `codehubbers/mesh` plus `96` deterministic multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL). Every run you click is verified live in browser WebAssembly against its Canonical Form 1 SHA-256 digest, with one-click **Tamper 1 Byte**, **Side-by-Side Compare**, **Export Offline HTML**, and **drag-and-drop local session loading**.
 
 | Run | Source & Harness | Outcome | What it demonstrates | Open Live |
 | :--- | :--- | :--- | :--- | :--- |
 | `run-001` | Real OSS (`mesh`, `claude-code`) | `unknown` | 44-event multi-tool public-OSS session, scrubbed & screen-clean | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-001) |
-| `run-004` | Real OSS (`mesh`, `codex`) | `unknown` | Uncommitted Rust crate review captured natively from Codex CLI | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-004) |
-| `run-005` | Real OSS (`mesh`, `codex`) | `completed` | PR review follow-up engineering session (`44` events) | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-005) |
-| `run-007` vs `run-008` | Benchmark pair (`claude-code` vs `codex`) | `completed` | Same JWT clock-skew task side-by-side with shared `tool_class` labels | [Compare](https://david-engelmann.github.io/flighttape/deck/?compare=run-007,run-008) |
-| `run-017` | Benchmark (`gemini`) | `failed` | Repeated failing shell retries ending in `final-error-result` | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-017) |
-| `run-018` | Benchmark (`openai-jsonl`) | `aborted` | Mid-run user interrupt ending in `user-interrupt-marker` | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-018) |
+| `run-002` | Real OSS (`mesh`, `codex`) | `unknown` | Uncommitted Rust crate review captured natively from Codex CLI | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-002) |
+| `run-003` | Real OSS (`mesh`, `codex`) | `completed` | PR review follow-up engineering session (`44` events) | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-003) |
+| `run-005` vs `run-006` | Benchmark pair (`claude-code` vs `codex`) | `completed` | Same JWT clock-skew task side-by-side with shared `tool_class` labels | [Compare](https://david-engelmann.github.io/flighttape/deck/?compare=run-005,run-006) |
+| `run-015` | Benchmark (`gemini`) | `failed` | Repeated failing shell retries ending in `final-error-result` | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-015) |
+| `run-016` | Benchmark (`openai-jsonl`) | `aborted` | Mid-run user interrupt ending in `user-interrupt-marker` | [Open](https://david-engelmann.github.io/flighttape/deck/?tape=run-016) |
 
 ## Live terminal walkthrough and browser Tape Studio
 

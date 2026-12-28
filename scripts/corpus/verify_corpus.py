@@ -37,6 +37,9 @@ SECRET_PATTERNS = [
     ("email", re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")),
     ("macos-home", re.compile(r"/Users/[A-Za-z0-9._\-]+/")),
     ("linux-home", re.compile(r"/home/[A-Za-z0-9._\-]+/")),
+    ("encoded-macos-home", re.compile(r"-Users-[A-Za-z0-9._\-]+")),
+    ("encoded-linux-home", re.compile(r"-home-[A-Za-z0-9._\-]+")),
+    ("ticket-key", re.compile(r"\b(?!FT-|UTF-|SHA-|ISO-|ADR-|RFC-|CVE-|CWE-|WIRE-|SUITE-)[A-Z]{2,6}-\d{3,}\b")),
     ("var-folders", re.compile(r"/private/var/folders/[A-Za-z0-9._\-/]+")),
 ]
 
@@ -62,17 +65,26 @@ def default_binary() -> pathlib.Path:
     raise FileNotFoundError("flighttape binary not found; build target/release/flighttape or target/debug/flighttape")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify corpus/manifest.json and all 100 public flight tapes")
-    parser.add_argument("--bin", type=pathlib.Path, default=None, help="Path to flighttape binary")
-    args = parser.parse_args()
-
-    binary = args.bin or default_binary()
+def main(binary_override: pathlib.Path | None = None) -> int:
+    if binary_override is not None:
+        binary = binary_override
+    else:
+        parser = argparse.ArgumentParser(description="Verify corpus/manifest.json and all 100 public flight tapes")
+        parser.add_argument("--bin", type=pathlib.Path, default=None, help="Path to flighttape binary")
+        args = parser.parse_args()
+        binary = args.bin or default_binary()
     assert MANIFEST_PATH.is_file(), f"missing {MANIFEST_PATH}"
     assert ROLLUP_PATH.is_file(), f"missing {ROLLUP_PATH}"
     assert TAPES_DIR.is_dir(), f"missing {TAPES_DIR}"
 
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest_raw = MANIFEST_PATH.read_text(encoding="utf-8")
+    manifest_leaks = find_secret_hits(manifest_raw)
+    assert not manifest_leaks, f"corpus/manifest.json failed secret/PII audit: {sorted(set(manifest_leaks))}"
+    rollup_raw = ROLLUP_PATH.read_text(encoding="utf-8")
+    rollup_leaks = find_secret_hits(rollup_raw)
+    assert not rollup_leaks, f"corpus/rollup.json failed secret/PII audit: {sorted(set(rollup_leaks))}"
+
+    manifest = json.loads(manifest_raw)
     runs = manifest.get("runs", [])
     assert len(runs) == 100, f"expected 100 manifest entries, got {len(runs)}"
 

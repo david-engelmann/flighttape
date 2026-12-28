@@ -1,107 +1,106 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "openai-jsonl",
-    "session_id": "glob-sym-openai-jsonl-022",
-    "source_format": "openai-jsonl",
-    "skipped_lines": {
-      "role:system": 1
-    },
-    "redacted_values": 2,
+    "harness": "codex",
+    "session_id": "auth-jwt-codex-022",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 1353,
-      "output_tokens": 644,
+      "input_tokens": 1218,
+      "output_tokens": 186,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 0,
+      "cache_read_input_tokens": 702,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-10T13:15:00.000Z"
+    "started_at": "2026-02-10T13:49:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:01.000Z",
+      "timestamp": "2026-02-10T13:49:01.000Z",
       "role": "user",
-      "text": "Guard directory walk against symlink loops in walk.rs."
+      "text": "Fix clock-skew leeway in JWT expiry check in auth.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:03.000Z",
+      "timestamp": "2026-02-10T13:49:03.000Z",
       "role": "assistant",
-      "text": "Validating bundle via MCP."
+      "text": "Reading the target file first."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:03.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_1",
-      "tool": "mcp__flighttape__validate_tape",
+      "timestamp": "2026-02-10T13:49:04.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_1",
+      "tool": "read_file",
       "input": {
-        "path": "run.tape.json"
+        "path": "auth.rs"
       },
-      "tool_class": "mcp:flighttape.validate_tape"
+      "tool_class": "read_file"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:05.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_1",
+      "timestamp": "2026-02-10T13:49:05.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_1",
       "is_error": false,
-      "content": "valid tape, 6 events"
+      "content": "1  // src/auth.rs\n2  pub fn check(val: i64, limit: i64) -> bool {\n3      val < limit  // off-by-one when val == limit\n4  }"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:07.000Z",
+      "timestamp": "2026-02-10T13:49:07.000Z",
       "role": "assistant",
-      "text": "Checking open PRs via MCP."
+      "text": "Applying minimal fix."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:07.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_2",
-      "tool": "mcp__github__list_prs",
+      "timestamp": "2026-02-10T13:49:08.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_2",
+      "tool": "apply_patch",
       "input": {
-        "repo": "glob-sym"
+        "path": "auth.rs",
+        "change": "handle boundary condition"
       },
-      "tool_class": "mcp:github.list_prs"
+      "tool_class": "edit_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:09.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_2",
+      "timestamp": "2026-02-10T13:49:09.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_2",
       "is_error": false,
-      "content": "[]"
+      "content": "--- a/src/auth.rs\n+++ b/src/auth.rs\n@@ -1,4 +1,4 @@\n-    val < limit  // off-by-one when val == limit\n+    val <= limit"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:11.000Z",
+      "timestamp": "2026-02-10T13:49:11.000Z",
       "role": "assistant",
-      "text": "Running local verification suite."
+      "text": "Running targeted unit tests."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:11.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_3",
-      "tool": "shell",
+      "timestamp": "2026-02-10T13:49:12.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_3",
+      "tool": "exec_command",
       "input": {
-        "cmd": "cargo test walk"
+        "cmd": "cargo test auth"
       },
       "tool_class": "shell"
     },
@@ -109,18 +108,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:13.000Z",
-      "call_id": "oai_glob-sym-openai-jsonl-022_3",
+      "timestamp": "2026-02-10T13:49:13.000Z",
+      "call_id": "cdx_auth-jwt-codex-022_3",
       "is_error": false,
-      "content": "test result: ok. 4 passed; 0 failed"
+      "content": "running 5 tests\ntest auth_jwt::boundary_exact ... ok\ntest auth_jwt::under_limit ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-10T13:15:15.000Z",
+      "timestamp": "2026-02-10T13:49:15.000Z",
       "role": "assistant",
-      "text": "Validated and screened via MCP tools; `cargo test walk` passes."
+      "text": "Updated src/auth.rs and verified `cargo test auth` passes."
     }
   ],
   "outcome": {

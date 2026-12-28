@@ -22,7 +22,7 @@ Flighttape defines one self-contained `tape_version` `"1.0"` JSON bundle for a f
 
 ## Open 100 agent runs live in your browser
 
-**[Launch the 100-Run Public Flight Tape Deck](https://david-engelmann.github.io/flighttape/deck/)** - 100 strictly audited, path-screened tapes (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, verified in CI by `scripts/corpus/verify_corpus.py`: `6` real public-OSS sessions from `mesh` and `maidan` plus `94` deterministic multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL). Every run verifies live in WebAssembly against its Canonical Form 1 SHA-256 digest, with one-click **Tamper 1 Byte**, **Side-by-Side Compare**, **Export Offline HTML**, and **drag-and-drop local session loading**.
+**[Launch the 100-Run Public Flight Tape Deck](https://david-engelmann.github.io/flighttape/deck/)** - 100 strictly audited, path-screened tapes (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, verified in CI by `scripts/corpus/verify_corpus.py`: `4` real public-OSS sessions from `codehubbers/mesh` plus `96` deterministic multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL). Every run verifies live in WebAssembly against its Canonical Form 1 SHA-256 digest, with one-click **Tamper 1 Byte**, **Side-by-Side Compare**, **Export Offline HTML**, and **drag-and-drop local session loading**.
 
 ## Live terminal walkthrough and browser Tape Studio
 

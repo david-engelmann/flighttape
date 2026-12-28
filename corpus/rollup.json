@@ -1,5 +1,5 @@
 {
-  "directory": "/Users/david/personal/retro/flighttape/corpus/tapes",
+  "directory": "corpus/tapes",
   "tapes": [
     {
       "file": "run-001.tape.json",
@@ -21,42 +21,6 @@
     },
     {
       "file": "run-002.tape.json",
-      "digest": "1fb05555df4ff1a23fb6fe46818719ce47175ce65724f8d5ba672cbeabafbeae",
-      "outcome": {
-        "status": "unknown",
-        "basis": "unresolved-ending"
-      },
-      "duration_seconds": 12415.749,
-      "events": 44,
-      "totals": {
-        "input_tokens": 798,
-        "output_tokens": 198527,
-        "cache_creation_input_tokens": 3407706,
-        "cache_read_input_tokens": 66060218,
-        "tool_calls": 22,
-        "messages": 1
-      }
-    },
-    {
-      "file": "run-003.tape.json",
-      "digest": "f2c54c4094d2e3957c293f9f3a44d3ba293c2eaa94a6b3c8a85fae3d76c91a8d",
-      "outcome": {
-        "status": "completed",
-        "basis": "final-assistant-message"
-      },
-      "duration_seconds": 1140.07,
-      "events": 32,
-      "totals": {
-        "input_tokens": 62,
-        "output_tokens": 11884,
-        "cache_creation_input_tokens": 200173,
-        "cache_read_input_tokens": 1589558,
-        "tool_calls": 14,
-        "messages": 4
-      }
-    },
-    {
-      "file": "run-004.tape.json",
       "digest": "7f3799d8ad02a3de6412a15babc3a709106487d07d5beb63bba58da4d22dcda5",
       "outcome": {
         "status": "unknown",
@@ -74,7 +38,7 @@
       }
     },
     {
-      "file": "run-005.tape.json",
+      "file": "run-003.tape.json",
       "digest": "58b3c55fbf0c09e419752e3bbfdf6582d86a0b15879cc405b854dad06dbdc720",
       "outcome": {
         "status": "completed",
@@ -92,7 +56,7 @@
       }
     },
     {
-      "file": "run-006.tape.json",
+      "file": "run-004.tape.json",
       "digest": "12b9f3ae742aa9a223367153b799328ae5e0fe5ffdc216ddbffaadc9d0eb44f8",
       "outcome": {
         "status": "completed",
@@ -110,8 +74,8 @@
       }
     },
     {
-      "file": "run-007.tape.json",
-      "digest": "45532504799c1b36a335be9d4b2596dbe1853a3b2f0d2b33ca34d9893bee99ee",
+      "file": "run-005.tape.json",
+      "digest": "42e5071a2454de728b270f2b12ce18e710cc3916be6bbbdcf8d46b332b77c07c",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -128,8 +92,8 @@
       }
     },
     {
-      "file": "run-008.tape.json",
-      "digest": "8156eeb4028967dd85bc9381a09f4c6c7b172a0815e4b455c6c8d81b9da27c58",
+      "file": "run-006.tape.json",
+      "digest": "b2e2855e91500dcf20f612ee645a6f975aa8fb498d491f370f76dd8b1e2cc243",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -146,8 +110,8 @@
       }
     },
     {
-      "file": "run-009.tape.json",
-      "digest": "49803bbabd8da2e77e27d8dfbddbe451332f35602e537d13af00da365834f88f",
+      "file": "run-007.tape.json",
+      "digest": "bab3f567cfcd961cf62487eaae88b020af217e89276d7c931d50c7b6b3e8c102",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -164,8 +128,8 @@
       }
     },
     {
-      "file": "run-010.tape.json",
-      "digest": "d2f6a4689b562c6f4fc870398ab62b5d3e22761bb7f522a384c2877e504abce6",
+      "file": "run-008.tape.json",
+      "digest": "e173f4089108e3e508bc4eacb04a6e44b3f0a912759d644611675c137b135c97",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -182,8 +146,8 @@
       }
     },
     {
-      "file": "run-011.tape.json",
-      "digest": "35aff1308fb1a46d75ffa1d5d3274f7c0752bc17a7c7c40a2bb17c7b38be2627",
+      "file": "run-009.tape.json",
+      "digest": "5a210dae8a49222dfbd7d01393bf8d233b9c45dc4cc4ce8cc84633f564961115",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -200,8 +164,8 @@
       }
     },
     {
-      "file": "run-012.tape.json",
-      "digest": "de83f7621dc2b0eb34e4c00606cd67dd5e3c3c9e431eaba65dc72a61210b64c8",
+      "file": "run-010.tape.json",
+      "digest": "135478fa1f3eb26cca2e440416d8b6c862c4c69296c977611da60f38f6cde53a",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -218,8 +182,8 @@
       }
     },
     {
-      "file": "run-013.tape.json",
-      "digest": "e1c09b4041a2dd566602de1732ce91af9be04a1b356bdd11c3543849fb3b2ce0",
+      "file": "run-011.tape.json",
+      "digest": "6920e0bd72233f19e6c7b85913035bd1b67bc94f7a9e768fe90b861e4e53a4bd",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -236,8 +200,8 @@
       }
     },
     {
-      "file": "run-014.tape.json",
-      "digest": "a83e5ea2152f935c7de1ce765f3767271a84579a304930da4a51730e8649854f",
+      "file": "run-012.tape.json",
+      "digest": "fa8abe7c18e227daf15aa6f23cd679ec7b233a33a6aedc237ef2d312594e0e0c",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -254,8 +218,8 @@
       }
     },
     {
-      "file": "run-015.tape.json",
-      "digest": "bfb492da23b8e561ef52f97ff3ef6788427ed863360ca0cf4abd2c889709c9a4",
+      "file": "run-013.tape.json",
+      "digest": "55527f499671b0581d4f24b190d1dcf317a5182c241d9be27b49299c17848d67",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -272,8 +236,8 @@
       }
     },
     {
-      "file": "run-016.tape.json",
-      "digest": "e67e3abc815d7465f4864bd3b8569b44e57964dc27a4420ec34337da665ba44c",
+      "file": "run-014.tape.json",
+      "digest": "57044293a3040002f5113036f3e83e0340319358a92e2ea41287dec36f1d77df",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -290,8 +254,8 @@
       }
     },
     {
-      "file": "run-017.tape.json",
-      "digest": "16ce43929a1a49c6bfccf5970f509f9a07df8a567fdc78a28e9c19da7e6f5bce",
+      "file": "run-015.tape.json",
+      "digest": "07e7691a0b221861a4908496c5f58035b0e9fc09d99349c178e84a16d31fc50f",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -308,8 +272,8 @@
       }
     },
     {
-      "file": "run-018.tape.json",
-      "digest": "493a900b67ec3e70f14419c77da8f4cdb1d841c24dae720a5b78554fc66e7bec",
+      "file": "run-016.tape.json",
+      "digest": "e6136b42d6d723e42aceca99cba668b2657b7e06df37bf8a3c7a56262239184a",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -326,8 +290,8 @@
       }
     },
     {
-      "file": "run-019.tape.json",
-      "digest": "1a962a99a310ae01fcb1fbade504f7fbd01b2ec92ddad3e2225276f775cb7951",
+      "file": "run-017.tape.json",
+      "digest": "20c15535efe9e0c7aba514f984add48cbaa57f164239115da5c2c51fd84168e7",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -344,8 +308,8 @@
       }
     },
     {
-      "file": "run-020.tape.json",
-      "digest": "2d21ecfe4ae1d29215a3b6b579c9757aad240cba3357159c5a2cefa8f6d3403f",
+      "file": "run-018.tape.json",
+      "digest": "3c67206de199ab9e87173aea62e86d18a254f5d75107f5c0df541f89363ad4d2",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -362,8 +326,8 @@
       }
     },
     {
-      "file": "run-021.tape.json",
-      "digest": "32da4df5841bcef2764ef79dcf2580825b8a14fbd0329de0532da0ef7f6b4fc7",
+      "file": "run-019.tape.json",
+      "digest": "8eee3293e7d61ac24911e309d20386fcc2313f54074e8c8013bad8a0f599b7c4",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -380,8 +344,8 @@
       }
     },
     {
-      "file": "run-022.tape.json",
-      "digest": "d278a628a536cf1dd1d5c86fe8e982b2329435d4d09fb233d5750eeac17e8ed2",
+      "file": "run-020.tape.json",
+      "digest": "82a87e4e93542c7028d68686ad03a47ab33a1ef70d293daf17728c79340ec5f5",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -398,8 +362,8 @@
       }
     },
     {
-      "file": "run-023.tape.json",
-      "digest": "f760e7c8586eee14564a47ead81fbc97f9fbe7f0fa076c6ee8840434a10b3bd7",
+      "file": "run-021.tape.json",
+      "digest": "10b449a3707afb534df21e8fd9018464b1edbd7e6e07426a5aceadc3ca6913ca",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -416,8 +380,8 @@
       }
     },
     {
-      "file": "run-024.tape.json",
-      "digest": "6e92b14a7e0625881f4108fa3b815163e3ee05bcc70147d49e81e410d6775a7c",
+      "file": "run-022.tape.json",
+      "digest": "c23bd1a939005b7443580bd43bbdd8c90b7e808a5fe223a9b127df8992a3bcaf",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -434,8 +398,8 @@
       }
     },
     {
-      "file": "run-025.tape.json",
-      "digest": "b2d32521beee4d1dcd43753801e3514c93129872aad46c9a0da27d2cd4fc002e",
+      "file": "run-023.tape.json",
+      "digest": "e19c11d5658df55a9ceeddd711d46bf597382661c7c9a5793c80785298784544",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -452,8 +416,8 @@
       }
     },
     {
-      "file": "run-026.tape.json",
-      "digest": "ba5ac815a4001aaccf55873065338f39f0bea6a1f79a47f3e1698df5768c72a8",
+      "file": "run-024.tape.json",
+      "digest": "2a6859f08c74877036bf120727f2bb1bc2940544279a29650fe0fc9c141e9184",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -470,8 +434,8 @@
       }
     },
     {
-      "file": "run-027.tape.json",
-      "digest": "51fe42c9ff6b501d2cdc1a32ced93d883d2339d0e275ec9a2344a128b3780a89",
+      "file": "run-025.tape.json",
+      "digest": "891e7dedb9290b2680c0aea4bd6497146e77dcb0b1f574b91c4aff839ce7b889",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -488,8 +452,8 @@
       }
     },
     {
-      "file": "run-028.tape.json",
-      "digest": "a5e7cfa5987e1703670bb50770d90be40b6e7330b6819e7eed42d885c7e56ec5",
+      "file": "run-026.tape.json",
+      "digest": "5a0411816877c447697579fd02ef6d54846a4899d861c6e4c582aa8d3f47e4e5",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -506,8 +470,8 @@
       }
     },
     {
-      "file": "run-029.tape.json",
-      "digest": "283c1df4984a633a7339b2cbb68f9d304e63fbe64188c12a8b6ffe1ef9d05478",
+      "file": "run-027.tape.json",
+      "digest": "c2452e828c970da644cf768f783fcd6e037ca94b9cdef5e2fa68e368acfd7c25",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -524,8 +488,8 @@
       }
     },
     {
-      "file": "run-030.tape.json",
-      "digest": "be9380bd224020cb32b24da6efb63ff747ffe7fd19c66b7f2cc5b9981b4d0a90",
+      "file": "run-028.tape.json",
+      "digest": "8c1fe53181cdf577796c917c3827d999b71ac7180b8c0daa23e51ee53f7c66f3",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -542,8 +506,8 @@
       }
     },
     {
-      "file": "run-031.tape.json",
-      "digest": "605e6fe96189858b0b9c7d9261558d7977b3295ca8184c7c0bf95b2c70d3d4d6",
+      "file": "run-029.tape.json",
+      "digest": "42c26d4eed0f24155915e64b7123a3187dae8a7b2095aab665a2742a3491fad6",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -560,8 +524,8 @@
       }
     },
     {
-      "file": "run-032.tape.json",
-      "digest": "263f5f410ee6224d19660d2be4f522a186384dd12a884132bb47d684c65c095b",
+      "file": "run-030.tape.json",
+      "digest": "d83c62764f2aebcc2081aa3d781103e4b0e23ba3bb91b53fffb039c6ab80a09f",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -578,8 +542,8 @@
       }
     },
     {
-      "file": "run-033.tape.json",
-      "digest": "9c546f8b5f1691b47fb88be0b52f796a00401dd540ab60cda043b8a2caf0628d",
+      "file": "run-031.tape.json",
+      "digest": "842e8d2865950b83cec0f14ffc4c1d1be42c996f5f8b9a1e7d6c1d83b788c175",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -596,8 +560,8 @@
       }
     },
     {
-      "file": "run-034.tape.json",
-      "digest": "1d72cabd8b3e001605b70c252ec021b65cc9a647498ea11d595e0634e4323f0b",
+      "file": "run-032.tape.json",
+      "digest": "c384b491a75cb8f0143d2ee6868607a2a2137ec3a6c10be2c58d4817a66e409f",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -614,8 +578,8 @@
       }
     },
     {
-      "file": "run-035.tape.json",
-      "digest": "f5bd0196d2a722bd5b78d95bfdb466cdb78c4fd88cb20d32e63880f3db4a9fdf",
+      "file": "run-033.tape.json",
+      "digest": "3ae87748a4f98aca94761dadbc6344247a9ff17ee10313dcedad7052526a6a75",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -632,8 +596,8 @@
       }
     },
     {
-      "file": "run-036.tape.json",
-      "digest": "b5ba343babb5afeb14cc317173234ba906c4af07e56d862ff8a359840675ea53",
+      "file": "run-034.tape.json",
+      "digest": "a2d6a5377ed2d100ccc2f49eb975a14c20b6fb4f7302402d118a1e09fe1d6265",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -650,8 +614,8 @@
       }
     },
     {
-      "file": "run-037.tape.json",
-      "digest": "340500c9688589e30aabf4a4715bfdd04d5a1b2324c6eae288a25f8a6f61e9b0",
+      "file": "run-035.tape.json",
+      "digest": "620b4a748a7f931a636b571fa4439bd378c15d2c43cb06d06ffd192185fb25a1",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -668,8 +632,8 @@
       }
     },
     {
-      "file": "run-038.tape.json",
-      "digest": "e28eddfa76007c20ad1d9b43635d23b0ed673b9410cc956482df2a3f5b3d2aca",
+      "file": "run-036.tape.json",
+      "digest": "cc4872ba3ae62e4145d7342ba8065774c269a584bc05ebd60a698cad8d0ba090",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -686,8 +650,8 @@
       }
     },
     {
-      "file": "run-039.tape.json",
-      "digest": "a9775eec828e25b2d747d7d141e813f00590ec71bcb0c928744e0cf7440c41c5",
+      "file": "run-037.tape.json",
+      "digest": "f6a73841b4fca94e3fdfdf72d2ed5d6744c514011516852184cdea4e0fa230b9",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -704,8 +668,8 @@
       }
     },
     {
-      "file": "run-040.tape.json",
-      "digest": "e160e4bbe485f61409bbde00e2e26ad0df59bc8fe9b59f7631bf44849c8283f4",
+      "file": "run-038.tape.json",
+      "digest": "e2f82ffb9805e7e6a24fae22ae7193357ca6260d60c1083d078f7f614a2b0c7a",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -722,8 +686,8 @@
       }
     },
     {
-      "file": "run-041.tape.json",
-      "digest": "d307903242b589d778634404d0f8ac7d2f9d103014c1f1ba89525122401b714b",
+      "file": "run-039.tape.json",
+      "digest": "ae1c432fa370786bb36fa73545507a78a4707e0969c2dc2ee9a2e8a516564139",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -740,8 +704,8 @@
       }
     },
     {
-      "file": "run-042.tape.json",
-      "digest": "8c958f929adc60543e0eaf84886c646a9536f5a8dc3ff93168321d8c574cdd33",
+      "file": "run-040.tape.json",
+      "digest": "3a1a8b937788fde3684bfe726ce8c2fbc039023361ea4bc0638ff332882bc41c",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -758,8 +722,8 @@
       }
     },
     {
-      "file": "run-043.tape.json",
-      "digest": "403c199d812e84fb78122b6704bf962b09330988bd8064cb054a4bf34606ce2d",
+      "file": "run-041.tape.json",
+      "digest": "b3c3e3ef74b9b97a2273ca33878f6b2a716ed33eee9422c2acb4f9cc97518438",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -776,8 +740,8 @@
       }
     },
     {
-      "file": "run-044.tape.json",
-      "digest": "cf00cb04059673e772729e1357c84a49eb039e43cbd1b197765df2c90b19e2fb",
+      "file": "run-042.tape.json",
+      "digest": "a066dc41c9bf012c431dd8a4ccb1ef45aa7439f2f0993c8ee02d9666713aff64",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -794,8 +758,8 @@
       }
     },
     {
-      "file": "run-045.tape.json",
-      "digest": "438556aa2cfa57fd8c04bca9f60a9a56a8fe2b58be9a9d5eecc2d12a83cf1912",
+      "file": "run-043.tape.json",
+      "digest": "8a3ca6ec23f1b6012e003c2a80c68f41b2ccee18d015beeaee07e6771ff2a785",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -812,8 +776,8 @@
       }
     },
     {
-      "file": "run-046.tape.json",
-      "digest": "d2f196f518a7df55d43bec9226dd4c9643f2cf54c9868d4b94b6daf9a9dea395",
+      "file": "run-044.tape.json",
+      "digest": "0836237a4ef096f524f5f9ee77e4e321bffb87bb56c0498e3ac204ed58370dfb",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -830,8 +794,8 @@
       }
     },
     {
-      "file": "run-047.tape.json",
-      "digest": "e1ad8b80bbebd655e2df66a176bb64a8f0e5db0a524a08d6bf8943cc8f86b646",
+      "file": "run-045.tape.json",
+      "digest": "00177f1dae5209bdcdd1815a8cf5b2ad1dc07f06a4728faab2a0ddebbff7ba68",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -848,8 +812,8 @@
       }
     },
     {
-      "file": "run-048.tape.json",
-      "digest": "835e16e3b3b2f55369ee7fc714e53ad45c764e2b24a54157e5992e02c7f02002",
+      "file": "run-046.tape.json",
+      "digest": "49c53934aa065239724f8bfc6276842340effd6eae5804cdd2447a40860457d3",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -866,8 +830,8 @@
       }
     },
     {
-      "file": "run-049.tape.json",
-      "digest": "85baefc5517e2eabab232563f0eed1109ce9c02a46ce113b6063176dc0460c0c",
+      "file": "run-047.tape.json",
+      "digest": "521d0b238889ae2e7c303adac48f7f937a6e5be707834c08a2f0ce6c754f4428",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -884,8 +848,8 @@
       }
     },
     {
-      "file": "run-050.tape.json",
-      "digest": "6c84fdd40cd01a1a0048d0131962f22000b36e499e082c594da3566bfc1a5242",
+      "file": "run-048.tape.json",
+      "digest": "447730943206cb584cc80b8a11b8871abd9ba339d29031b7deec934e1cb80968",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -902,8 +866,8 @@
       }
     },
     {
-      "file": "run-051.tape.json",
-      "digest": "225b9feb13985900d44c4a7af2672ca212e2058e43a21961c10d516b8869d3a2",
+      "file": "run-049.tape.json",
+      "digest": "5d6ce17dd9f248039cfde54cb2704899bbbd53aef0fa04023ebee029593fa0fa",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -920,8 +884,8 @@
       }
     },
     {
-      "file": "run-052.tape.json",
-      "digest": "72a269fca78aa72369b0dfa27cd3264bbfef3237602a69ceb32cef21c045da21",
+      "file": "run-050.tape.json",
+      "digest": "5e8c5456be8f426eaec49bc0d6bae14bf6ddd629edf5ac992fa6d1e9539fe62a",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -938,8 +902,8 @@
       }
     },
     {
-      "file": "run-053.tape.json",
-      "digest": "297d3447b34a5cff98e4281614b7c715095d3bf66770c183bee74ebaa35319d3",
+      "file": "run-051.tape.json",
+      "digest": "b9c4bc39c903e38c80ba3328bdb21d4fd92e34c49f2329fb0be9b48c4dec6051",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -956,8 +920,8 @@
       }
     },
     {
-      "file": "run-054.tape.json",
-      "digest": "335383496a8acdfd93cd99c7406b162cffdcc4badfada6fe563713c38a3928cc",
+      "file": "run-052.tape.json",
+      "digest": "f0548ebea9c6fcde5c34067e621dcbf2fb243a042b55ebbe2401866a6094c86e",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -974,8 +938,8 @@
       }
     },
     {
-      "file": "run-055.tape.json",
-      "digest": "3a016d3ef0db3d3799ba79562bea9d608a4fcd29e632ac3142a5bed47a737d4e",
+      "file": "run-053.tape.json",
+      "digest": "4b168bad6fb57d029d60056c279560f005293eaf5a203ef25348d686958c9bd8",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -992,8 +956,8 @@
       }
     },
     {
-      "file": "run-056.tape.json",
-      "digest": "fd4485d229d4396f2d78e3e4f8f97a2d1a5e6efa8b4986506041f25196b691b0",
+      "file": "run-054.tape.json",
+      "digest": "339fb168dd1719025b5000fb76667cbe01d558e1573af13ecefd6a3e19ac7256",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1010,8 +974,8 @@
       }
     },
     {
-      "file": "run-057.tape.json",
-      "digest": "dcda32ed4b2fa59c81e58aa6af10292b0dd8e6fa659c560c4d20edb69596a81f",
+      "file": "run-055.tape.json",
+      "digest": "72450294d1395dec6cd2be2ae2341260028b2d6e180cb98cd2c0575260e52b30",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1028,8 +992,8 @@
       }
     },
     {
-      "file": "run-058.tape.json",
-      "digest": "7baea84b055e7df69bf8dd0499b5732cd78870cf887f110564de959719a36cf1",
+      "file": "run-056.tape.json",
+      "digest": "678982adbfcecaa9b9537e1e4caf6bba73f9146c6a82a18df00bc0658a44e708",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1046,8 +1010,8 @@
       }
     },
     {
-      "file": "run-059.tape.json",
-      "digest": "f8f01bf7431cdad559e2b91297bad49fa6222dadcbff382a5d16c4ce2ea78b27",
+      "file": "run-057.tape.json",
+      "digest": "c559abb3ecd807ef96c09ec76a42ffbce597eb41ef6da4ff0b473c8f358ac169",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1064,8 +1028,8 @@
       }
     },
     {
-      "file": "run-060.tape.json",
-      "digest": "9d1172725c5e23a6554cee80b34d799fe2caa4c5ec06717f2a2717777f5b6da6",
+      "file": "run-058.tape.json",
+      "digest": "d835e46b2948e1527937c3a056e221550a55e69917030ed8a08c73a60b05c8e0",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1082,8 +1046,8 @@
       }
     },
     {
-      "file": "run-061.tape.json",
-      "digest": "3c355b3f52281e27586c02c69bd2636ab19dcc74a48b374aed343e20446b02c6",
+      "file": "run-059.tape.json",
+      "digest": "7bec1db3c8d94e911b71bfa5322fc2e998141969efb1e4b1983157be2775f95b",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1100,8 +1064,8 @@
       }
     },
     {
-      "file": "run-062.tape.json",
-      "digest": "b0a021d69990518696cb2637e7780f5804d73419365f35d7aea4b82a510bb576",
+      "file": "run-060.tape.json",
+      "digest": "fd7f6cfc9bafa62b237f14ad4b0f7e4367937d3eb247318890c4c4f5fcf10669",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -1118,8 +1082,8 @@
       }
     },
     {
-      "file": "run-063.tape.json",
-      "digest": "e0dd835e7e858fe68b191595a11ee4c06dcc7fa0a48753458d5a8ed82153240d",
+      "file": "run-061.tape.json",
+      "digest": "493dc90ff5f22de13aca47bd4578893e7026917c7310d27ac5ebd7ab40caf1aa",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -1136,8 +1100,8 @@
       }
     },
     {
-      "file": "run-064.tape.json",
-      "digest": "33e6a463ba42347c9f758e00316c0953c2e7b2ad1b48915c1abb5830a0053b13",
+      "file": "run-062.tape.json",
+      "digest": "1a671ae5867d8dbf4d189161fefe4df1530472bf95f26d38a09b18194ede4f07",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1154,8 +1118,8 @@
       }
     },
     {
-      "file": "run-065.tape.json",
-      "digest": "e3fa0bf682dc019e243528c9077801f774affb5cb1beee25abd1ed65e3855717",
+      "file": "run-063.tape.json",
+      "digest": "6bca8af2e039b1ed3034a3cf41e91a1b6aa9050c9f86ce6e4910f7a2c554f684",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1172,8 +1136,8 @@
       }
     },
     {
-      "file": "run-066.tape.json",
-      "digest": "50fd926fa53105c63130a257cb552624081cbe31b9e4091bb7390a36b4df59bf",
+      "file": "run-064.tape.json",
+      "digest": "3f451c364f539cda00f10f62147894ad0075783e8e48c7a5c37afdd9fb090737",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1190,8 +1154,8 @@
       }
     },
     {
-      "file": "run-067.tape.json",
-      "digest": "8d5ee701db741c9d0e79921b637322c3fb6503bd52c3a33bc4a47915c5c5f21a",
+      "file": "run-065.tape.json",
+      "digest": "da8ac58c234994b95e22bea62b6c95ccb0b8dc5d8bc6933fdf0edd5dfec8deaa",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1208,8 +1172,8 @@
       }
     },
     {
-      "file": "run-068.tape.json",
-      "digest": "b2434f088cc1dc01989944313338525ee097646ddfc41bb998d933d44af4000b",
+      "file": "run-066.tape.json",
+      "digest": "aeddff4e645ba6d5e255077f353ef40ce6c34e8304b8ac64bce8226ca2ef0b62",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1226,8 +1190,8 @@
       }
     },
     {
-      "file": "run-069.tape.json",
-      "digest": "2649c50eb803589fc3fceaa42b36c24533f0ae2154149490063e716b32327414",
+      "file": "run-067.tape.json",
+      "digest": "5a056aaea6e1f0f32977f546dce64447bbd8f4eb09c02e82e81030e7700a1fa7",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1244,8 +1208,8 @@
       }
     },
     {
-      "file": "run-070.tape.json",
-      "digest": "877af32e0d68f536b0131a2234e0089fc07bbd75c86dedaf1a4b7fee74fb2080",
+      "file": "run-068.tape.json",
+      "digest": "fdf2c674e94a9a1ff0ba4ed47dcf505e4970a408a1c8de571661ebeba8ce9138",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1262,8 +1226,8 @@
       }
     },
     {
-      "file": "run-071.tape.json",
-      "digest": "868f1d66cccd7d9f999fa9a7077f71f6a180e056ba4a197333c75de07328638a",
+      "file": "run-069.tape.json",
+      "digest": "24452d39e5f0bfef0051d4303b73545f59c84c70ecafa3806e8d22e066223f1a",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -1280,8 +1244,8 @@
       }
     },
     {
-      "file": "run-072.tape.json",
-      "digest": "61326fe3db28a293a6cc52fb28520202b63a5e6f622dfb6e50742b28a70a6cc8",
+      "file": "run-070.tape.json",
+      "digest": "e4baf296b0980ffc9988e77056e832fb137f9535889218982c7e9277b3e4931c",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -1298,8 +1262,8 @@
       }
     },
     {
-      "file": "run-073.tape.json",
-      "digest": "7bef70e56869e861470f92ffe02333e5ecfa91f35d162e39ce4f16508e5abead",
+      "file": "run-071.tape.json",
+      "digest": "8f647c3691a8d1e13ecb8f77a925062c532a67d783320455cb8f2b7378c78b0e",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1316,8 +1280,8 @@
       }
     },
     {
-      "file": "run-074.tape.json",
-      "digest": "84ff643a664d3c1bbd08e933fdb1e3b9129fd68567515b8b5e233711ada17a6f",
+      "file": "run-072.tape.json",
+      "digest": "a94b980fa2cce681ad0531b302e0be36b8362a6ed19564b6124bd67023823a0b",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1334,8 +1298,8 @@
       }
     },
     {
-      "file": "run-075.tape.json",
-      "digest": "3addc2d8f580b3232edf599d74bd20a943ea85d4db4d648f55a22f6bdde0fdd2",
+      "file": "run-073.tape.json",
+      "digest": "f8a123726be00f8d414d23c0fa027a3265029488cfadc7fd201e247d5f436b60",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1352,8 +1316,8 @@
       }
     },
     {
-      "file": "run-076.tape.json",
-      "digest": "18f6ab2513797eda5f34133daf63b1bafcb5232ba1f651a0541b6fdf53e638a8",
+      "file": "run-074.tape.json",
+      "digest": "d1fe2e1ae64992ae9c5cb2dce7e1486c35e77a5d5d768674130d115da059a5a7",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1370,8 +1334,8 @@
       }
     },
     {
-      "file": "run-077.tape.json",
-      "digest": "68ed3a95029213ca21460e5e4193e9d7470833d67b388a090a4875c6d0615592",
+      "file": "run-075.tape.json",
+      "digest": "6db768f8f83e4bed971c1dc0de6a43bd4fe62894fadad185b7c0e19a9e521135",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1388,8 +1352,8 @@
       }
     },
     {
-      "file": "run-078.tape.json",
-      "digest": "e421512395f2c288f32b3e17767a373e1d04d70f29bf10f47f44adbb8c3f2ddc",
+      "file": "run-076.tape.json",
+      "digest": "61f44b3cc712fc0629a13f64b9e6d56bdc0a038f8171c862e1e42a6ff0e4d51e",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1406,8 +1370,8 @@
       }
     },
     {
-      "file": "run-079.tape.json",
-      "digest": "7fd5a0bfbf37677f69bfdce337ab27e3034964ab80eaebd25fe7897e2363a5e7",
+      "file": "run-077.tape.json",
+      "digest": "af5e8c85c5f48e1ae2101a320151f1528804643c9ca93d6539cb44e0d9c80ed0",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1424,8 +1388,8 @@
       }
     },
     {
-      "file": "run-080.tape.json",
-      "digest": "00d04ae2b107fb44020857290235ed243f3c649149465f37d9552e0d3e9b6863",
+      "file": "run-078.tape.json",
+      "digest": "48442b8086fe298b99ffa7df0d20f3a2d5962dbadc01aeb7275ce4df75fa382f",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -1442,8 +1406,8 @@
       }
     },
     {
-      "file": "run-081.tape.json",
-      "digest": "91ee3dfa7955e9bc99c7da374e27802fba1380c9c4ebb3f42317875cf901fca4",
+      "file": "run-079.tape.json",
+      "digest": "7ca661ee8d1aac379cf3cd460b6ea57f25b55c7cf40f29451a01184821d70cde",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -1460,8 +1424,8 @@
       }
     },
     {
-      "file": "run-082.tape.json",
-      "digest": "24f2c689ebc0aadd0f40249133a1caf6fc48400356ebc7ca0c7f77155f57df12",
+      "file": "run-080.tape.json",
+      "digest": "af1d49b4e7d1a206040976bac2d367402a12837c3f73e060598f0d841f700ea6",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1478,8 +1442,8 @@
       }
     },
     {
-      "file": "run-083.tape.json",
-      "digest": "bdf58453a8e9f5e4059c3004e7f0320ad9137bddd2595529fdd433b6158ac870",
+      "file": "run-081.tape.json",
+      "digest": "32566e13535fcf59b3b549b5ffc6950376412b49c8b5fbd152c824ad0ed187e1",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1496,8 +1460,8 @@
       }
     },
     {
-      "file": "run-084.tape.json",
-      "digest": "8ece3b65ee8f18af4cf1cb5cb2d8147a23d57e7a5efa858434be28649c340168",
+      "file": "run-082.tape.json",
+      "digest": "2b6614a2dcdf4220b2d7ef808c4d16c4e1d121e320110d10f4ca05238be09dcc",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1514,8 +1478,8 @@
       }
     },
     {
-      "file": "run-085.tape.json",
-      "digest": "16789199518f2fa1e6a1d4e595b6c70adab8df04b0758c912e11ad97fa6c1025",
+      "file": "run-083.tape.json",
+      "digest": "d8ae04604678f4fa371c1d0dfc82a72cca3122e499a26e87be804bf175a796ab",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1532,8 +1496,8 @@
       }
     },
     {
-      "file": "run-086.tape.json",
-      "digest": "2a16ecd79906a9400fb016d8077fbefb1c9bf93d3e588db11c052495cd239845",
+      "file": "run-084.tape.json",
+      "digest": "ff693a56ef16d667ed79367dce3116cce6f930d98a93613dfc39de2051db1a6a",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1550,8 +1514,8 @@
       }
     },
     {
-      "file": "run-087.tape.json",
-      "digest": "16236b674f080243c8f864bd5e0298af1d6a4e67ad142eaa576f42d48a31c994",
+      "file": "run-085.tape.json",
+      "digest": "b578d671999817cfc8cb3448b665e3f42f3fbcf54872adb0ed4c62910a5afd04",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1568,8 +1532,8 @@
       }
     },
     {
-      "file": "run-088.tape.json",
-      "digest": "60126b6c3f56e1d72da9c8a16aedb7c07ddfc803bb63e676b8e1a7c9f6716af0",
+      "file": "run-086.tape.json",
+      "digest": "0816063ed05b39150d5994643b60cb910fdcb790f3cd98f0100e81abddb0d6f3",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1586,8 +1550,8 @@
       }
     },
     {
-      "file": "run-089.tape.json",
-      "digest": "07edfd86e581ec6b17b12bccf85d49d390f153e19fb08a9736af40dbb1b5e512",
+      "file": "run-087.tape.json",
+      "digest": "6b67ab1c0871f5eb49ca8d01bc8e603d307f8492fda1099380b30e238368b0ea",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -1604,8 +1568,8 @@
       }
     },
     {
-      "file": "run-090.tape.json",
-      "digest": "834976f4b2c3d5f5e6947321184794a269d7d8ffd8e32118f426dadff7ac3abc",
+      "file": "run-088.tape.json",
+      "digest": "2481caa861007c456b062d77c97c112b466da3ff1d7914ce46ca60f77fafcc56",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -1622,8 +1586,8 @@
       }
     },
     {
-      "file": "run-091.tape.json",
-      "digest": "c3c85d38645aae01edb23544663da1837e1d693929b8e4f673eea901cc46b87e",
+      "file": "run-089.tape.json",
+      "digest": "ffd03272faf9a1499d7efb15e807f1a9873115043d5b0acd511e99d6a1905dc5",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1640,8 +1604,8 @@
       }
     },
     {
-      "file": "run-092.tape.json",
-      "digest": "97f6945ded019bc41450441102899a129454ba956d3dd4085f72eee61010220f",
+      "file": "run-090.tape.json",
+      "digest": "42a1b8811a5c901dfe9f94b4483c4beab17b9af42f77bdc551b4c2de47078f01",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1658,8 +1622,8 @@
       }
     },
     {
-      "file": "run-093.tape.json",
-      "digest": "bc17ad081d22d343c25c60e5e633c91beaf74a9ec06d5bf911fabc97d49042d0",
+      "file": "run-091.tape.json",
+      "digest": "c9de664928d2c0239f715467926cd765b931e206ffe66c69a3b8a34db97c52bd",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1676,8 +1640,8 @@
       }
     },
     {
-      "file": "run-094.tape.json",
-      "digest": "f119660340c0556c3e20f98bd723c887bf28dc8108088acc234661c0560528b8",
+      "file": "run-092.tape.json",
+      "digest": "573e75159ec545913003184cac509e7b54e495a582aa9ec6537d700e8b9e4b43",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1694,8 +1658,8 @@
       }
     },
     {
-      "file": "run-095.tape.json",
-      "digest": "f1f6c2fbf686fb1a02294637baa7dcd0902f8218cd278236d475d80530d189eb",
+      "file": "run-093.tape.json",
+      "digest": "a20b64f1d3a6df0ebbe0bdf99d1ae772b9fb53d3d2924a12afd9deb14de85a12",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1712,8 +1676,8 @@
       }
     },
     {
-      "file": "run-096.tape.json",
-      "digest": "e2e5d3a2d2506b0dcb31b2e9f69cc8c62d1f69fa71753522b2ba49b11ee3442e",
+      "file": "run-094.tape.json",
+      "digest": "e9074270097bc8317608b9598eec36accd2185f5efee87fabe5020956483077a",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1730,8 +1694,8 @@
       }
     },
     {
-      "file": "run-097.tape.json",
-      "digest": "ecbe81db07f1d84ee95a74f9760e9602a0c97a6e90ec6e98102f8f119f59e4c6",
+      "file": "run-095.tape.json",
+      "digest": "2fce88050b5b6d8d36ff4290032d0c8febd0306b77caa42fbd891829093558b8",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1748,8 +1712,8 @@
       }
     },
     {
-      "file": "run-098.tape.json",
-      "digest": "788f7dbbf54b30aa604540b1fe7088b5645ed9bb8361aa6cfa5dda09280a41fc",
+      "file": "run-096.tape.json",
+      "digest": "e44122e934a446e134ddd54b6b91b744e835443877eb119b1982416b3e33c815",
       "outcome": {
         "status": "failed",
         "basis": "final-error-result"
@@ -1766,8 +1730,8 @@
       }
     },
     {
-      "file": "run-099.tape.json",
-      "digest": "77612cd3750d51c72483b64e7c6a305f6f3c51fc2e317cd84f8745075020e13e",
+      "file": "run-097.tape.json",
+      "digest": "0b0678ed0b0847ce6adeef5d8dea456e25a1de74ce2b20cd412fbf4de46924fd",
       "outcome": {
         "status": "aborted",
         "basis": "user-interrupt-marker"
@@ -1784,8 +1748,8 @@
       }
     },
     {
-      "file": "run-100.tape.json",
-      "digest": "c3ce7a2346f2ac8787cd4750c8d9c67653f81c2be3ab43edb716853db7b6faed",
+      "file": "run-098.tape.json",
+      "digest": "e00d11578f4d14baf66df8cdc3770592db5e0fe30a5e481f5400e7f2947fe435",
       "outcome": {
         "status": "completed",
         "basis": "final-assistant-message"
@@ -1800,44 +1764,80 @@
         "tool_calls": 2,
         "messages": 4
       }
+    },
+    {
+      "file": "run-099.tape.json",
+      "digest": "b88bbcac31c70a347defe1b43123f2bbe5d8ad2b0c5a9b45a4b61d7fd3413f5f",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1290,
+        "output_tokens": 297,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 705,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-100.tape.json",
+      "digest": "105e99066d212421ad487210169ce1f58c659c55d13f961f2c17c13834845f3e",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1433,
+        "output_tokens": 364,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
     }
   ],
   "excluded": [],
   "counts": {
     "tapes": 100,
     "excluded": 0,
-    "events": 1183
+    "events": 1129
   },
   "outcomes": {
     "aborted": 10,
-    "completed": 77,
+    "completed": 78,
     "failed": 10,
-    "unknown": 3
+    "unknown": 2
   },
   "totals": {
-    "cache_creation_input_tokens": 4012224,
-    "cache_read_input_tokens": 92357498,
-    "input_tokens": 14627512,
-    "messages": 470,
-    "output_tokens": 440168,
-    "tool_calls": 358
+    "cache_creation_input_tokens": 404345,
+    "cache_read_input_tokens": 24708427,
+    "input_tokens": 14629375,
+    "messages": 475,
+    "output_tokens": 230418,
+    "tool_calls": 328
   },
   "redacted_values": {
-    "total": 1015,
+    "total": 560,
     "non_numeric": 0
   },
   "skipped_lines": {
     "ai-title": 22,
-    "api-request": 266,
-    "api-request-blob": 271,
+    "api-request": 38,
+    "api-request-blob": 15,
     "api-request-route": 25,
-    "api-request-shape": 5,
-    "atis-latch": 114,
-    "attachment": 316,
+    "api-request-shape": 1,
+    "atis-latch": 24,
+    "attachment": 31,
     "block:reasoning": 65,
-    "block:thinking": 158,
-    "contentless:assistant": 158,
-    "cost-state": 3,
+    "block:thinking": 22,
+    "contentless:assistant": 22,
+    "cost-state": 1,
     "event_msg:item_completed": 93,
     "event_msg:raw_response_completed": 13,
     "event_msg:task_complete": 15,
@@ -1845,19 +1845,18 @@
     "event_msg:thread_settings_applied": 15,
     "file-history-delta": 3,
     "file-history-snapshot": 3,
-    "last-prompt": 114,
-    "pr-link": 3,
-    "queue-operation": 76,
+    "last-prompt": 24,
+    "queue-operation": 8,
     "response_item:additional_tools": 3,
     "role:developer": 30,
-    "role:system": 23,
+    "role:system": 24,
     "session-owner": 24,
     "tools-used": 3,
     "turn_context": 15,
     "world_state": 25
   },
   "duration_seconds": {
-    "total": 16061.173,
+    "total": 2533.3540000000003,
     "known": 100,
     "unknown": 0
   }

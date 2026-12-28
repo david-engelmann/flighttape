@@ -1,129 +1,100 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "gemini",
-    "session_id": "index-crc-gemini-097",
-    "source_format": "gemini-json",
+    "harness": "claude-code",
+    "session_id": "docker-env-claude-code-097",
+    "source_format": "claude-code-jsonl",
     "skipped_lines": {},
-    "redacted_values": 2,
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 698,
-      "output_tokens": 591,
+      "input_tokens": 482,
+      "output_tokens": 94,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 69,
-      "tool_calls": 3,
-      "messages": 5
+      "cache_read_input_tokens": 258,
+      "tool_calls": 2,
+      "messages": 4
     },
-    "started_at": "2026-02-11T10:30:00.000Z"
+    "started_at": "2026-02-11T11:04:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:00.000Z",
+      "timestamp": "2026-02-11T11:04:00.000Z",
       "role": "user",
-      "text": "Catch 1-byte trailer corruption on segment read in segment.rs."
+      "text": "Redact secret env values from startup banner in config.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:02.000Z",
+      "timestamp": "2026-02-11T11:04:02.000Z",
       "role": "assistant",
-      "text": "Reproducing the failure first."
+      "text": "Scanning repository references."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:03.000Z",
-      "call_id": "gem_index-crc-gemini-097_1",
-      "tool": "run_shell_command",
+      "timestamp": "2026-02-11T11:04:02.000Z",
+      "call_id": "toolu_docker-env-claude-code-097_1",
+      "tool": "Grep",
       "input": {
-        "cmd": "cargo test segment"
+        "pattern": "TODO",
+        "path": "docker-env"
       },
-      "tool_class": "shell"
+      "tool_class": "search"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:04.000Z",
-      "call_id": "gem_index-crc-gemini-097_1",
-      "is_error": true,
-      "content": "running 6 tests\ntest index_crc::edge_case ... FAILED\nassertion `left == right` failed\n  left: 41\n right: 42\n\ntest result: FAILED. 5 passed; 1 failed"
+      "timestamp": "2026-02-11T11:04:04.000Z",
+      "call_id": "toolu_docker-env-claude-code-097_1",
+      "is_error": false,
+      "content": "src/config.rs:42: TODO tighten check"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:06.000Z",
+      "timestamp": "2026-02-11T11:04:06.000Z",
       "role": "assistant",
-      "text": "Adjusting the failing boundary condition."
+      "text": "Inspecting full implementation before refactoring."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:07.000Z",
-      "call_id": "gem_index-crc-gemini-097_2",
-      "tool": "write_file",
+      "timestamp": "2026-02-11T11:04:06.000Z",
+      "call_id": "toolu_docker-env-claude-code-097_2",
+      "tool": "Read",
       "input": {
-        "path": "segment.rs",
-        "change": "fix off-by-one boundary"
+        "path": "config.rs"
       },
-      "tool_class": "edit_file"
+      "tool_class": "read_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:08.000Z",
-      "call_id": "gem_index-crc-gemini-097_2",
+      "timestamp": "2026-02-11T11:04:08.000Z",
+      "call_id": "toolu_docker-env-claude-code-097_2",
       "is_error": false,
-      "content": "--- a/src/segment.rs\n+++ b/src/segment.rs\n@@ -18,3 +18,5 @@\n-    count.saturating_sub(1)\n+    // include terminal item when range is inclusive\n+    count"
+      "content": "// src/config.rs: 180 lines"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T10:30:10.000Z",
-      "role": "assistant",
-      "text": "Re-running tests after fix."
-    },
-    {
-      "seq": 8,
-      "kind": "tool_call",
-      "sidechain": false,
-      "timestamp": "2026-02-11T10:30:11.000Z",
-      "call_id": "gem_index-crc-gemini-097_3",
-      "tool": "run_shell_command",
-      "input": {
-        "cmd": "cargo test segment"
-      },
-      "tool_class": "shell"
-    },
-    {
-      "seq": 9,
-      "kind": "tool_result",
-      "sidechain": false,
-      "timestamp": "2026-02-11T10:30:12.000Z",
-      "call_id": "gem_index-crc-gemini-097_3",
-      "is_error": false,
-      "content": "running 6 tests\ntest index_crc::edge_case ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored"
-    },
-    {
-      "seq": 10,
-      "kind": "message",
-      "sidechain": false,
-      "timestamp": "2026-02-11T10:30:14.000Z",
-      "role": "assistant",
-      "text": "Initial test failed on the boundary case; patched src/segment.rs and re-ran `cargo test segment` to green."
+      "timestamp": "2026-02-11T11:04:10.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
     }
   ],
   "outcome": {
-    "status": "completed",
-    "basis": "final-assistant-message"
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
   }
 }

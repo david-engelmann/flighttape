@@ -2,7 +2,7 @@
 
 Try the production Rust `flighttape` multi-harness converter, validator, Canonical Form 1 digest engine, path leak screener, pairwise diff, provenance-linked slicer, and offline HTML exporter directly in browser memory with zero backend calls:
 
-- **100-Run Public Flight Tape Deck**: <https://david-engelmann.github.io/flighttape/deck/> (6 real public-OSS sessions + 94 multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL, all audited in CI and live-verified in WASM with `?tape=` and `?compare=` permalinks and drag-and-drop local session loading)
+- **100-Run Public Flight Tape Deck**: <https://david-engelmann.github.io/flighttape/deck/> (4 real public-OSS sessions from `codehubbers/mesh` + 96 multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL, all audited in CI and live-verified in WASM with `?tape=` and `?compare=` permalinks and drag-and-drop local session loading)
 - **WASM Tape Studio & Tamper Lab**: <https://david-engelmann.github.io/flighttape/playground/>
 - Source crate: [`playground/`](../playground/) (`flighttape-playground`, compiled to `wasm32-unknown-unknown` via `wasm-pack`)
 

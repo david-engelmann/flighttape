@@ -1,105 +1,106 @@
 {
   "tape_version": "1.0",
   "run": {
-    "harness": "claude-code",
-    "session_id": "cache-lru-claude-code-067",
-    "source_format": "claude-code-jsonl",
+    "harness": "gemini",
+    "session_id": "cli-exit-gemini-067",
+    "source_format": "gemini-json",
     "skipped_lines": {},
-    "redacted_values": 2,
+    "redacted_values": 3,
     "totals": {
-      "input_tokens": 1308,
-      "output_tokens": 276,
+      "input_tokens": 1594,
+      "output_tokens": 409,
       "cache_creation_input_tokens": 0,
-      "cache_read_input_tokens": 339,
+      "cache_read_input_tokens": 657,
       "tool_calls": 3,
       "messages": 5
     },
-    "started_at": "2026-02-11T02:00:00.000Z"
+    "started_at": "2026-02-11T02:34:00.000Z"
   },
   "events": [
     {
       "seq": 0,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:00.000Z",
+      "timestamp": "2026-02-11T02:34:00.000Z",
       "role": "user",
-      "text": "Prevent eviction race during concurrent get in cache.rs."
+      "text": "Propagate broken-pipe write errors with exit 1 in cli.rs."
     },
     {
       "seq": 1,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:02.000Z",
+      "timestamp": "2026-02-11T02:34:02.000Z",
       "role": "assistant",
-      "text": "Validating bundle via MCP."
+      "text": "Reading the target file first."
     },
     {
       "seq": 2,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:02.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_1",
-      "tool": "mcp__flighttape__validate_tape",
+      "timestamp": "2026-02-11T02:34:03.000Z",
+      "call_id": "gem_cli-exit-gemini-067_1",
+      "tool": "view_file",
       "input": {
-        "path": "run.tape.json"
+        "path": "cli.rs"
       },
-      "tool_class": "mcp:flighttape.validate_tape"
+      "tool_class": "read_file"
     },
     {
       "seq": 3,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:04.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_1",
+      "timestamp": "2026-02-11T02:34:04.000Z",
+      "call_id": "gem_cli-exit-gemini-067_1",
       "is_error": false,
-      "content": "valid tape, 6 events"
+      "content": "1  // src/cli.rs\n2  pub fn check(val: i64, limit: i64) -> bool {\n3      val < limit  // off-by-one when val == limit\n4  }"
     },
     {
       "seq": 4,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:06.000Z",
+      "timestamp": "2026-02-11T02:34:06.000Z",
       "role": "assistant",
-      "text": "Checking open PRs via MCP."
+      "text": "Applying minimal fix."
     },
     {
       "seq": 5,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:06.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_2",
-      "tool": "mcp__github__list_prs",
+      "timestamp": "2026-02-11T02:34:07.000Z",
+      "call_id": "gem_cli-exit-gemini-067_2",
+      "tool": "write_file",
       "input": {
-        "repo": "cache-lru"
+        "path": "cli.rs",
+        "change": "handle boundary condition"
       },
-      "tool_class": "mcp:github.list_prs"
+      "tool_class": "edit_file"
     },
     {
       "seq": 6,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:08.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_2",
+      "timestamp": "2026-02-11T02:34:08.000Z",
+      "call_id": "gem_cli-exit-gemini-067_2",
       "is_error": false,
-      "content": "[]"
+      "content": "--- a/src/cli.rs\n+++ b/src/cli.rs\n@@ -1,4 +1,4 @@\n-    val < limit  // off-by-one when val == limit\n+    val <= limit"
     },
     {
       "seq": 7,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:10.000Z",
+      "timestamp": "2026-02-11T02:34:10.000Z",
       "role": "assistant",
-      "text": "Running local verification suite."
+      "text": "Running targeted unit tests."
     },
     {
       "seq": 8,
       "kind": "tool_call",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:10.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_3",
-      "tool": "Bash",
+      "timestamp": "2026-02-11T02:34:11.000Z",
+      "call_id": "gem_cli-exit-gemini-067_3",
+      "tool": "run_shell_command",
       "input": {
-        "cmd": "cargo test cache"
+        "cmd": "cargo test cli"
       },
       "tool_class": "shell"
     },
@@ -107,18 +108,18 @@
       "seq": 9,
       "kind": "tool_result",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:12.000Z",
-      "call_id": "toolu_cache-lru-claude-code-067_3",
+      "timestamp": "2026-02-11T02:34:12.000Z",
+      "call_id": "gem_cli-exit-gemini-067_3",
       "is_error": false,
-      "content": "test result: ok. 4 passed; 0 failed"
+      "content": "running 10 tests\ntest cli_exit::boundary_exact ... ok\ntest cli_exit::under_limit ... ok\n\ntest result: ok. 10 passed; 0 failed; 0 ignored"
     },
     {
       "seq": 10,
       "kind": "message",
       "sidechain": false,
-      "timestamp": "2026-02-11T02:00:14.000Z",
+      "timestamp": "2026-02-11T02:34:14.000Z",
       "role": "assistant",
-      "text": "Validated and screened via MCP tools; `cargo test cache` passes."
+      "text": "Updated src/cli.rs and verified `cargo test cli` passes."
     }
   ],
   "outcome": {
