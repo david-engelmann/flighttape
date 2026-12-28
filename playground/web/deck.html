@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>flighttape - 100-Run Public Flight Tape Deck (WASM)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d0d7e2;
+      --text: #161d29;
+      --muted: #556275;
+      --accent: #b45309;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --sound: #0f766e;
+      --sound-bg: rgba(15, 118, 110, 0.13);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.14);
+      --defect: #b91c1c;
+      --defect-bg: rgba(185, 28, 28, 0.14);
+      --blue: #1d4ed8;
+      --blue-bg: rgba(29, 78, 216, 0.12);
+      --purple: #6d28d9;
+      --purple-bg: rgba(109, 40, 217, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --bg: #0b0f17;
+        --surface: #111827;
+        --surface-2: #172133;
+        --border: #243247;
+        --text: #e8eef7;
+        --muted: #94a3b8;
+        --accent: #f59e0b;
+        --accent-ink: #0b0f17;
+        --accent-soft: rgba(245, 158, 11, 0.15);
+        --sound: #34d399;
+        --sound-bg: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-bg: rgba(251, 191, 36, 0.14);
+        --defect: #f87171;
+        --defect-bg: rgba(248, 113, 113, 0.15);
+        --blue: #60a5fa;
+        --blue-bg: rgba(96, 165, 250, 0.14);
+        --purple: #a78bfa;
+        --purple-bg: rgba(167, 139, 250, 0.14);
+      }
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-2: #172133;
+      --border: #243247;
+      --text: #e8eef7;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-ink: #0b0f17;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --sound: #34d399;
+      --sound-bg: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --defect: #f87171;
+      --defect-bg: rgba(248, 113, 113, 0.15);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.14);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 13px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #171209; border: 1.5px solid #f59e0b;
+      display: grid; place-items: center; color: #fbbf24;
+      font-family: var(--mono); font-weight: 800; font-size: 13px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 11.5px; color: var(--muted); }
+
+    nav.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    button, a.btn, label.btn {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button:hover, a.btn:hover, label.btn:hover { border-color: var(--accent); }
+    button.primary, a.btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    button.danger:hover { border-color: var(--defect); color: var(--defect); }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .container { max-width: 1460px; margin: 0 auto; padding: 18px 20px 44px; }
+
+    .hero-stats {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-card {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .stat-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .stat-val { font-family: var(--mono); font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .stat-val.sound { color: var(--sound); }
+    .stat-val.accent { color: var(--accent); }
+
+    .outcome-bar {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-2);
+      margin-top: 6px;
+    }
+    .ob-completed { background: #10b981; }
+    .ob-failed { background: #ef4444; }
+    .ob-aborted { background: #f59e0b; }
+    .ob-unknown { background: #64748b; }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filters input[type="search"], .filters select {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .filters input[type="search"] { flex: 1; min-width: 220px; }
+    .result-count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .run-list {
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .run-row {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .run-row:last-child { border-bottom: none; }
+    .run-row:hover { background: var(--surface-2); }
+    .run-row.selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .run-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .run-id { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 700; }
+    .run-title { font-size: 12.8px; font-weight: 600; line-height: 1.3; margin-bottom: 5px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pill.sound { color: var(--sound); background: var(--sound-bg); border-color: transparent; }
+    .pill.defect { color: var(--defect); background: var(--defect-bg); border-color: transparent; }
+    .pill.warn, .pill.accent { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+    .pill.blue { color: var(--blue); background: var(--blue-bg); border-color: transparent; }
+    .pill.purple { color: var(--purple); background: var(--purple-bg); border-color: transparent; }
+
+    .inspector-body { padding: 14px; }
+    .banner {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner.sound { background: var(--sound-bg); color: var(--sound); }
+    .banner.defect { background: var(--defect-bg); color: var(--defect); }
+    .banner.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .digest-box {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+
+    .compare-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .compare-box pre {
+      margin: 8px 0 0;
+      background: var(--surface);
+      padding: 9px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      overflow-x: auto;
+      max-height: 280px;
+    }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .event-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .event-card.err { border-color: var(--defect); }
+    .ev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .ev-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .ev-seq { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--accent); }
+    .ev-kind { font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .ev-ts { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .event-card pre {
+      margin: 4px 0 0;
+      font-family: var(--mono);
+      font-size: 11.8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--surface);
+      border-radius: 7px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .status-toast {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+      font-family: var(--mono);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">FT</div>
+      <div>
+        <h1>flighttape 100-Run Flight Tape Deck</h1>
+        <div class="sub">Zero-server WebAssembly verification across real public-OSS &amp; multi-harness agent runs</div>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <a class="btn" id="nav-studio" href="../playground/">Tape Studio</a>
+      <a class="btn" id="nav-handbook" href="../">Handbook</a>
+      <a class="btn" href="https://github.com/david-engelmann/flighttape" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-btn" type="button">Theme: Auto</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-stats" id="hero-stats">
+      <div class="stat-card">
+        <div class="stat-label">Corpus Runs</div>
+        <div class="stat-val accent" id="stat-total">...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Verified &amp; Clean</div>
+        <div class="stat-val sound" id="stat-clean">...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Real OSS / Multi-Harness</div>
+        <div class="stat-val" id="stat-sources">...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Events / Tokens</div>
+        <div class="stat-val" id="stat-volume">...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Paths Redacted</div>
+        <div class="stat-val accent" id="stat-redacted">...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Outcomes</div>
+        <div class="outcome-bar" id="outcome-bar"></div>
+        <div style="font-size:10.5px;color:var(--muted);font-family:var(--mono);margin-top:4px;" id="outcome-legend">...</div>
+      </div>
+    </section>
+
+    <section class="dropzone" id="dropzone">
+      <span><strong>Open any local agent run offline:</strong> drop a Claude Code, Codex, Gemini, OpenAI JSONL/JSON session or <code>.tape.json</code> here (never leaves your browser).</span>
+      <label class="btn" for="local-file-input">Choose Local File</label>
+      <input id="local-file-input" type="file" accept=".json,.jsonl,.txt" class="hidden">
+    </section>
+
+    <section class="filters">
+      <input id="search-input" type="search" placeholder="Search 100 runs by title, repo, domain, tool class, or SHA-256...">
+      <select id="filter-harness">
+        <option value="">All harnesses</option>
+        <option value="claude-code">claude-code</option>
+        <option value="codex">codex</option>
+        <option value="gemini">gemini</option>
+        <option value="openai-jsonl">openai-jsonl</option>
+      </select>
+      <select id="filter-outcome">
+        <option value="">All outcomes</option>
+        <option value="completed">completed</option>
+        <option value="failed">failed</option>
+        <option value="aborted">aborted</option>
+        <option value="unknown">unknown</option>
+      </select>
+      <select id="filter-source">
+        <option value="">All sources</option>
+        <option value="real-oss-session">Real OSS sessions</option>
+        <option value="multi-harness-benchmark">Multi-harness benchmark</option>
+      </select>
+      <select id="filter-archetype">
+        <option value="">All archetypes</option>
+      </select>
+      <span class="result-count" id="result-count">Loading...</span>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Flight Tapes</span>
+          <span class="pill blue" id="wasm-status">WASM booting...</span>
+        </div>
+        <div class="run-list" id="run-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span id="inspector-title">Select a run to inspect</span>
+          <span class="status-toast" id="status-toast"></span>
+        </div>
+        <div class="inspector-body" id="inspector-body">
+          <div style="color:var(--muted);font-size:13px;">Initializing WebAssembly engine and loading <code>corpus/manifest.json</code>...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./deck.js"></script>
+</body>
+</html>

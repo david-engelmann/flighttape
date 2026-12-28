@@ -1,0 +1,100 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "codex",
+    "session_id": "webhook-hmac-codex-072",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 1004,
+      "output_tokens": 348,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 276,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-11T03:25:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:01.000Z",
+      "role": "user",
+      "text": "Use constant-time digest compare on HMAC in webhook.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:03.000Z",
+      "role": "assistant",
+      "text": "Scanning repository references."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:04.000Z",
+      "call_id": "cdx_webhook-hmac-codex-072_1",
+      "tool": "grep_search",
+      "input": {
+        "pattern": "TODO",
+        "path": "webhook-hmac"
+      },
+      "tool_class": "search"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:05.000Z",
+      "call_id": "cdx_webhook-hmac-codex-072_1",
+      "is_error": false,
+      "content": "src/webhook.rs:42: TODO tighten check"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:07.000Z",
+      "role": "assistant",
+      "text": "Inspecting full implementation before refactoring."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:08.000Z",
+      "call_id": "cdx_webhook-hmac-codex-072_2",
+      "tool": "read_file",
+      "input": {
+        "path": "webhook.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:09.000Z",
+      "call_id": "cdx_webhook-hmac-codex-072_2",
+      "is_error": false,
+      "content": "// src/webhook.rs: 180 lines"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T03:25:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
+    }
+  ],
+  "outcome": {
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
+  }
+}

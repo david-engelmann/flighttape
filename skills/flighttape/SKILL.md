@@ -17,16 +17,17 @@ flighttape --version
 
 If missing, install from Crates.io (`cargo install flighttape --locked`), Homebrew (`packaging/homebrew/flighttape.rb`), or `install.sh`.
 
-## Convert, validate, digest, and screen a run
+## Convert, validate, digest, screen, and export HTML
 
 ```sh
-flighttape convert examples/session-a.jsonl -o run-a.tape.json
+flighttape convert --harness auto --classify-tools examples/session-a.jsonl -o run-a.tape.json
 flighttape validate run-a.tape.json
 flighttape digest run-a.tape.json
 flighttape screen run-a.tape.json
+flighttape export-html run-a.tape.json -o run-a.html
 ```
 
-`convert` reduces multi-segment POSIX paths inside text and tool inputs to their final component and records the count in `run.redacted_values`. `screen` exits `0` when zero unredacted POSIX paths remain in `message.text`, `tool_result.content`, or `tool_call.input`, or `1` with JSON-path hit locations (never raw path strings).
+Supports `auto`, `claude-code`, `codex`, `gemini`, and `openai-jsonl` session formats. `--classify-tools` adds optional canonical `tool_class` annotations (`shell`, `read_file`, `edit_file`, `search`, `web_fetch`, `agent`, `mcp:<server>.<tool>`, `other`). `convert` reduces multi-segment POSIX paths inside text and tool inputs to their final component and records the count in `run.redacted_values`. `screen` exits `0` when zero unredacted POSIX paths remain in `message.text`, `tool_result.content`, or `tool_call.input`, or `1` with JSON-path hit locations (never raw path strings).
 
 ## Compare, roll up, verify, and slice
 
@@ -41,7 +42,7 @@ Pass `--check` to `compare` in CI gates to print the full diff and exit `1` when
 
 ## MCP tools
 
-When running through `flighttape mcp`, seven tools are exposed over JSON-RPC 2.0 stdio:
+When running through `flighttape mcp`, eight tools are exposed over JSON-RPC 2.0 stdio:
 
 - `validate_tape` (`readOnlyHint: true`): validate structural, pairing, timestamp, and finite-number invariants.
 - `digest_tape` (`readOnlyHint: true`): compute or verify a Canonical Form 1 SHA-256 digest.
@@ -49,4 +50,5 @@ When running through `flighttape mcp`, seven tools are exposed over JSON-RPC 2.0
 - `screen_tape` (`readOnlyHint: true`): audit a tape for unredacted POSIX paths.
 - `compare_tapes` (`readOnlyHint: true`): compute digests, outcome changes, and measure/event deltas between two tapes.
 - `rollup_tapes` (`readOnlyHint: true`): aggregate validated `.json` tapes across a directory.
-- `convert_session` (`readOnlyHint: false`): convert Claude Code JSONL into a validated, redacted `1.0` tape.
+- `convert_session` (`readOnlyHint: false`): convert Claude Code, Codex, Gemini, or OpenAI JSONL (auto-detected or explicit `harness`) with optional `classify_tools` into a validated, redacted `1.0` tape.
+- `export_tape_html` (`readOnlyHint: false`): render a validated tape as a standalone zero-network offline HTML flight recorder viewer.

@@ -1,4 +1,4 @@
-.TH FLIGHTTAPE 1 "2026-12-09" "flighttape 1.0.0" "Retrospective Line"
+.TH FLIGHTTAPE 1 "2026-12-28" "flighttape 1.1.0" "Retrospective Line"
 .SH NAME
 flighttape \- record, validate, digest, compare, and serve canonical AI agent session tapes
 .SH SYNOPSIS
@@ -8,11 +8,11 @@ flighttape \- record, validate, digest, compare, and serve canonical AI agent se
 .RI [ arguments ... ]
 .SH DESCRIPTION
 .B flighttape
-converts raw Claude Code AI agent session logs into self-contained, path-redacted
+converts raw Claude Code, Codex CLI, Gemini CLI, or OpenAI JSONL agent session logs into self-contained, path-redacted
 .B tape_version 1.0
 JSON bundles and provides deterministic validation, Canonical Form 1
-SHA-256 digests, playback, screening, slicing, comparison, rollups, and a
-zero-dependency stdio MCP server.
+SHA-256 digests, playback, screening, slicing, comparison, rollups,
+offline HTML export, and a zero-dependency stdio MCP server.
 .SH OPTIONS
 .TP
 .BR \-h ", " \-\-help
@@ -22,11 +22,11 @@ Show help message and exit.
 Show program version number and exit.
 .SH COMMANDS
 .TP
-.BI "convert " "input.jsonl " "[\-o " "out.tape.json" "]"
-Convert a raw Claude Code JSONL log into a path-redacted 1.0 tape.
+.BI "convert " "[\-\-harness H] [\-\-classify\-tools] [\-o out.tape.json] input"
+Convert a raw Claude Code, Codex, Gemini, or OpenAI JSONL session log into a path-redacted 1.0 tape (auto-detecting harness by default).
 .TP
-.BI "convert-dir " "in_dir \-o " "out_dir"
-Convert every JSONL log in a directory into canonical flight tapes.
+.BI "convert-dir " "[\-\-harness H] [\-\-classify\-tools] in_dir \-o out_dir"
+Convert every .jsonl/.json session log in a directory into canonical flight tapes.
 .TP
 .BI "validate " "tape.json"
 Check structural, pairing, timestamp, and finite-number invariants.
@@ -57,6 +57,9 @@ Extract a contiguous event slice with provenance in run.slice_of
 .TP
 .BI "screen " "tape.json " "[\-o " "report.json" "]"
 Audit a tape for unredacted POSIX paths without echoing raw strings.
+.TP
+.BI "export-html " "tape.json " "[\-o " "viewer.html" "]"
+Export a validated tape as a standalone zero-network offline HTML flight recorder viewer.
 .TP
 .BI "completions " "bash|zsh|fish|powershell"
 Print a shell completion script to stdout.

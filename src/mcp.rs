@@ -9,8 +9,9 @@ use std::path::Path;
 
 use crate::cli::{dir_entries, path_display, paths_alias, write_file_atomically};
 use crate::compare::compare_tapes;
-use crate::convert::{convert_file, convert_lines};
+use crate::convert::{convert_bytes_with, convert_file_with, ConvertOptions, Harness};
 use crate::dumps::dumps_indent;
+use crate::export_html::render_tape_html;
 use crate::identity::{canonical_bytes, tape_digest};
 use crate::json::{parse, ParseError};
 use crate::play::render_tape;
@@ -110,6 +111,9 @@ fn tool_definitions() -> Value {
     };
     let str_prop =
         |desc: &str| -> Value { object(vec![("type", txt("string")), ("description", txt(desc))]) };
+    let bool_prop = |desc: &str| -> Value {
+        object(vec![("type", txt("boolean")), ("description", txt(desc))])
+    };
     let annotations = |read_only: bool, idempotent: bool| -> Value {
         object(vec![
             ("readOnlyHint", Value::Bool(read_only)),
@@ -232,20 +236,41 @@ fn tool_definitions() -> Value {
             ("name", txt("convert_session")),
             (
                 "description",
-                txt("Convert a Claude Code JSONL session log into a path-redacted flighttape 1.0 bundle, returning the validated tape, Canonical Form 1 digest, and optional atomic file write."),
+                txt("Convert a Claude Code, Codex, Gemini, or OpenAI JSONL session log into a path-redacted flighttape 1.0 bundle, returning the validated tape, Canonical Form 1 digest, optional canonical tool_class annotations, and optional atomic file write."),
             ),
             (
                 "inputSchema",
                 schema_obj(
                     vec![
-                        ("source_path", str_prop("Path to a Claude Code .jsonl session file")),
-                        ("jsonl", str_prop("Raw Claude Code JSONL text (alternative to source_path)")),
+                        ("source_path", str_prop("Path to a raw session file (.jsonl or .json)")),
+                        ("jsonl", str_prop("Raw session JSONL/JSON text (alternative to source_path)")),
+                        ("harness", str_prop("Optional harness format: auto, claude-code, codex, gemini, or openai-jsonl")),
+                        ("classify_tools", bool_prop("Annotate tool_call events with canonical tool_class")),
                         ("output_path", str_prop("Optional output path to write the converted tape atomically")),
                     ],
                     vec![],
                 ),
             ),
             ("annotations", annotations(false, false)),
+        ]),
+        object(vec![
+            ("name", txt("export_tape_html")),
+            (
+                "description",
+                txt("Render a validated flighttape 1.0 bundle into a standalone zero-network offline HTML flight recorder viewer (with optional atomic file write)."),
+            ),
+            (
+                "inputSchema",
+                schema_obj(
+                    vec![
+                        ("path", str_prop("Path to a tape JSON file")),
+                        ("tape_json", str_prop("Raw tape JSON string (alternative to path)")),
+                        ("output_path", str_prop("Optional output path to write the HTML viewer atomically")),
+                    ],
+                    vec![],
+                ),
+            ),
+            ("annotations", annotations(false, true)),
         ]),
     ])
 }
@@ -546,6 +571,33 @@ fn call_tool(name: &str, args: &Value) -> Result<Value, (i64, String)> {
             let source_path = optional_str(pairs, "source_path")?;
             let jsonl = optional_str(pairs, "jsonl")?;
             let output_path = optional_str(pairs, "output_path")?;
+            let harness_raw = optional_str(pairs, "harness")?;
+            let harness = match harness_raw.as_deref() {
+                None => Harness::Auto,
+                Some(raw) => match Harness::parse(raw) {
+                    Some(h) => h,
+                    None => {
+                        return Err((
+                            INVALID_PARAMS,
+                            format!("unsupported harness '{raw}' (expected auto, claude-code, codex, gemini, or openai-jsonl)"),
+                        ))
+                    }
+                },
+            };
+            let classify_tools = match pairs.iter().find(|(k, _)| k == &"classify_tools") {
+                None | Some((_, Value::Null)) => false,
+                Some((_, Value::Bool(b))) => *b,
+                Some(_) => {
+                    return Err((
+                        INVALID_PARAMS,
+                        "argument classify_tools must be a boolean".to_string(),
+                    ))
+                }
+            };
+            let opts = ConvertOptions {
+                harness,
+                classify_tools,
+            };
             let tape = match (source_path.as_deref(), jsonl.as_deref()) {
                 (Some(_), Some(_)) => {
                     return Err((
@@ -579,18 +631,14 @@ fn call_tool(name: &str, args: &Value) -> Result<Value, (i64, String)> {
                             Some(false) => {}
                         }
                     }
-                    match convert_file(src_path) {
+                    match convert_file_with(src_path, opts) {
                         Ok(t) => t,
                         Err(_) => {
                             return Ok(tool_error(&format!("cannot read the source file, {src}")))
                         }
                     }
                 }
-                (None, Some(raw)) => {
-                    let lines: Vec<Option<String>> =
-                        raw.split('\n').map(|line| Some(line.to_string())).collect();
-                    convert_lines(lines)
-                }
+                (None, Some(raw)) => convert_bytes_with(raw.as_bytes(), opts),
             };
             let defects = validate_tape(&tape);
             if !defects.is_empty() {
@@ -636,6 +684,58 @@ fn call_tool(name: &str, args: &Value) -> Result<Value, (i64, String)> {
                 ("outcome", outcome),
                 ("redacted_values", redacted),
                 ("skipped_lines", skipped),
+            ];
+            if let Some(out) = output_path {
+                fields.push(("written_to", txt(&out)));
+            }
+            Ok(tool_result(object(fields), false))
+        }
+        "export_tape_html" => {
+            let (label, tape) = match load_tape_arg(pairs, "path", "tape_json") {
+                Ok(found) => found,
+                Err(Ok(resp)) => return Ok(resp),
+                Err(Err(e)) => return Err(e),
+            };
+            let output_path = optional_str(pairs, "output_path")?;
+            let defects = validate_tape(&tape);
+            if !defects.is_empty() {
+                return Ok(tool_error(&format!(
+                    "{label} is not a valid tape: {}",
+                    defects.join("; ")
+                )));
+            }
+            let html = match render_tape_html(&tape) {
+                Ok(h) => h,
+                Err(err) => {
+                    return Ok(tool_error(&format!(
+                        "the tape cannot be digested, {}",
+                        err.0
+                    )))
+                }
+            };
+            if let Some(ref out) = output_path {
+                if let Some(src) = optional_str(pairs, "path")? {
+                    match paths_alias(Path::new(out), Path::new(&src)) {
+                        None => {
+                            return Ok(tool_error(&format!(
+                                "the output path cannot be resolved, {out}"
+                            )))
+                        }
+                        Some(true) => {
+                            return Ok(tool_error(
+                                "export-html output never overwrites the source tape",
+                            ))
+                        }
+                        Some(false) => {}
+                    }
+                }
+                if write_file_atomically(Path::new(out), &html).is_err() {
+                    return Ok(tool_error(&format!("cannot write the HTML file, {out}")));
+                }
+            }
+            let mut fields = vec![
+                ("html", txt(&html)),
+                ("bytes", Value::Int(html.len().to_string())),
             ];
             if let Some(out) = output_path {
                 fields.push(("written_to", txt(&out)));

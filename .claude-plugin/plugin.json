@@ -1,6 +1,6 @@
 {
   "name": "flighttape",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Canonical JSON flight tapes for finished AI agent runs: convert Claude Code sessions with automatic POSIX path redaction, validate invariants, compute Canonical Form 1 SHA-256 digests, compare runs, slice with provenance, and screen for path leaks.",
   "author": {
     "name": "david-engelmann",

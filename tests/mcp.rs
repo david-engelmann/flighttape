@@ -105,7 +105,7 @@ fn mcp_stdio_round_trip_all_seven_tools_and_guards() {
         .unwrap()
         .as_array()
         .unwrap();
-    assert_eq!(tools.len(), 7);
+    assert_eq!(tools.len(), 8);
     for tool in tools {
         let name = tool.get("name").unwrap();
         let ro = tool
@@ -113,7 +113,9 @@ fn mcp_stdio_round_trip_all_seven_tools_and_guards() {
             .unwrap()
             .get("readOnlyHint")
             .unwrap();
-        if name == &Value::Str(Text::from_str("convert_session")) {
+        if name == &Value::Str(Text::from_str("convert_session"))
+            || name == &Value::Str(Text::from_str("export_tape_html"))
+        {
             assert_eq!(ro, &Value::Bool(false));
         } else {
             assert_eq!(ro, &Value::Bool(true));

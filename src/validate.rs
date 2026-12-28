@@ -387,6 +387,15 @@ fn validate_structure(tape: &Value) -> Vec<String> {
             if !tool_ok {
                 defects.push(format!("{}.tool must be a non-empty string", where_));
             }
+            if let Some(tool_class) = event.get("tool_class") {
+                let class_ok = matches!(
+                    tool_class,
+                    Value::Str(text) if !text.units().is_empty()
+                );
+                if !class_ok {
+                    defects.push(format!("{}.tool_class must be a non-empty string", where_));
+                }
+            }
         }
         if kind_name.as_deref() == Some("tool_result") {
             let answers = match call_text {

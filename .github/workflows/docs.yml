@@ -51,9 +51,17 @@ jobs:
           cp docs/media/social-card.png book/book/social-card.png
 
           wasm-pack build playground --target web --out-dir web/pkg --release
-          mkdir -p book/book/playground
+          mkdir -p book/book/playground book/book/deck book/book/corpus/tapes
           cp -r playground/web/* book/book/playground/
           rm -f book/book/playground/pkg/.gitignore
+
+          cp playground/web/deck.html book/book/deck/index.html
+          cp playground/web/deck.js book/book/deck/deck.js
+          cp -r playground/web/pkg book/book/deck/pkg
+          rm -f book/book/deck/pkg/.gitignore
+
+          cp corpus/manifest.json corpus/rollup.json book/book/corpus/
+          cp corpus/tapes/*.tape.json book/book/corpus/tapes/
 
           cargo doc --no-deps --locked
           mkdir -p book/book/api

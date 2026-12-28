@@ -1,0 +1,5 @@
+{"session_id":"openai-synth-001","role":"system","timestamp":"2026-02-01T12:00:00.000Z","content":"You are a coding assistant."}
+{"session_id":"openai-synth-001","role":"user","timestamp":"2026-02-01T12:00:01.000Z","content":"Run tests for /Users/bob/work/app."}
+{"session_id":"openai-synth-001","role":"assistant","timestamp":"2026-02-01T12:00:03.000Z","content":"Executing test suite.","usage":{"prompt_tokens":180,"completion_tokens":30},"tool_calls":[{"id":"oai_1","type":"function","function":{"name":"shell","arguments":"{\"cmd\":\"cargo test\"}"}}]}
+{"session_id":"openai-synth-001","role":"tool","timestamp":"2026-02-01T12:00:06.000Z","tool_call_id":"oai_1","content":"test result: ok. 2 passed","is_error":false}
+{"session_id":"openai-synth-001","role":"assistant","timestamp":"2026-02-01T12:00:09.000Z","content":"Done, 2 tests passed.","usage":{"prompt_tokens":200,"completion_tokens":15}}
