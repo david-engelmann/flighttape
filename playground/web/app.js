@@ -109,8 +109,8 @@ const RUN_B_JSONL = [
 ].join("\n") + "\n";
 
 function buildPresets() {
-  const convA = JSON.parse(convert_jsonl_json(JSONL_REDACT_SAMPLE));
-  const convB = JSON.parse(convert_jsonl_json(RUN_B_JSONL));
+  const convA = JSON.parse(convert_session_json(JSONL_REDACT_SAMPLE, "auto", true));
+  const convB = JSON.parse(convert_session_json(RUN_B_JSONL, "auto", true));
 
   const leakTape = JSON.parse(convA.tape_json);
   leakTape.events[0].text = "Check /etc/passwd and /home/ops/.ssh/id_rsa before deploy.";
@@ -362,6 +362,10 @@ function loadPreset(id) {
   tapeEditor.value = p.tapeJson;
   tapeBEditor.value = p.tapeBJson;
   expectedDigestEl.value = p.expectedDigest;
+  const harnessSel = document.getElementById("harness-select");
+  if (harnessSel) harnessSel.value = "auto";
+  const classifyToggle = document.getElementById("classify-tools-toggle");
+  if (classifyToggle) classifyToggle.checked = true;
   actionFeedback.textContent = "";
 
   for (const btn of document.querySelectorAll(".preset-btn")) {

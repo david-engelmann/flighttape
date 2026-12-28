@@ -307,7 +307,7 @@ function renderInspector() {
       contentHtml = `
         <div class="compare-box">
           <strong>Side-by-side WASM diff:</strong> <code>${escapeHtml(selectedEntry.id)}</code> vs <code>${escapeHtml(compareReport.other.id)}</code> (${escapeHtml(compareReport.other.harness)})
-          <pre>${escapeHtml(JSON.stringify(compareReport.res.report, null, 2))}</pre>
+          <pre>${escapeHtml(JSON.stringify(compareReport.res.document, null, 2))}</pre>
         </div>
       `;
     } else {

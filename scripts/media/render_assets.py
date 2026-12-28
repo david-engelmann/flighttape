@@ -74,12 +74,12 @@ THEMES = {
 FONT_SANS = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
 
-BENCH_HOST = "Hosted ubuntu-latest (AMD EPYC 9V74, 4 CPUs, --release)"
-BENCH_BINARY_SIZE = "919.5 KiB"
+BENCH_HOST = "Hosted ubuntu-latest (AMD EPYC 7763, 4 CPUs, --release)"
+BENCH_BINARY_SIZE = "1,009.9 KiB"
 BENCH_ROWS = [
-    ("201 events", "45.5 KiB", 3.50, 1.83, 2.10, "109,836 events/s"),
-    ("1,001 events", "226.8 KiB", 11.99, 5.27, 6.30, "189,943 events/s"),
-    ("2,001 events", "454.3 KiB", 23.59, 9.81, 11.64, "203,976 events/s"),
+    ("201 events", "45.5 KiB", 4.12, 2.22, 2.60, "90,541 events/s"),
+    ("1,001 events", "226.8 KiB", 14.66, 6.42, 7.82, "155,919 events/s"),
+    ("2,001 events", "454.3 KiB", 28.74, 11.77, 15.18, "170,008 events/s"),
 ]
 
 
@@ -143,7 +143,7 @@ def render_lockup_svg(mode: str) -> str:
   <text x="142" y="114" font-family='{FONT_SANS}' font-size="17" font-weight="500" fill="{p['muted']}">Canonical JSON flight tapes for finished AI agent runs.</text>
 
   <rect x="634" y="42" width="292" height="32" rx="10" fill="{p['green_bg']}" stroke="{p['green_ink']}" stroke-width="1"/>
-  <text x="780" y="62" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['green_ink']}">203,976 events/s validate | SHA-256</text>
+  <text x="780" y="62" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['green_ink']}">170,008 events/s validate | SHA-256</text>
   <rect x="634" y="88" width="292" height="32" rx="10" fill="{p['amber_bg']}" stroke="{p['accent']}" stroke-width="1"/>
   <text x="780" y="108" text-anchor="middle" font-family='{FONT_MONO}' font-size="12.5" font-weight="700" fill="{p['amber_ink']}">Single-dep Rust (sha2) | Zero server</text>
 </svg>
