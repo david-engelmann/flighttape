@@ -137,11 +137,9 @@ jobs:
           - os: ubuntu-latest
             target: aarch64-unknown-linux-gnu
             use_cross: true
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            use_cross: false
-          - os: macos-latest
-            target: aarch64-apple-darwin
+          - os: macos-15
+            target: apple-darwin
+            targets: aarch64-apple-darwin,x86_64-apple-darwin
             use_cross: false
           - os: windows-latest
             target: x86_64-pc-windows-msvc
@@ -166,7 +164,7 @@ jobs:
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.targets || matrix.target }}
       - name: Install Linux aarch64 cross-linker
         if: matrix.use_cross
         shell: bash
@@ -176,26 +174,34 @@ jobs:
       - name: Build release binary
         shell: bash
         env:
-          TARGET: ${{ matrix.target }}
+          TARGETS: ${{ matrix.targets || matrix.target }}
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
         run: |
           set -euo pipefail
-          cargo build --release --locked --target "$TARGET"
+          IFS=',' read -ra target_list <<< "$TARGETS"
+          for t in "${target_list[@]}"; do
+            cargo build --release --locked --target "$t"
+          done
       - name: Package Unix archive
         if: runner.os != 'Windows'
         shell: bash
         env:
-          TARGET: ${{ matrix.target }}
+          TARGETS: ${{ matrix.targets || matrix.target }}
         run: |
           set -euo pipefail
-          stage="flighttape-${TARGET}"
-          mkdir -p "$stage" dist
-          cp "target/${TARGET}/release/flighttape" "$stage/flighttape"
-          chmod 0755 "$stage/flighttape"
-          cp LICENSE README.md "$stage/"
-          cp -r completions "$stage/completions"
-          cp -r man "$stage/man"
-          tar -C "$stage" -czf "dist/${stage}.tar.gz" flighttape LICENSE README.md completions man
+          mkdir -p dist
+          IFS=',' read -ra target_list <<< "$TARGETS"
+          for t in "${target_list[@]}"; do
+            stage="flighttape-${t}"
+            rm -rf "$stage"
+            mkdir -p "$stage"
+            cp "target/${t}/release/flighttape" "$stage/flighttape"
+            chmod 0755 "$stage/flighttape"
+            cp LICENSE README.md "$stage/"
+            cp -r completions "$stage/completions"
+            cp -r man "$stage/man"
+            tar -C "$stage" -czf "dist/${stage}.tar.gz" flighttape LICENSE README.md completions man
+          done
       - name: Package Windows archive
         if: runner.os == 'Windows'
         shell: pwsh

@@ -1,6 +1,8 @@
 name: ci
 on:
   push:
+    branches:
+      - main
   pull_request:
   merge_group:
 permissions:
@@ -14,7 +16,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          - macos-15
           - windows-latest
     steps:
       - name: Configure git line endings

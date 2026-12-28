@@ -189,13 +189,13 @@ flighttape mcp-config gemini
   <img alt="flighttape hosted benchmark profile" src="docs/media/benchmark-chart.svg" width="100%">
 </picture>
 
-Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 9V74`, `919.5 KiB` stripped thin-LTO binary), reproducible via `python3 scripts/bench.py`. Full methodology in [docs/PERFORMANCE.md](docs/PERFORMANCE.md):
+Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 7763`, `1,009.9 KiB` stripped thin-LTO binary), reproducible via `python3 scripts/bench.py`. Full methodology in [docs/PERFORMANCE.md](docs/PERFORMANCE.md):
 
 | Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| `201` | `45.5 KiB` | `3.50 ms` | `1.83 ms` | `2.10 ms` | `109,836 events/s` |
-| `1,001` | `226.8 KiB` | `11.99 ms` | `5.27 ms` | `6.30 ms` | `189,943 events/s` |
-| `2,001` | `454.3 KiB` | `23.59 ms` | `9.81 ms` | `11.64 ms` | `203,976 events/s` |
+| `201` | `45.5 KiB` | `4.12 ms` | `2.22 ms` | `2.60 ms` | `90,541 events/s` |
+| `1,001` | `226.8 KiB` | `14.66 ms` | `6.42 ms` | `7.82 ms` | `155,919 events/s` |
+| `2,001` | `454.3 KiB` | `28.74 ms` | `11.77 ms` | `15.18 ms` | `170,008 events/s` |
 
 ## Where `flighttape` fits in the Retrospective Line
 
