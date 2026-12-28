@@ -1,0 +1,1863 @@
+{
+  "directory": "corpus/tapes",
+  "tapes": [
+    {
+      "file": "run-001.tape.json",
+      "digest": "cdb8e94038d4b360ab058e74b1d5b02d5abc62b5aa5d452aa593ceb8a7117a14",
+      "outcome": {
+        "status": "unknown",
+        "basis": "unresolved-ending"
+      },
+      "duration_seconds": 109.215,
+      "events": 44,
+      "totals": {
+        "input_tokens": 138,
+        "output_tokens": 131201,
+        "cache_creation_input_tokens": 404345,
+        "cache_read_input_tokens": 10666301,
+        "tool_calls": 22,
+        "messages": 1
+      }
+    },
+    {
+      "file": "run-002.tape.json",
+      "digest": "7f3799d8ad02a3de6412a15babc3a709106487d07d5beb63bba58da4d22dcda5",
+      "outcome": {
+        "status": "unknown",
+        "basis": "unresolved-ending"
+      },
+      "duration_seconds": 208.566,
+      "events": 44,
+      "totals": {
+        "input_tokens": 6043420,
+        "output_tokens": 23142,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5849044,
+        "tool_calls": 20,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-003.tape.json",
+      "digest": "58b3c55fbf0c09e419752e3bbfdf6582d86a0b15879cc405b854dad06dbdc720",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 331.074,
+      "events": 44,
+      "totals": {
+        "input_tokens": 7565508,
+        "output_tokens": 38792,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7384216,
+        "tool_calls": 18,
+        "messages": 9
+      }
+    },
+    {
+      "file": "run-004.tape.json",
+      "digest": "12b9f3ae742aa9a223367153b799328ae5e0fe5ffdc216ddbffaadc9d0eb44f8",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 640.499,
+      "events": 11,
+      "totals": {
+        "input_tokens": 899652,
+        "output_tokens": 2816,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 784960,
+        "tool_calls": 0,
+        "messages": 11
+      }
+    },
+    {
+      "file": "run-005.tape.json",
+      "digest": "42e5071a2454de728b270f2b12ce18e710cc3916be6bbbdcf8d46b332b77c07c",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 828,
+        "output_tokens": 206,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 159,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-006.tape.json",
+      "digest": "b2e2855e91500dcf20f612ee645a6f975aa8fb498d491f370f76dd8b1e2cc243",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 702,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 318,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-007.tape.json",
+      "digest": "bab3f567cfcd961cf62487eaae88b020af217e89276d7c931d50c7b6b3e8c102",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1124,
+        "output_tokens": 339,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 477,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-008.tape.json",
+      "digest": "e173f4089108e3e508bc4eacb04a6e44b3f0a912759d644611675c137b135c97",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1262,
+        "output_tokens": 406,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 636,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-009.tape.json",
+      "digest": "5a210dae8a49222dfbd7d01393bf8d233b9c45dc4cc4ce8cc84633f564961115",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1035,
+        "output_tokens": 405,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 75,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-010.tape.json",
+      "digest": "135478fa1f3eb26cca2e440416d8b6c862c4c69296c977611da60f38f6cde53a",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1553,
+        "output_tokens": 539,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-011.tape.json",
+      "digest": "6920e0bd72233f19e6c7b85913035bd1b67bc94f7a9e768fe90b861e4e53a4bd",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1706,
+        "output_tokens": 605,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 393,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-012.tape.json",
+      "digest": "fa8abe7c18e227daf15aa6f23cd679ec7b233a33a6aedc237ef2d312594e0e0c",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1849,
+        "output_tokens": 672,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-013.tape.json",
+      "digest": "55527f499671b0581d4f24b190d1dcf317a5182c241d9be27b49299c17848d67",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2012,
+        "output_tokens": 178,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 711,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-014.tape.json",
+      "digest": "57044293a3040002f5113036f3e83e0340319358a92e2ea41287dec36f1d77df",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1590,
+        "output_tokens": 210,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 150,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-015.tape.json",
+      "digest": "07e7691a0b221861a4908496c5f58035b0e9fc09d99349c178e84a16d31fc50f",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1701,
+        "output_tokens": 267,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 309,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-016.tape.json",
+      "digest": "e6136b42d6d723e42aceca99cba668b2657b7e06df37bf8a3c7a56262239184a",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 368,
+        "output_tokens": 216,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-017.tape.json",
+      "digest": "20c15535efe9e0c7aba514f984add48cbaa57f164239115da5c2c51fd84168e7",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 703,
+        "output_tokens": 317,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 418,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-018.tape.json",
+      "digest": "3c67206de199ab9e87173aea62e86d18a254f5d75107f5c0df541f89363ad4d2",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 774,
+        "output_tokens": 438,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 66,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-019.tape.json",
+      "digest": "8eee3293e7d61ac24911e309d20386fcc2313f54074e8c8013bad8a0f599b7c4",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1210,
+        "output_tokens": 577,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 225,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-020.tape.json",
+      "digest": "82a87e4e93542c7028d68686ad03a47ab33a1ef70d293daf17728c79340ec5f5",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1353,
+        "output_tokens": 644,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-021.tape.json",
+      "digest": "10b449a3707afb534df21e8fd9018464b1edbd7e6e07426a5aceadc3ca6913ca",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1516,
+        "output_tokens": 150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 543,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-022.tape.json",
+      "digest": "c23bd1a939005b7443580bd43bbdd8c90b7e808a5fe223a9b127df8992a3bcaf",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1218,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 702,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-023.tape.json",
+      "digest": "e19c11d5658df55a9ceeddd711d46bf597382661c7c9a5793c80785298784544",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1802,
+        "output_tokens": 283,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 141,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-024.tape.json",
+      "digest": "2a6859f08c74877036bf120727f2bb1bc2940544279a29650fe0fc9c141e9184",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1440,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-025.tape.json",
+      "digest": "891e7dedb9290b2680c0aea4bd6497146e77dcb0b1f574b91c4aff839ce7b889",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1034,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 306,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-026.tape.json",
+      "digest": "5a0411816877c447697579fd02ef6d54846a4899d861c6e4c582aa8d3f47e4e5",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1108,
+        "output_tokens": 276,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 412,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-027.tape.json",
+      "digest": "c2452e828c970da644cf768f783fcd6e037ca94b9cdef5e2fa68e368acfd7c25",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 714,
+        "output_tokens": 549,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 57,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-028.tape.json",
+      "digest": "8c1fe53181cdf577796c917c3827d999b71ac7180b8c0daa23e51ee53f7c66f3",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 857,
+        "output_tokens": 616,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-029.tape.json",
+      "digest": "42c26d4eed0f24155915e64b7123a3187dae8a7b2095aab665a2742a3491fad6",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1020,
+        "output_tokens": 682,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 375,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-030.tape.json",
+      "digest": "d83c62764f2aebcc2081aa3d781103e4b0e23ba3bb91b53fffb039c6ab80a09f",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 846,
+        "output_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 534,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-031.tape.json",
+      "digest": "842e8d2865950b83cec0f14ffc4c1d1be42c996f5f8b9a1e7d6c1d83b788c175",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1306,
+        "output_tokens": 255,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 693,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-032.tape.json",
+      "digest": "c384b491a75cb8f0143d2ee6868607a2a2137ec3a6c10be2c58d4817a66e409f",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1449,
+        "output_tokens": 322,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-033.tape.json",
+      "digest": "3ae87748a4f98aca94761dadbc6344247a9ff17ee10313dcedad7052526a6a75",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1179,
+        "output_tokens": 333,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 291,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-034.tape.json",
+      "digest": "a2d6a5377ed2d100ccc2f49eb975a14c20b6fb4f7302402d118a1e09fe1d6265",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 860,
+        "output_tokens": 260,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 300,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-035.tape.json",
+      "digest": "620b4a748a7f931a636b571fa4439bd378c15d2c43cb06d06ffd192185fb25a1",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1431,
+        "output_tokens": 372,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 406,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-036.tape.json",
+      "digest": "cc4872ba3ae62e4145d7342ba8065774c269a584bc05ebd60a698cad8d0ba090",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2041,
+        "output_tokens": 588,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-037.tape.json",
+      "digest": "f6a73841b4fca94e3fdfdf72d2ed5d6744c514011516852184cdea4e0fa230b9",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2204,
+        "output_tokens": 654,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 207,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-038.tape.json",
+      "digest": "e2f82ffb9805e7e6a24fae22ae7193357ca6260d60c1083d078f7f614a2b0c7a",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1734,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 366,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-039.tape.json",
+      "digest": "ae1c432fa370786bb36fa73545507a78a4707e0969c2dc2ee9a2e8a516564139",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 810,
+        "output_tokens": 227,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 525,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-040.tape.json",
+      "digest": "3a1a8b937788fde3684bfe726ce8c2fbc039023361ea4bc0638ff332882bc41c",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 953,
+        "output_tokens": 294,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-041.tape.json",
+      "digest": "b3c3e3ef74b9b97a2273ca33878f6b2a716ed33eee9422c2acb4f9cc97518438",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1116,
+        "output_tokens": 360,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 123,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-042.tape.json",
+      "digest": "a066dc41c9bf012c431dd8a4ccb1ef45aa7439f2f0993c8ee02d9666713aff64",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 918,
+        "output_tokens": 366,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 282,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-043.tape.json",
+      "digest": "8a3ca6ec23f1b6012e003c2a80c68f41b2ccee18d015beeaee07e6771ff2a785",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 686,
+        "output_tokens": 282,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 294,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-044.tape.json",
+      "digest": "0836237a4ef096f524f5f9ee77e4e321bffb87bb56c0498e3ac204ed58370dfb",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1165,
+        "output_tokens": 400,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-045.tape.json",
+      "digest": "00177f1dae5209bdcdd1815a8cf5b2ad1dc07f06a4728faab2a0ddebbff7ba68",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1708,
+        "output_tokens": 626,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 39,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-046.tape.json",
+      "digest": "49c53934aa065239724f8bfc6276842340effd6eae5804cdd2447a40860457d3",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1362,
+        "output_tokens": 594,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 198,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-047.tape.json",
+      "digest": "521d0b238889ae2e7c303adac48f7f937a6e5be707834c08a2f0ce6c754f4428",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1994,
+        "output_tokens": 199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 357,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-048.tape.json",
+      "digest": "447730943206cb584cc80b8a11b8871abd9ba339d29031b7deec934e1cb80968",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2137,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-049.tape.json",
+      "digest": "5d6ce17dd9f248039cfde54cb2704899bbbd53aef0fa04023ebee029593fa0fa",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2300,
+        "output_tokens": 332,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 675,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-050.tape.json",
+      "digest": "5e8c5456be8f426eaec49bc0d6bae14bf6ddd629edf5ac992fa6d1e9539fe62a",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 546,
+        "output_tokens": 342,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 114,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-051.tape.json",
+      "digest": "b9c4bc39c903e38c80ba3328bdb21d4fd92e34c49f2329fb0be9b48c4dec6051",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 657,
+        "output_tokens": 399,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 273,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-052.tape.json",
+      "digest": "f0548ebea9c6fcde5c34067e621dcbf2fb243a042b55ebbe2401866a6094c86e",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 512,
+        "output_tokens": 304,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-053.tape.json",
+      "digest": "4b168bad6fb57d029d60056c279560f005293eaf5a203ef25348d686958c9bd8",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 919,
+        "output_tokens": 427,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 394,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-054.tape.json",
+      "digest": "339fb168dd1719025b5000fb76667cbe01d558e1573af13ecefd6a3e19ac7256",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 990,
+        "output_tokens": 570,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 30,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-055.tape.json",
+      "digest": "72450294d1395dec6cd2be2ae2341260028b2d6e180cb98cd2c0575260e52b30",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1498,
+        "output_tokens": 171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 189,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-056.tape.json",
+      "digest": "678982adbfcecaa9b9537e1e4caf6bba73f9146c6a82a18df00bc0658a44e708",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1641,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-057.tape.json",
+      "digest": "c559abb3ecd807ef96c09ec76a42ffbce597eb41ef6da4ff0b473c8f358ac169",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1804,
+        "output_tokens": 304,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 507,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-058.tape.json",
+      "digest": "d835e46b2948e1527937c3a056e221550a55e69917030ed8a08c73a60b05c8e0",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1434,
+        "output_tokens": 318,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 666,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-059.tape.json",
+      "digest": "7bec1db3c8d94e911b71bfa5322fc2e998141969efb1e4b1983157be2775f95b",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2090,
+        "output_tokens": 437,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 105,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-060.tape.json",
+      "digest": "fd7f6cfc9bafa62b237f14ad4b0f7e4367937d3eb247318890c4c4f5fcf10669",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1656,
+        "output_tokens": 432,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-061.tape.json",
+      "digest": "493dc90ff5f22de13aca47bd4578893e7026917c7310d27ac5ebd7ab40caf1aa",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 338,
+        "output_tokens": 326,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 282,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-062.tape.json",
+      "digest": "1a671ae5867d8dbf4d189161fefe4df1530472bf95f26d38a09b18194ede4f07",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 412,
+        "output_tokens": 364,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 388,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-063.tape.json",
+      "digest": "6bca8af2e039b1ed3034a3cf41e91a1b6aa9050c9f86ce6e4910f7a2c554f684",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1002,
+        "output_tokens": 143,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-064.tape.json",
+      "digest": "3f451c364f539cda00f10f62147894ad0075783e8e48c7a5c37afdd9fb090737",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1145,
+        "output_tokens": 210,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-065.tape.json",
+      "digest": "da8ac58c234994b95e22bea62b6c95ccb0b8dc5d8bc6933fdf0edd5dfec8deaa",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1308,
+        "output_tokens": 276,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 339,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-066.tape.json",
+      "digest": "aeddff4e645ba6d5e255077f353ef40ce6c34e8304b8ac64bce8226ca2ef0b62",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1062,
+        "output_tokens": 294,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 498,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-067.tape.json",
+      "digest": "5a056aaea6e1f0f32977f546dce64447bbd8f4eb09c02e82e81030e7700a1fa7",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1594,
+        "output_tokens": 409,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 657,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-068.tape.json",
+      "digest": "fdf2c674e94a9a1ff0ba4ed47dcf505e4970a408a1c8de571661ebeba8ce9138",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1737,
+        "output_tokens": 476,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-069.tape.json",
+      "digest": "24452d39e5f0bfef0051d4303b73545f59c84c70ecafa3806e8d22e066223f1a",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1395,
+        "output_tokens": 465,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 255,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-070.tape.json",
+      "digest": "e4baf296b0980ffc9988e77056e832fb137f9535889218982c7e9277b3e4931c",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1004,
+        "output_tokens": 348,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 276,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-071.tape.json",
+      "digest": "8f647c3691a8d1e13ecb8f77a925062c532a67d783320455cb8f2b7378c78b0e",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1647,
+        "output_tokens": 482,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 382,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-072.tape.json",
+      "digest": "a94b980fa2cce681ad0531b302e0be36b8362a6ed19564b6124bd67023823a0b",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2329,
+        "output_tokens": 182,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-073.tape.json",
+      "digest": "f8a123726be00f8d414d23c0fa027a3265029488cfadc7fd201e247d5f436b60",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 812,
+        "output_tokens": 248,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 171,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-074.tape.json",
+      "digest": "d1fe2e1ae64992ae9c5cb2dce7e1486c35e77a5d5d768674130d115da059a5a7",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 690,
+        "output_tokens": 270,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 330,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-075.tape.json",
+      "digest": "6db768f8f83e4bed971c1dc0de6a43bd4fe62894fadad185b7c0e19a9e521135",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1098,
+        "output_tokens": 381,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 489,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-076.tape.json",
+      "digest": "61f44b3cc712fc0629a13f64b9e6d56bdc0a038f8171c862e1e42a6ff0e4d51e",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1241,
+        "output_tokens": 448,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-077.tape.json",
+      "digest": "af5e8c85c5f48e1ae2101a320151f1528804643c9ca93d6539cb44e0d9c80ed0",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1404,
+        "output_tokens": 514,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 87,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-078.tape.json",
+      "digest": "48442b8086fe298b99ffa7df0d20f3a2d5962dbadc01aeb7275ce4df75fa382f",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 1134,
+        "output_tokens": 498,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 246,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-079.tape.json",
+      "digest": "7ca661ee8d1aac379cf3cd460b6ea57f25b55c7cf40f29451a01184821d70cde",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 830,
+        "output_tokens": 370,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 270,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-080.tape.json",
+      "digest": "af1d49b4e7d1a206040976bac2d367402a12837c3f73e060598f0d841f700ea6",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1381,
+        "output_tokens": 110,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-081.tape.json",
+      "digest": "32566e13535fcf59b3b549b5ffc6950376412b49c8b5fbd152c824ad0ed187e1",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1996,
+        "output_tokens": 220,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-082.tape.json",
+      "digest": "2b6614a2dcdf4220b2d7ef808c4d16c4e1d121e320110d10f4ca05238be09dcc",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1578,
+        "output_tokens": 246,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 162,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-083.tape.json",
+      "digest": "d8ae04604678f4fa371c1d0dfc82a72cca3122e499a26e87be804bf175a796ab",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2282,
+        "output_tokens": 353,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 321,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-084.tape.json",
+      "digest": "ff693a56ef16d667ed79367dce3116cce6f930d98a93613dfc39de2051db1a6a",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 745,
+        "output_tokens": 420,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-085.tape.json",
+      "digest": "b578d671999817cfc8cb3448b665e3f42f3fbcf54872adb0ed4c62910a5afd04",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 908,
+        "output_tokens": 486,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 639,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-086.tape.json",
+      "digest": "0816063ed05b39150d5994643b60cb910fdcb790f3cd98f0100e81abddb0d6f3",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 762,
+        "output_tokens": 474,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 78,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-087.tape.json",
+      "digest": "6b67ab1c0871f5eb49ca8d01bc8e603d307f8492fda1099380b30e238368b0ea",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 873,
+        "output_tokens": 531,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 237,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-088.tape.json",
+      "digest": "2481caa861007c456b062d77c97c112b466da3ff1d7914ce46ca60f77fafcc56",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 656,
+        "output_tokens": 392,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-089.tape.json",
+      "digest": "ffd03272faf9a1499d7efb15e807f1a9873115043d5b0acd511e99d6a1905dc5",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 1135,
+        "output_tokens": 137,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 370,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-090.tape.json",
+      "digest": "42a1b8811a5c901dfe9f94b4483c4beab17b9af42f77bdc551b4c2de47078f01",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1206,
+        "output_tokens": 222,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 714,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-091.tape.json",
+      "digest": "c9de664928d2c0239f715467926cd765b931e206ffe66c69a3b8a34db97c52bd",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1786,
+        "output_tokens": 325,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 153,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-092.tape.json",
+      "digest": "573e75159ec545913003184cac509e7b54e495a582aa9ec6537d700e8b9e4b43",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1929,
+        "output_tokens": 392,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-093.tape.json",
+      "digest": "a20b64f1d3a6df0ebbe0bdf99d1ae772b9fb53d3d2924a12afd9deb14de85a12",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 2092,
+        "output_tokens": 458,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 471,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-094.tape.json",
+      "digest": "e9074270097bc8317608b9598eec36accd2185f5efee87fabe5020956483077a",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1650,
+        "output_tokens": 450,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 630,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-095.tape.json",
+      "digest": "2fce88050b5b6d8d36ff4290032d0c8febd0306b77caa42fbd891829093558b8",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 698,
+        "output_tokens": 591,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 69,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-096.tape.json",
+      "digest": "e44122e934a446e134ddd54b6b91b744e835443877eb119b1982416b3e33c815",
+      "outcome": {
+        "status": "failed",
+        "basis": "final-error-result"
+      },
+      "duration_seconds": 12.0,
+      "events": 10,
+      "totals": {
+        "input_tokens": 612,
+        "output_tokens": 564,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-097.tape.json",
+      "digest": "0b0678ed0b0847ce6adeef5d8dea456e25a1de74ce2b20cd412fbf4de46924fd",
+      "outcome": {
+        "status": "aborted",
+        "basis": "user-interrupt-marker"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 482,
+        "output_tokens": 94,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 258,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-098.tape.json",
+      "digest": "e00d11578f4d14baf66df8cdc3770592db5e0fe30a5e481f5400e7f2947fe435",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 10.0,
+      "events": 8,
+      "totals": {
+        "input_tokens": 556,
+        "output_tokens": 132,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 364,
+        "tool_calls": 2,
+        "messages": 4
+      }
+    },
+    {
+      "file": "run-099.tape.json",
+      "digest": "b88bbcac31c70a347defe1b43123f2bbe5d8ad2b0c5a9b45a4b61d7fd3413f5f",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1290,
+        "output_tokens": 297,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 705,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    },
+    {
+      "file": "run-100.tape.json",
+      "digest": "105e99066d212421ad487210169ce1f58c659c55d13f961f2c17c13834845f3e",
+      "outcome": {
+        "status": "completed",
+        "basis": "final-assistant-message"
+      },
+      "duration_seconds": 14.0,
+      "events": 11,
+      "totals": {
+        "input_tokens": 1433,
+        "output_tokens": 364,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "tool_calls": 3,
+        "messages": 5
+      }
+    }
+  ],
+  "excluded": [],
+  "counts": {
+    "tapes": 100,
+    "excluded": 0,
+    "events": 1129
+  },
+  "outcomes": {
+    "aborted": 10,
+    "completed": 78,
+    "failed": 10,
+    "unknown": 2
+  },
+  "totals": {
+    "cache_creation_input_tokens": 404345,
+    "cache_read_input_tokens": 24708427,
+    "input_tokens": 14629375,
+    "messages": 475,
+    "output_tokens": 230418,
+    "tool_calls": 328
+  },
+  "redacted_values": {
+    "total": 560,
+    "non_numeric": 0
+  },
+  "skipped_lines": {
+    "ai-title": 22,
+    "api-request": 38,
+    "api-request-blob": 15,
+    "api-request-route": 25,
+    "api-request-shape": 1,
+    "atis-latch": 24,
+    "attachment": 31,
+    "block:reasoning": 65,
+    "block:thinking": 22,
+    "contentless:assistant": 22,
+    "cost-state": 1,
+    "event_msg:item_completed": 93,
+    "event_msg:raw_response_completed": 13,
+    "event_msg:task_complete": 15,
+    "event_msg:task_started": 15,
+    "event_msg:thread_settings_applied": 15,
+    "file-history-delta": 3,
+    "file-history-snapshot": 3,
+    "last-prompt": 24,
+    "queue-operation": 8,
+    "response_item:additional_tools": 3,
+    "role:developer": 30,
+    "role:system": 24,
+    "session-owner": 24,
+    "tools-used": 3,
+    "turn_context": 15,
+    "world_state": 25
+  },
+  "duration_seconds": {
+    "total": 2533.3540000000003,
+    "known": 100,
+    "unknown": 0
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "codex",
+    "session_id": "mcp-line-codex-014",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 2,
+    "totals": {
+      "input_tokens": 1590,
+      "output_tokens": 210,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 150,
+      "tool_calls": 3,
+      "messages": 5
+    },
+    "started_at": "2026-02-10T11:33:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:01.000Z",
+      "role": "user",
+      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:03.000Z",
+      "role": "assistant",
+      "text": "Reproducing the failure first."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:04.000Z",
+      "call_id": "cdx_mcp-line-codex-014_1",
+      "tool": "exec_command",
+      "input": {
+        "cmd": "cargo test mcp"
+      },
+      "tool_class": "shell"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:05.000Z",
+      "call_id": "cdx_mcp-line-codex-014_1",
+      "is_error": true,
+      "content": "running 9 tests\ntest mcp_line::edge_case ... FAILED\nassertion `left == right` failed\n  left: 41\n right: 42\n\ntest result: FAILED. 8 passed; 1 failed"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:07.000Z",
+      "role": "assistant",
+      "text": "Adjusting the failing boundary condition."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:08.000Z",
+      "call_id": "cdx_mcp-line-codex-014_2",
+      "tool": "apply_patch",
+      "input": {
+        "path": "mcp.rs",
+        "change": "fix off-by-one boundary"
+      },
+      "tool_class": "edit_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:09.000Z",
+      "call_id": "cdx_mcp-line-codex-014_2",
+      "is_error": false,
+      "content": "--- a/src/mcp.rs\n+++ b/src/mcp.rs\n@@ -18,3 +18,5 @@\n-    count.saturating_sub(1)\n+    // include terminal item when range is inclusive\n+    count"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:11.000Z",
+      "role": "assistant",
+      "text": "Re-running tests after fix."
+    },
+    {
+      "seq": 8,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:12.000Z",
+      "call_id": "cdx_mcp-line-codex-014_3",
+      "tool": "exec_command",
+      "input": {
+        "cmd": "cargo test mcp"
+      },
+      "tool_class": "shell"
+    },
+    {
+      "seq": 9,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:13.000Z",
+      "call_id": "cdx_mcp-line-codex-014_3",
+      "is_error": false,
+      "content": "running 9 tests\ntest mcp_line::edge_case ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored"
+    },
+    {
+      "seq": 10,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T11:33:15.000Z",
+      "role": "assistant",
+      "text": "Initial test failed on the boundary case; patched src/mcp.rs and re-ran `cargo test mcp` to green."
+    }
+  ],
+  "outcome": {
+    "status": "completed",
+    "basis": "final-assistant-message"
+  }
+}

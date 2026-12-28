@@ -1,0 +1,102 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "openai-jsonl",
+    "session_id": "wasm-heap-openai-jsonl-088",
+    "source_format": "openai-jsonl",
+    "skipped_lines": {
+      "role:system": 1
+    },
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 656,
+      "output_tokens": 392,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-11T08:31:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:01.000Z",
+      "role": "user",
+      "text": "Clamp oversized transcript buffer in WASM in wasm.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:03.000Z",
+      "role": "assistant",
+      "text": "Scanning repository references."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:03.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_1",
+      "tool": "search_files",
+      "input": {
+        "pattern": "TODO",
+        "path": "wasm-heap"
+      },
+      "tool_class": "search"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:05.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_1",
+      "is_error": false,
+      "content": "src/wasm.rs:42: TODO tighten check"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:07.000Z",
+      "role": "assistant",
+      "text": "Inspecting full implementation before refactoring."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:07.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_2",
+      "tool": "open_file",
+      "input": {
+        "path": "wasm.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:09.000Z",
+      "call_id": "oai_wasm-heap-openai-jsonl-088_2",
+      "is_error": false,
+      "content": "// src/wasm.rs: 180 lines"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-11T08:31:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
+    }
+  ],
+  "outcome": {
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
+  }
+}

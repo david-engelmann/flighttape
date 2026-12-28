@@ -1,0 +1,120 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "gemini",
+    "session_id": "schema-diff-gemini-051",
+    "source_format": "gemini-json",
+    "skipped_lines": {},
+    "redacted_values": 2,
+    "totals": {
+      "input_tokens": 657,
+      "output_tokens": 399,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 273,
+      "tool_calls": 3,
+      "messages": 4
+    },
+    "started_at": "2026-02-10T22:02:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:00.000Z",
+      "role": "user",
+      "text": "Detect removed enum variant as breaking change in schema.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:02.000Z",
+      "role": "assistant",
+      "text": "Inspecting failing module."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:03.000Z",
+      "call_id": "gem_schema-diff-gemini-051_1",
+      "tool": "view_file",
+      "input": {
+        "path": "schema.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:04.000Z",
+      "call_id": "gem_schema-diff-gemini-051_1",
+      "is_error": false,
+      "content": "1  // src/schema.rs: requires live endpoint or mock flag\n2  pub fn connect(addr: &str) -> Result<(), Error> { ... }"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:06.000Z",
+      "role": "assistant",
+      "text": "Running test suite."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:07.000Z",
+      "call_id": "gem_schema-diff-gemini-051_2",
+      "tool": "run_shell_command",
+      "input": {
+        "cmd": "cargo test schema"
+      },
+      "tool_class": "shell"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:08.000Z",
+      "call_id": "gem_schema-diff-gemini-051_2",
+      "is_error": true,
+      "content": "error[E0432]: unresolved feature flag in build profile `schema-diff`\n  --> src/schema.rs:12:5\nnote: enable `--features integration` or run unit tests offline"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:10.000Z",
+      "role": "assistant",
+      "text": "Retrying with all features enabled."
+    },
+    {
+      "seq": 8,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:11.000Z",
+      "call_id": "gem_schema-diff-gemini-051_3",
+      "tool": "run_shell_command",
+      "input": {
+        "cmd": "cargo test schema --all-features"
+      },
+      "tool_class": "shell"
+    },
+    {
+      "seq": 9,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T22:02:12.000Z",
+      "call_id": "gem_schema-diff-gemini-051_3",
+      "is_error": true,
+      "content": "test schema_diff::live_roundtrip ... FAILED\nError: Os { code: 61, kind: ConnectionRefused, message: \"Connection refused\" }\n\ntest result: FAILED. 0 passed; 1 failed"
+    }
+  ],
+  "outcome": {
+    "status": "failed",
+    "basis": "final-error-result"
+  }
+}

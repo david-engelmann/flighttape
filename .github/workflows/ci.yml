@@ -1,6 +1,8 @@
 name: ci
 on:
   push:
+    branches:
+      - main
   pull_request:
   merge_group:
 permissions:
@@ -14,7 +16,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          - macos-15-intel
           - windows-latest
     steps:
       - name: Configure git line endings
@@ -47,6 +49,11 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Tests
         run: cargo test --locked
+      - name: Corpus integrity & privacy audit
+        if: runner.os != 'Windows'
+        run: |
+          cargo build --locked
+          python3 scripts/corpus/verify_corpus.py --bin target/debug/flighttape
       - name: Playground tests & wasm32 check
         run: |
           cargo test --manifest-path playground/Cargo.toml --locked

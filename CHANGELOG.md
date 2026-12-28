@@ -4,6 +4,16 @@ All notable changes to `flighttape` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- **100-Run Public Flight Tape Deck (`/deck/`)**: Interactive zero-server WebAssembly explorer bundling 100 strictly-audited agent runs (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, `415.8 KiB` total; 4 real public-OSS sessions from `codehubbers/mesh` plus 96 deterministic multi-harness benchmark runs across all 4 harnesses and 10 engineering archetypes including 4 paired cross-harness runs). Supports live WASM SHA-256 verification on every opened tape, search/multi-facet filters, `?tape=` and `?compare=` permalinks, side-by-side WASM diffing, one-click 1-byte tampering, offline HTML export, and drag-and-drop local session loading.
+- **Multi-harness converters & auto-detection (`--harness`)**: Added native support for `codex` (`codex-jsonl`), `gemini` (`gemini-json`), and `openai-jsonl` alongside `claude-code` (`claude-code-jsonl`), with `--harness auto` detection in `convert`, `convert-dir`, `mcp` (`convert_session`), and browser WASM (`convert_session_json`). Existing `convert_file` and `convert_lines` behavior remains byte-identical to `1.0.0`.
+- **Canonical cross-harness `tool_class` (`--classify-tools`)**: Optional additive `events[].tool_class` field mapping harness-specific tool names to shared classes (`shell`, `read_file`, `edit_file`, `search`, `web_fetch`, `agent`, `mcp:<server>.<tool>`, `other`), validated optionally in `validate_tape` and documented in `schema/tape.schema.json`.
+- **Standalone offline HTML Flight Recorder (`export-html`)**: Added zero-network, XSS-safe HTML exporter (`src/export_html.rs`, `flighttape export-html`, MCP `export_tape_html`, and WASM `export_html_from_tape`) with `<` escaped as `\u003c`, interactive filtering/search, copyable SHA-256 digest, and `.tape.json` download.
+- **GitHub Profile Showcase Banner & CI Corpus Audit**: Added `docs/media/flighttape-profile-card-{dark,light}.svg` and `scripts/corpus/verify_corpus.py` (enforced in `.github/workflows/ci.yml` to guarantee all 100 corpus tapes remain valid, digest-pinned, screen-clean, and secret-free).
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

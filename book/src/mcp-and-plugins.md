@@ -12,7 +12,8 @@
 | `screen_tape` | Yes (`readOnlyHint: true`) | Audit `message.text`, `tool_result.content`, `tool_call.input` for POSIX paths | `path` or `tape_json` |
 | `compare_tapes` | Yes (`readOnlyHint: true`) | Diff digests, outcomes, durations, totals, and event sequences | `first_path`/`first_json`, `second_path`/`second_json` |
 | `rollup_tapes` | Yes (`readOnlyHint: true`) | Aggregate `.json` tapes across a directory | `directory` |
-| `convert_session` | No (`readOnlyHint: false`) | Convert Claude Code JSONL to `1.0` tape, optional atomic file write | `source_path` or `jsonl` (optional `output_path`) |
+| `convert_session` | No (`readOnlyHint: false`) | Convert Claude Code, Codex, Gemini, or OpenAI JSONL to `1.0` tape, optional `tool_class` and atomic file write | `source_path` or `jsonl` (optional `harness`, `classify_tools`, `output_path`) |
+| `export_tape_html` | No (`readOnlyHint: false`) | Export a validated tape as a standalone zero-network offline HTML flight recorder viewer | `path` or `tape_json` (optional `output_path`) |
 
 ## Client Configuration Snippets
 

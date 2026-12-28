@@ -1,7 +1,7 @@
 {
   "name": "flighttape",
   "description": "Canonical JSON flight tapes for finished AI agent runs with POSIX path redaction, Canonical Form 1 SHA-256 digests, comparisons, rollups, slicing, and path screening.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcpServers": {
     "flighttape": {
       "command": "flighttape",

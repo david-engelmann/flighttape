@@ -25,6 +25,7 @@ pub mod cli;
 pub mod compare;
 pub mod convert;
 pub mod dumps;
+pub mod export_html;
 #[doc(hidden)]
 pub mod helptext;
 pub mod identity;
@@ -43,8 +44,12 @@ pub mod validate;
 pub mod value;
 
 pub use compare::compare_tapes;
-pub use convert::{convert_file, convert_lines, paths_in, redact_text, sanitize};
+pub use convert::{
+    classify_tool, convert_bytes_with, convert_file, convert_file_with, convert_lines,
+    detect_harness, paths_in, redact_text, sanitize, ConvertOptions, Harness,
+};
 pub use dumps::{dumps_indent, dumps_sorted};
+pub use export_html::render_tape_html;
 pub use identity::{canonical_bytes, tape_digest, DigestError};
 pub use json::{parse, ParseError};
 pub use outcome::determine_outcome;

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="flighttape v1.1.0 GitHub profile showcase card">
+  <defs>
+    <linearGradient id="ft-pc-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <pattern id="ft-pc-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="272" rx="18" fill="url(#ft-pc-bg-light)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="272" rx="18" fill="url(#ft-pc-grid-light)"/>
+
+  <rect x="34" y="34" width="76" height="76" rx="18" fill="#f1f5f9" stroke="#d97706" stroke-width="2.2"/>
+  <circle cx="59" cy="64" r="11" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <circle cx="85" cy="64" r="11" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <circle cx="59" cy="64" r="3" fill="#d97706"/>
+  <circle cx="85" cy="64" r="3" fill="#d97706"/>
+  <line x1="59" y1="75" x2="85" y2="75" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="48" y1="89" x2="96" y2="89" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+
+  <text x="130" y="68" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="800" fill="#0f172a" letter-spacing="-1">flighttape</text>
+  <rect x="322" y="42" width="78" height="26" rx="13" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="361" y="59" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#b45309">v1.1.0</text>
+  <text x="130" y="99" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16" font-weight="500" fill="#475569">Black-box flight recorder for AI agent runs. Open 100 audited runs live in your browser.</text>
+
+  <rect x="34" y="138" width="268" height="106" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+  <text x="52" y="168" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#b45309">100-RUN PUBLIC DECK</text>
+  <text x="52" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="800" fill="#0f172a">100 / 100 Verified</text>
+  <text x="52" y="226" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#475569">/deck/ | WASM SHA-256 live</text>
+
+  <rect x="320" y="138" width="268" height="106" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="338" y="168" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#1d4ed8">MULTI-HARNESS CORE</text>
+  <text x="338" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="800" fill="#0f172a">4 Native Formats</text>
+  <text x="338" y="226" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#475569">Claude | Codex | Gemini | OAI</text>
+
+  <rect x="606" y="138" width="268" height="106" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+  <text x="624" y="168" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#15803d">PRIVACY &amp; EXPORT</text>
+  <text x="624" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="800" fill="#0f172a">Zero-Server HTML</text>
+  <text x="624" y="226" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#475569">screen audit | export-html</text>
+
+  <rect x="892" y="138" width="274" height="106" rx="14" fill="#ffffff" stroke="#5b21b6" stroke-width="1.3"/>
+  <text x="910" y="168" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#5b21b6">SINGLE-DEP RUST</text>
+  <text x="910" y="200" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="800" fill="#0f172a">14 CLI + 8 MCP</text>
+  <text x="910" y="226" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#475569">sha2 only | OIDC trustpub</text>
+</svg>

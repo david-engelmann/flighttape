@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/flighttape-lockup-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="media/flighttape-lockup-light.svg">
-  <img alt="flighttape v1.0.0 lockup" src="media/flighttape-lockup-dark.svg" width="100%">
+  <img alt="flighttape v1.1.0 lockup" src="media/flighttape-lockup-dark.svg" width="100%">
 </picture>
 
 # flighttape
@@ -14,11 +14,15 @@
 
 Canonical JSON flight tapes for finished AI agent runs: convert, validate, play back, digest, compare, slice, screen, and serve via MCP.
 
-Flighttape defines one self-contained `tape_version` `"1.0"` JSON bundle for a finished agent run (`CONTRACT.md` and `schema/tape.schema.json`). A Claude Code session file converts once with automatic POSIX path redaction into a validated tape pinned by a Canonical Form 1 SHA-256 digest, so every later reader, diff gate, or evaluator checks the exact same run without reverse engineering raw harness logs. `flighttape` is standalone (`sha2 = "0.10"` as its sole runtime dependency) and ships a Rust library crate, a 13-subcommand CLI, a zero-dependency stdio MCP server (`flighttape mcp`), and a zero-server WebAssembly Tape Studio.
+Flighttape defines one self-contained `tape_version` `"1.0"` JSON bundle for a finished agent run (`CONTRACT.md` and `schema/tape.schema.json`). Session logs from **Claude Code**, **Codex CLI**, **Gemini CLI**, and **OpenAI Chat JSONL** convert once (`--harness auto`) with automatic POSIX path redaction and optional canonical `tool_class` labels (`--classify-tools`) into a validated tape pinned by a Canonical Form 1 SHA-256 digest. `flighttape` is standalone (`sha2 = "0.10"` as its sole runtime dependency) and ships a Rust library crate, a 14-subcommand CLI (including offline `export-html`), an 8-tool zero-dependency stdio MCP server (`flighttape mcp`), a zero-server WebAssembly Tape Studio, and an audited **100-Run Public Flight Tape Deck**.
 
-[![Crates.io](https://img.shields.io/crates/v/flighttape.svg)](https://crates.io/crates/flighttape) [![docs.rs](https://img.shields.io/docsrs/flighttape)](https://docs.rs/flighttape) [![CI](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml) [![Clean Install](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml) [![Docs](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/flighttape/) [![WASM Tape Studio](https://img.shields.io/badge/playground-WASM-34d399.svg)](https://david-engelmann.github.io/flighttape/playground/) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](https://github.com/david-engelmann/flighttape/blob/main/Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-amber.svg)](https://github.com/david-engelmann/flighttape/blob/main/LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/flighttape.svg)](https://crates.io/crates/flighttape) [![docs.rs](https://img.shields.io/docsrs/flighttape)](https://docs.rs/flighttape) [![CI](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/ci.yml) [![Clean Install](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/clean-install.yml) [![Docs](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/flighttape/actions/workflows/docs.yml) [![Handbook](https://img.shields.io/badge/handbook-mdBook-f59e0b.svg)](https://david-engelmann.github.io/flighttape/) [![100-Run Deck](https://img.shields.io/badge/100--run%20deck-WASM-f59e0b.svg)](https://david-engelmann.github.io/flighttape/deck/) [![WASM Tape Studio](https://img.shields.io/badge/playground-WASM-34d399.svg)](https://david-engelmann.github.io/flighttape/playground/) [![Rust 1.78+](https://img.shields.io/badge/rust-1.78%2B-orange.svg)](https://github.com/david-engelmann/flighttape/blob/main/Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-amber.svg)](https://github.com/david-engelmann/flighttape/blob/main/LICENSE)
 
-[Run it](#run-it) | [Tape Studio (WASM)](https://david-engelmann.github.io/flighttape/playground/) | [Install](#install) | [Architecture](#architecture) | [Usage](#usage) | [MCP & Plugins](#mcp-server-and-ai-client-plugins) | [Docs](#docs)
+[100-Run Deck (Live)](https://david-engelmann.github.io/flighttape/deck/) | [Tape Studio (WASM)](https://david-engelmann.github.io/flighttape/playground/) | [Run it](#run-it) | [Install](#install) | [Architecture](#architecture) | [MCP & Plugins](#mcp-server-and-ai-client-plugins) | [Docs](#docs)
+
+## Open 100 agent runs live in your browser
+
+**[Launch the 100-Run Public Flight Tape Deck](https://david-engelmann.github.io/flighttape/deck/)** - 100 strictly audited, path-screened tapes (`corpus/tapes/run-001.tape.json` to `run-100.tape.json`, verified in CI by `scripts/corpus/verify_corpus.py`: `4` real public-OSS sessions from `codehubbers/mesh` plus `96` deterministic multi-harness benchmark runs across Claude Code, Codex, Gemini, and OpenAI JSONL). Every run verifies live in WebAssembly against its Canonical Form 1 SHA-256 digest, with one-click **Tamper 1 Byte**, **Side-by-Side Compare**, **Export Offline HTML**, and **drag-and-drop local session loading**.
 
 ## Live terminal walkthrough and browser Tape Studio
 
@@ -176,13 +180,13 @@ flighttape mcp-config gemini
   <img alt="flighttape hosted benchmark profile" src="media/benchmark-chart.svg" width="100%">
 </picture>
 
-Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 9V74`, `919.5 KiB` stripped thin-LTO binary), reproducible via `python3 scripts/bench.py`. Full methodology in [docs/PERFORMANCE.md](performance.md):
+Measured on a GitHub-hosted `ubuntu-latest` runner (`AMD EPYC 7763`, `1,009.9 KiB` stripped thin-LTO binary), reproducible via `python3 scripts/bench.py`. Full methodology in [docs/PERFORMANCE.md](performance.md):
 
 | Events | Canonical Tape Size | `convert` | `validate` | `screen` | Validation Throughput |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| `201` | `45.5 KiB` | `3.50 ms` | `1.83 ms` | `2.10 ms` | `109,836 events/s` |
-| `1,001` | `226.8 KiB` | `11.99 ms` | `5.27 ms` | `6.30 ms` | `189,943 events/s` |
-| `2,001` | `454.3 KiB` | `23.59 ms` | `9.81 ms` | `11.64 ms` | `203,976 events/s` |
+| `201` | `45.5 KiB` | `4.12 ms` | `2.22 ms` | `2.60 ms` | `90,541 events/s` |
+| `1,001` | `226.8 KiB` | `14.66 ms` | `6.42 ms` | `7.82 ms` | `155,919 events/s` |
+| `2,001` | `454.3 KiB` | `28.74 ms` | `11.77 ms` | `15.18 ms` | `170,008 events/s` |
 
 ## Where `flighttape` fits in the Retrospective Line
 
@@ -249,7 +253,7 @@ Published on [`crates.io`](https://crates.io/crates/flighttape) (`v1.0.0`, OIDC 
 
 ## Status
 
-The standalone Rust library (`sha2` as sole runtime dependency), 13-subcommand CLI (`convert`, `convert-dir`, `validate`, `play`, `digest`, `verify`, `compare` with `--check`, `rollup`, `slice`, `screen`, `completions`, `mcp`, `mcp-config`, `-V`/`--version`), stdio MCP server, multi-client AI plugin bundles, zero-server WASM Tape Studio, and 12-page handbook are built at `v1.0.0`. The built-in converter reads Claude Code session files, and `docs/GUIDE.md` documents the `1.0` emitter contract for any other harness.
+The standalone Rust library (`sha2` as sole runtime dependency), 14-subcommand CLI (`convert` and `convert-dir` with `--harness` and `--classify-tools`, `validate`, `play`, `digest`, `verify`, `compare` with `--check`, `rollup`, `slice`, `screen`, `export-html`, `completions`, `mcp`, `mcp-config`, `-V`/`--version`), 8-tool stdio MCP server, multi-client AI plugin bundles, zero-server WASM Tape Studio, audited 100-Run Public Flight Tape Deck, and 12-page handbook are built at `v1.1.0`. Built-in converters read Claude Code JSONL, Codex CLI JSONL, Gemini CLI JSON, and OpenAI Chat JSONL (with `--harness auto` detection).
 
 ## License
 

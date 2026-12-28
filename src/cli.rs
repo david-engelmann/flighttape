@@ -15,8 +15,9 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use crate::compare::compare_tapes;
-use crate::convert::convert_file;
+use crate::convert::{convert_file_with, ConvertOptions, Harness};
 use crate::dumps::dumps_indent;
+use crate::export_html::render_tape_html;
 use crate::helptext::{sub_help, sub_usage, TOP_HELP, TOP_USAGE};
 use crate::identity::tape_digest;
 use crate::json::{parse, ParseError};
@@ -124,7 +125,7 @@ fn digest_or_refuse(path: &str, tape: &Value) -> Option<String> {
     }
 }
 
-fn convert_one(source: &str, output: Option<&str>) -> i32 {
+fn convert_one(source: &str, output: Option<&str>, opts: ConvertOptions) -> i32 {
     let source_path = Path::new(source);
     if !source_path.is_file() {
         err_line(&format!("error, no such source file, {}", source));
@@ -146,7 +147,7 @@ fn convert_one(source: &str, output: Option<&str>) -> i32 {
             Some(false) => {}
         }
     }
-    let tape = match convert_file(source_path) {
+    let tape = match convert_file_with(source_path, opts) {
         Ok(tape) => tape,
         Err(_) => {
             err_line(&format!("error, cannot read the source file, {}", source));
@@ -222,7 +223,7 @@ pub(crate) fn dir_entries(dir: &str, suffix: &str, sorted: bool) -> Vec<(String,
     entries
 }
 
-fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
+fn convert_dir(source_dir: &str, output_dir: &str, opts: ConvertOptions) -> i32 {
     if !Path::new(source_dir).is_dir() {
         err_line(&format!("error, no such source directory, {}", source_dir));
         return 1;
@@ -239,7 +240,11 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
     let mut failed: u64 = 0;
     let mut total_events: u64 = 0;
     let mut files: Vec<Value> = Vec::new();
-    for (name, path, is_file) in dir_entries(source_dir, ".jsonl", true) {
+    let mut entries = dir_entries(source_dir, ".jsonl", true);
+    let mut json_entries = dir_entries(source_dir, ".json", true);
+    entries.append(&mut json_entries);
+    entries.sort_by(|a, b| a.0.cmp(&b.0));
+    for (name, path, is_file) in entries {
         let display = path_display(source_dir, &name);
         if !is_file {
             err_line(&format!("error, not a file, skipped, {}", display));
@@ -252,7 +257,7 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
             failed += 1;
             continue;
         }
-        let tape = match convert_file(&path) {
+        let tape = match convert_file_with(&path, opts) {
             Ok(tape) => tape,
             Err(_) => {
                 err_line(&format!("error, cannot read the source file, {}", display));
@@ -290,7 +295,10 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
         } else {
             converted += 1;
             total_events += events_count;
-            let stem = name.strip_suffix(".jsonl").unwrap_or(&name);
+            let stem = name
+                .strip_suffix(".jsonl")
+                .or_else(|| name.strip_suffix(".json"))
+                .unwrap_or(&name);
             let target = out.join(format!("{}.tape.json", stem));
             let text = format!("{}\n", dumps_indent(&tape));
             if write_file_atomically(&target, &text).is_err() {
@@ -329,6 +337,55 @@ fn convert_dir(source_dir: &str, output_dir: &str) -> i32 {
         1
     } else {
         0
+    }
+}
+
+fn export_html_command(path: &str, output: Option<&str>) -> i32 {
+    let source_path = Path::new(path);
+    let tape = match read_tape(path) {
+        Load::Failed(_) => return 1,
+        Load::Tape(tape) => tape,
+    };
+    let defects = report_defects(path, &tape);
+    if !defects.is_empty() {
+        return 1;
+    }
+    let html = match render_tape_html(&tape) {
+        Ok(h) => h,
+        Err(error) => {
+            err_line(&format!("error, {} cannot be digested, {}", path, error.0));
+            return 1;
+        }
+    };
+    match output {
+        Some(out) => {
+            match paths_alias(Path::new(out), source_path) {
+                None => {
+                    err_line(&format!(
+                        "error, the output path cannot be resolved, {}",
+                        out
+                    ));
+                    return 1;
+                }
+                Some(true) => {
+                    err_line("error, export-html output never overwrites the source tape");
+                    return 1;
+                }
+                Some(false) => {}
+            }
+            if write_file_atomically(Path::new(out), &html).is_err() {
+                err_line(&format!("error, cannot write the HTML file, {}", out));
+                return 1;
+            }
+            0
+        }
+        None => {
+            if out_raw(&html).is_err() {
+                err_line("error, cannot write HTML viewer to stdout");
+                return 1;
+            }
+            0
+        }
     }
 }
 
@@ -935,6 +992,8 @@ enum Opt {
     To,
     Kind,
     Check,
+    Harness,
+    ClassifyTools,
 }
 
 /// The long options of a subcommand, help first. A
@@ -943,10 +1002,16 @@ enum Opt {
 fn long_options(command: &str) -> Vec<(&'static str, Option<Opt>)> {
     let mut options = vec![("help", None)];
     match command {
-        "convert" | "slice" | "screen" => options.push(("output", Some(Opt::Output))),
+        "convert" | "slice" | "screen" | "export-html" => {
+            options.push(("output", Some(Opt::Output)))
+        }
         "convert-dir" => options.push(("output-dir", Some(Opt::Output))),
         "compare" => options.push(("check", Some(Opt::Check))),
         _ => {}
+    }
+    if matches!(command, "convert" | "convert-dir") {
+        options.push(("harness", Some(Opt::Harness)));
+        options.push(("classify-tools", Some(Opt::ClassifyTools)));
     }
     if command == "slice" {
         options.push(("from", Some(Opt::From)));
@@ -970,6 +1035,8 @@ fn opt_display(command: &str, opt: &Opt) -> &'static str {
         Opt::To => "--to",
         Opt::Kind => "--kind",
         Opt::Check => "--check",
+        Opt::Harness => "--harness",
+        Opt::ClassifyTools => "--classify-tools",
     }
 }
 
@@ -980,6 +1047,8 @@ struct Parsed {
     to_seq: Option<String>,
     kinds: Vec<String>,
     check: bool,
+    harness: Option<String>,
+    classify_tools: bool,
 }
 
 fn assign(parsed: &mut Parsed, opt: Opt, value: String) {
@@ -989,6 +1058,8 @@ fn assign(parsed: &mut Parsed, opt: Opt, value: String) {
         Opt::To => parsed.to_seq = Some(value),
         Opt::Kind => parsed.kinds.push(value),
         Opt::Check => parsed.check = true,
+        Opt::Harness => parsed.harness = Some(value),
+        Opt::ClassifyTools => parsed.classify_tools = true,
     }
 }
 
@@ -1008,7 +1079,10 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
         "verify" | "compare" => 2,
         _ => 1,
     };
-    let wants_output = matches!(command, "convert" | "convert-dir" | "slice" | "screen");
+    let wants_output = matches!(
+        command,
+        "convert" | "convert-dir" | "slice" | "screen" | "export-html"
+    );
     let options = long_options(command);
     let mut parsed = Parsed {
         positional: Vec::new(),
@@ -1017,6 +1091,8 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
         to_seq: None,
         kinds: Vec::new(),
         check: false,
+        harness: None,
+        classify_tools: false,
     };
     let mut unrecognized: Vec<String> = Vec::new();
     let mut after_separator = false;
@@ -1067,6 +1143,18 @@ fn parse_args(command: &str, args: &[String]) -> Result<Parsed, i32> {
                             ));
                         }
                         parsed.check = true;
+                    }
+                    Some(Some(Opt::ClassifyTools)) => {
+                        if let Some(value) = inline {
+                            return Err(sub_error(
+                                command,
+                                &format!(
+                                    "argument --classify-tools: ignored explicit argument '{}'",
+                                    value
+                                ),
+                            ));
+                        }
+                        parsed.classify_tools = true;
                     }
                     Some(Some(opt)) => {
                         let value = match inline {
@@ -1267,7 +1355,7 @@ pub fn run_cli() -> i32 {
             Err(_) => return top_error("command line arguments must be valid UTF-8"),
         }
     }
-    const COMMANDS: [&str; 13] = [
+    const COMMANDS: [&str; 14] = [
         "convert",
         "convert-dir",
         "validate",
@@ -1278,6 +1366,7 @@ pub fn run_cli() -> i32 {
         "rollup",
         "slice",
         "screen",
+        "export-html",
         "completions",
         "mcp",
         "mcp-config",
@@ -1354,11 +1443,35 @@ pub fn run_cli() -> i32 {
         return top_error(&format!("unrecognized arguments: {}", before.join(" ")));
     }
     match command {
-        "convert" => convert_one(&parsed.positional[0], parsed.output.as_deref()),
-        "convert-dir" => convert_dir(
-            &parsed.positional[0],
-            parsed.output.as_deref().unwrap_or(""),
-        ),
+        "convert" | "convert-dir" => {
+            let harness = match parsed.harness.as_deref() {
+                None => Harness::Auto,
+                Some(raw) => match Harness::parse(raw) {
+                    Some(h) => h,
+                    None => {
+                        err_line(&format!(
+                            "error, unsupported harness '{}' (expected auto, claude-code, codex, gemini, or openai-jsonl)",
+                            raw
+                        ));
+                        return 2;
+                    }
+                },
+            };
+            let opts = ConvertOptions {
+                harness,
+                classify_tools: parsed.classify_tools,
+            };
+            if command == "convert" {
+                convert_one(&parsed.positional[0], parsed.output.as_deref(), opts)
+            } else {
+                convert_dir(
+                    &parsed.positional[0],
+                    parsed.output.as_deref().unwrap_or(""),
+                    opts,
+                )
+            }
+        }
+        "export-html" => export_html_command(&parsed.positional[0], parsed.output.as_deref()),
         "compare" => compare_command(&parsed.positional[0], &parsed.positional[1], parsed.check),
         "rollup" => rollup_command(&parsed.positional[0]),
         "slice" => slice_command(

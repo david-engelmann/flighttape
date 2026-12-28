@@ -395,6 +395,8 @@
       </div>
     </div>
     <div class="header-actions">
+      <a class="btn" href="../deck/" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent);">100-Run Tape Deck</a>
+      <button class="btn" id="export-html-btn" title="Download standalone zero-network offline HTML viewer">Export HTML</button>
       <button class="btn btn-warn" id="tamper-btn" title="Mutate 1 token or message byte without updating expected SHA-256">Tamper 1 Byte</button>
       <button class="btn btn-danger" id="leak-btn" title="Inject an unredacted POSIX path into the active tape">Inject Path Leak</button>
       <button class="btn" id="reset-btn">Reset Preset</button>
@@ -431,11 +433,25 @@
       </div>
 
       <div id="jsonl-wrap">
-        <div class="panel-head" style="margin-bottom:6px;">
-          <span class="hint">Raw Claude Code JSONL Session (auto-converts on edit)</span>
-          <span id="redaction-badge" class="badge badge-blue"></span>
+        <div class="panel-head" style="margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+          <span class="hint">Raw Agent Session (auto-converts on edit or file drop)</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <select id="harness-select" aria-label="Session harness" style="font-size:11.5px;padding:3px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+              <option value="auto">harness: auto</option>
+              <option value="claude-code">claude-code</option>
+              <option value="codex">codex</option>
+              <option value="gemini">gemini</option>
+              <option value="openai-jsonl">openai-jsonl</option>
+            </select>
+            <label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;">
+              <input id="classify-tools-toggle" type="checkbox" checked> tool_class
+            </label>
+            <label class="btn" for="studio-file-input" style="padding:3px 8px;font-size:11.5px;cursor:pointer;">Open File</label>
+            <input id="studio-file-input" type="file" accept=".json,.jsonl,.txt" hidden>
+            <span id="redaction-badge" class="badge badge-blue"></span>
+          </div>
         </div>
-        <textarea id="jsonl-editor" class="code-editor" spellcheck="false" aria-label="Raw Claude Code JSONL input"></textarea>
+        <textarea id="jsonl-editor" class="code-editor" spellcheck="false" aria-label="Raw agent session input"></textarea>
       </div>
 
       <div id="tape-wrap" hidden>

@@ -1,6 +1,8 @@
 import init, {
   compare_tapes_json,
   convert_jsonl_json,
+  convert_session_json,
+  export_html_from_tape,
   inspect_tape_json,
   slice_tape_json,
 } from "./pkg/flighttape_playground.js";
@@ -107,8 +109,8 @@ const RUN_B_JSONL = [
 ].join("\n") + "\n";
 
 function buildPresets() {
-  const convA = JSON.parse(convert_jsonl_json(JSONL_REDACT_SAMPLE));
-  const convB = JSON.parse(convert_jsonl_json(RUN_B_JSONL));
+  const convA = JSON.parse(convert_session_json(JSONL_REDACT_SAMPLE, "auto", true));
+  const convB = JSON.parse(convert_session_json(RUN_B_JSONL, "auto", true));
 
   const leakTape = JSON.parse(convA.tape_json);
   leakTape.events[0].text = "Check /etc/passwd and /home/ops/.ssh/id_rsa before deploy.";
@@ -240,12 +242,17 @@ function render() {
   let conv = null;
 
   if (activeMode === "jsonl") {
-    conv = JSON.parse(convert_jsonl_json(jsonlEditor.value));
+    const harnessSel = document.getElementById("harness-select");
+    const classifyToggle = document.getElementById("classify-tools-toggle");
+    const harness = harnessSel ? harnessSel.value : "auto";
+    const classify = classifyToggle ? classifyToggle.checked : true;
+    conv = JSON.parse(convert_session_json(jsonlEditor.value, harness, classify));
     if (conv.ok) {
       primaryTapeJson = conv.tape_json;
       tapeEditor.value = conv.tape_json;
       const redactedCount = conv.tape?.run?.redacted_values ?? 0;
-      redactionBadge.textContent = `${redactedCount} POSIX path(s) redacted`;
+      const detected = conv.tape?.run?.harness ?? harness;
+      redactionBadge.textContent = `${detected} | ${redactedCount} path(s) redacted`;
     } else {
       redactionBadge.textContent = "Conversion failed";
     }
@@ -355,6 +362,10 @@ function loadPreset(id) {
   tapeEditor.value = p.tapeJson;
   tapeBEditor.value = p.tapeBJson;
   expectedDigestEl.value = p.expectedDigest;
+  const harnessSel = document.getElementById("harness-select");
+  if (harnessSel) harnessSel.value = "auto";
+  const classifyToggle = document.getElementById("classify-tools-toggle");
+  if (classifyToggle) classifyToggle.checked = true;
   actionFeedback.textContent = "";
 
   for (const btn of document.querySelectorAll(".preset-btn")) {
@@ -382,6 +393,47 @@ async function boot() {
 
   for (const el of [jsonlEditor, tapeEditor, tapeBEditor, expectedDigestEl, sliceFrom, sliceTo, sliceKinds]) {
     el.addEventListener("input", render);
+  }
+  const harnessSel = document.getElementById("harness-select");
+  const classifyToggle = document.getElementById("classify-tools-toggle");
+  if (harnessSel) harnessSel.addEventListener("change", render);
+  if (classifyToggle) classifyToggle.addEventListener("change", render);
+
+  const exportBtn = document.getElementById("export-html-btn");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const res = JSON.parse(export_html_from_tape(tapeEditor.value));
+      if (res.ok) {
+        const blob = new Blob([res.html], { type: "text/html" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "flighttape.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        actionFeedback.textContent = `Exported standalone HTML (${res.bytes} bytes).`;
+      } else {
+        actionFeedback.textContent = `Export failed: ${res.error}`;
+      }
+    });
+  }
+
+  const studioFile = document.getElementById("studio-file-input");
+  if (studioFile) {
+    studioFile.addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        jsonlEditor.value = String(reader.result || "");
+        activeMode = "jsonl";
+        document.getElementById("jsonl-wrap").hidden = false;
+        document.getElementById("tape-wrap").hidden = true;
+        document.getElementById("compare-wrap").hidden = true;
+        actionFeedback.textContent = `Loaded ${file.name} locally (0 network calls).`;
+        render();
+      };
+      reader.readAsText(file);
+    });
   }
 
   document.getElementById("tamper-btn").addEventListener("click", () => {

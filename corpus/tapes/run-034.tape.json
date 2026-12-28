@@ -1,0 +1,100 @@
+{
+  "tape_version": "1.0",
+  "run": {
+    "harness": "codex",
+    "session_id": "mcp-line-codex-034",
+    "source_format": "codex-jsonl",
+    "skipped_lines": {},
+    "redacted_values": 3,
+    "totals": {
+      "input_tokens": 860,
+      "output_tokens": 260,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 300,
+      "tool_calls": 2,
+      "messages": 4
+    },
+    "started_at": "2026-02-10T17:13:00.000Z"
+  },
+  "events": [
+    {
+      "seq": 0,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:01.000Z",
+      "role": "user",
+      "text": "Enforce 1 MiB line budget on stdio RPC loop in mcp.rs."
+    },
+    {
+      "seq": 1,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:03.000Z",
+      "role": "assistant",
+      "text": "Scanning repository references."
+    },
+    {
+      "seq": 2,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:04.000Z",
+      "call_id": "cdx_mcp-line-codex-034_1",
+      "tool": "grep_search",
+      "input": {
+        "pattern": "TODO",
+        "path": "mcp-line"
+      },
+      "tool_class": "search"
+    },
+    {
+      "seq": 3,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:05.000Z",
+      "call_id": "cdx_mcp-line-codex-034_1",
+      "is_error": false,
+      "content": "src/mcp.rs:42: TODO tighten check"
+    },
+    {
+      "seq": 4,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:07.000Z",
+      "role": "assistant",
+      "text": "Inspecting full implementation before refactoring."
+    },
+    {
+      "seq": 5,
+      "kind": "tool_call",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:08.000Z",
+      "call_id": "cdx_mcp-line-codex-034_2",
+      "tool": "read_file",
+      "input": {
+        "path": "mcp.rs"
+      },
+      "tool_class": "read_file"
+    },
+    {
+      "seq": 6,
+      "kind": "tool_result",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:09.000Z",
+      "call_id": "cdx_mcp-line-codex-034_2",
+      "is_error": false,
+      "content": "// src/mcp.rs: 180 lines"
+    },
+    {
+      "seq": 7,
+      "kind": "message",
+      "sidechain": false,
+      "timestamp": "2026-02-10T17:13:11.000Z",
+      "role": "user",
+      "text": "[Request interrupted by user]"
+    }
+  ],
+  "outcome": {
+    "status": "aborted",
+    "basis": "user-interrupt-marker"
+  }
+}
