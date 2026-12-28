@@ -25694,3 +25694,59 @@ held to the standard of the surface it feeds.
   stand at FT-474 to FT-479 on the pushed
   chain, one commit per family, CONTRACT.md
   alone in each. Round 78 opens at FT-480.
+
+- FT-480. Post-closure record: the closure
+  gate's second run stands executed whole on
+  the final tree at target-closure-final from
+  the same closure-tree source path, build,
+  test, clippy, and fmt each passing and the
+  codepoint scan clean over the closure tree,
+  CLOSURE GATE FAIL FLAG: 0, 254 tests passed
+  over exactly 20 result lines, its binary
+  carrying md5
+  8ed7961c91fa6261c12e36b35d301f09, equal to
+  the first run's binary at target-closure-v1,
+  the closing pair equal. FT-479's account
+  therefore stands closed as stated: both runs
+  at the contracted outcome, the contract at
+  1,082,638 bytes at the closure head, the
+  final extraction of the closure head's tree
+  byte-identical to the gated assembly. The
+  round's completion sat in a third seating,
+  stated whole: the first completion lane
+  pushed the chain's remaining steps and the
+  closure, extracted the closure head's tree
+  byte-identical to the gated assembly, and
+  launched the closure gate's second run
+  detached before its session ended on a
+  database timeout; this second completion
+  lane adopted the banked state under its own
+  re-verification and spawned nothing over it,
+  the pushed chain verified whole through the
+  application programming interface (five
+  commits from the base, one parent each, the
+  signed-off-by trailer exactly once in each
+  commit message, CONTRACT.md alone in each,
+  the contract growing 1,057,472 to 1,082,638
+  bytes with the prefix law holding at every
+  step), both closure gate logs read whole,
+  and the banked battery, differential,
+  volume, golden, and pin evidence read whole
+  (the digest battery at 40 cells and the
+  command battery at 14 cells, 0 failures in
+  each; the differential at 117 cases, 30
+  diverged, 0 file divergences, case 64 the
+  contracted divergence; the volume harness at
+  19 cells and 0 failures, its long-haul
+  digest
+  22841b39aa844304f4707c0fb8099f552e125207ea95b4c78d0cfc0a8df02535
+  at seed 20281029; the golden digest
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  on all three arms; and the pin suite at 241
+  passed, 0 failed, over exactly 19 result
+  lines). FT-479's closing statement names
+  FT-480 as the item at which Round 78 opens;
+  that number stands consumed by this record,
+  and the pointer stands restated in this
+  record: Round 78 opens at FT-481. FT-479's
+  original text stands unrewritten.
