@@ -26558,3 +26558,39 @@ held to the standard of the surface it feeds.
   restated in this record: Round 79 opens at
   FT-489. FT-487's original text stands
   unrewritten.
+
+- FT-489. Repair record: FT-484's differential
+  account closes with the statement that no
+  behavioral divergence and no file divergence
+  stands anywhere in the 117 cases. Case 64
+  stands recorded in that same item as
+  contracted (slice at depth 600, the binary
+  exits 1 against the oracle's 0, and both
+  streams differ), an exit split that is a
+  behavioral divergence standing contracted at
+  FT-434; the closing sentence's unqualified
+  scope therefore contradicts the item's own
+  account of case 64, and the bot's Step 0
+  finding on this pull request (review comment
+  5109924630) names the contradiction at the
+  item's own lines. FT-484's sentence stands
+  corrected in this record to that statement:
+  no behavioral divergence stands in the 117
+  beyond case 64, the contracted exception,
+  and no file divergence stands anywhere in
+  the 117, as FT-484 states; the remaining 33
+  diverged cases stand in the usage and
+  error-text surface, as FT-484 records.
+  FT-484's original text stands unrewritten.
+  FT-488's closing statement names FT-489 as
+  the item at which Round 79 opens; that
+  number stands consumed by this record, and
+  the pointer stands restated in this record:
+  Round 79 opens at FT-490. FT-488's original
+  text stands unrewritten. This record stands
+  appended after the post-closure record on
+  the same pull request, outside the closed
+  span FT-482 to FT-487; the closure record at
+  FT-487 stands as gated, on the closure head
+  it names; the repair-record census stands at
+  eighteen with this record.
