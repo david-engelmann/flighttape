@@ -27142,3 +27142,26 @@ held to the standard of the surface it feeds.
   standing equal. The contract at closure
   stands at 1,143,675 bytes. Round 80 opens at
   FT-496.
+
+- FT-496. Post-closure record, outside the
+  round's items. The closure gate stands
+  executed whole in the standing form: two
+  runs from the same source path, the
+  closure-tree directory in this lane's
+  scratch, the first run on the first assembly
+  at target-closure-v1 and the second on the
+  final tree at target-closure-final, each run
+  executing build, test, clippy, and fmt whole
+  and the tree codepoint scan whole, each
+  printing CLOSURE GATE FAIL FLAG: 0, and the
+  closing pair standing equal at
+  c3b327c5a065453b4abf2c2a2b94329c. The final
+  extraction of the closure head's tree
+  through the application programming
+  interface at a fresh path stands
+  byte-identical to the gated assembly, 267
+  blobs with no mismatches and no extras, the
+  closure contract standing at 1,143,675 bytes
+  with SHA-256
+  14171f351257516af57ccd365d919fe66dafab3f153396d103d362183b057b13.
+  Round 80 opens at FT-497.
