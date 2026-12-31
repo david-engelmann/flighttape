@@ -26490,3 +26490,30 @@ held to the standard of the surface it feeds.
   the pushed chain; the gate's second run, on
   the final tree at target-closure-final,
   stands charged to FT-487.
+
+- FT-487. Round 78 closes. The contract stands
+  at 1,117,267 bytes at the closure head, this
+  closure record's own stated size solved at
+  its fixed point against the final closure
+  bytes. The closure gate stands executed in
+  both of its runs from the same closure-tree
+  source path: the first run, on the first
+  assembly at target-closure-v1, and the
+  second run, on the final tree at
+  target-closure-final, each running build,
+  test, clippy, and fmt whole with the
+  codepoint scan over the closure tree, each
+  printing CLOSURE GATE FAIL FLAG: 0, the
+  contracted outcome in both runs, and the
+  closing pair stands equal, the binary at the
+  first run's target path and the binary at
+  the second run's target path both carrying
+  md5 6c5317f39c3a4e79269607a9788e8d01. The
+  final extraction of the closure head's tree
+  through the application programming
+  interface at a fresh path stands
+  byte-identical to the gated assembly, the
+  contract included. The round's families
+  stand at FT-482 to FT-487 on the pushed
+  chain, one commit per family, CONTRACT.md
+  alone in each. Round 79 opens at FT-488.
