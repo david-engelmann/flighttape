@@ -27123,3 +27123,22 @@ held to the standard of the surface it feeds.
   planted control counted first (two em dashes
   and one en dash) before its own zero counts
   were taken.
+
+- FT-495. Closure. This round's closure gate
+  stands executed in the standing form: two
+  runs from the same source path, the
+  closure-tree directory in this lane's
+  scratch, the first run executed on the first
+  assembly of this tree at its own target
+  directory (target-closure-v1), and the
+  second run executed on the final tree, the
+  assembly whose contract bytes are this
+  item's own closure bytes, at its own target
+  directory (target-closure-final), each run
+  executing build, test, clippy, and fmt whole
+  and the tree codepoint scan whole, each
+  printing CLOSURE GATE FAIL FLAG: 0, and the
+  closing pair, the two runs' binary md5s,
+  standing equal. The contract at closure
+  stands at 1,143,675 bytes. Round 80 opens at
+  FT-496.
