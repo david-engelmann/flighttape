@@ -26182,3 +26182,71 @@ held to the standard of the surface it feeds.
   notice beyond the owner's own claim names
   Round 78's surface, and no notice flags this
   lane's assembled gate inputs.
+
+- FT-483. The base gate runs whole on the base
+  tree at this lane's hand. The base tree
+  (1447585868e8cf5d7c81e9cdde14884be106d256,
+  267 blobs) stands materialized fresh through
+  the application programming interface at the
+  lane's own worktree, every blob
+  hash-verified by git blob identity on fetch,
+  and the local base commit
+  (2d9c052bb37b7dd394a59f6de424c438388f8712)
+  carries a write-tree asserted equal to it.
+  Cargo test passes 259 and fails 0 over 22
+  targets in target order: library 7, binary
+  unit 0, cli 27, compare 19, convert 34,
+  convert_harnesses 4, digest_cli 5,
+  export_html 1, identity 13, json 8, mcp 1,
+  play 17, redaction 12, robustness 15, rollup
+  22, scale 3, schema 6, screen 15, slice 24,
+  timestamps 1, validate 25, doc 0. The test
+  count stands corrected from the standing 254
+  over 20 targets by the intervening v1.1.0
+  landing settled at FT-482: its two new test
+  targets stand in the tree
+  (tests/convert_harnesses.rs at 4 and
+  tests/export_html.rs at 1), and every
+  standing target stands at its Round 77
+  figure, so the gate's growth is the wave's
+  own test surface and nothing else. Clippy
+  passes with warnings denied over all
+  targets, rustfmt check passes, and the
+  codepoint scan over the base tree's files
+  reports zero U+2014 and zero U+2013. The
+  base binary built at the round's own target
+  path carries md5
+  92fd51448d494f47ca91d9ee43281b12. The depth
+  law re-proves at its standing figures, in
+  the counted units FT-465 corrected: the
+  three arms agree at each of the
+  calibration's three depths, at 1 nested
+  array at
+  139e9b91dd25a5e76fafe7866df0659869617f72586febf40c700a9298461085,
+  at 10 nested arrays at
+  ea8256cc957972acb6166f967cdbe57a24c3abf9f83bfa4669803865444eac80,
+  and at 100 nested arrays at
+  6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038,
+  the last of the three being the calibration
+  digest (CALIB OK), the point being the three
+  arms' agreement at each depth, exactly as
+  FT-472's corrected account of FT-467
+  records; the digest seams at wrap 0 stand at
+  binary accepts 997 and refuses 998, standard
+  991 and 992, module 989 and 990, and at wrap
+  4 each stands shifted by exactly four (993
+  and 994, 987 and 988, 985 and 986); identity
+  output stands byte-identical across the arms
+  through depth 989, and at 997 the binary
+  prints a digest beginning
+  c8aea7c35b5ac54eed01b941 while both oracle
+  arms refuse; the binary's validate stands
+  uncapped through a nesting depth of 200,000
+  arrays with no failures, the oracle validate
+  seams at wrap 0 standing at standard accepts
+  9,994 and refuses 9,995 and module accepts
+  9,991 and refuses 9,992, and at wrap 4 at
+  standard 9,990 and 9,991 and module 9,987
+  and 9,988. The corpus guards stand exact:
+  the timestamp corpus at 371 nonempty lines
+  and the number sweep at 6,284 lines.
