@@ -26517,3 +26517,44 @@ held to the standard of the surface it feeds.
   stand at FT-482 to FT-487 on the pushed
   chain, one commit per family, CONTRACT.md
   alone in each. Round 79 opens at FT-488.
+
+- FT-488. Post-closure record: the closure
+  gate's second run stands executed whole on
+  the final tree at target-closure-final from
+  the same closure-tree source path, build,
+  test, clippy, and fmt each passing and the
+  codepoint scan clean over the closure tree,
+  CLOSURE GATE FAIL FLAG: 0, 259 tests passed
+  over exactly 22 result lines, its binary
+  carrying md5
+  6c5317f39c3a4e79269607a9788e8d01, equal to
+  the first run's binary at target-closure-v1,
+  the closing pair equal. FT-487's account
+  therefore stands closed as stated: both runs
+  at the contracted outcome, the contract at
+  1,117,267 bytes at the closure head, the
+  final extraction of the closure head's tree
+  through the application programming
+  interface at a fresh path byte-identical to
+  the gated assembly (267 blobs, no
+  mismatches, no extras, the extracted
+  contract at 1,117,267 bytes with SHA-256
+  cfe143418e485bee747a9e33e67fad584cc38e58a8efbd942ac08e979b59b688).
+  The closure course stands whole in FT-486
+  and in the lane's ledgers: the first
+  seating's first run failed whole on the
+  volume at no space left on device, the
+  completion seating's re-run failed once on
+  its build leg alone on a transient write
+  fault and then stood as the run of record at
+  FAIL FLAG 0, and the second run executed
+  under the lane's own lock on the standing
+  precedent form after the shared build slot
+  stood queued past its bound, at FAIL FLAG 0
+  on its first attempt. FT-487's closing
+  statement names FT-488 as the item at which
+  Round 79 opens; that number stands consumed
+  by this record, and the pointer stands
+  restated in this record: Round 79 opens at
+  FT-489. FT-487's original text stands
+  unrewritten.
