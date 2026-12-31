@@ -26353,3 +26353,140 @@ held to the standard of the surface it feeds.
   f418e6df, Round 64 fe863a2a, Round 63
   a98afff4, Round 62 0e9750ef, Round 61
   789337eb).
+
+- FT-486. The machinery and execution course
+  of the round stand as follows. Codespaces
+  execution stands refused from the record:
+  starts are refused account-wide on billing
+  (HTTP 402, out of monthly free usage or
+  budget exceeded), and the local course under
+  the shared build slot is the working route;
+  a second bar stands in any case, the final
+  Python tree
+  (eca7b60dac2114ff026f8856fd19de05867d7304)
+  being reachable only through the local
+  clone's object store, so no codespace could
+  carry the full gate. Disk relief at this
+  lane's start pruned the spent target
+  directories of the landed Round 77 lane (its
+  target, target-closure-v1,
+  target-closure-final, and pin-target build
+  artifacts; its logs and records stand
+  untouched). The round's machinery stands in
+  the ft78-scratch folder of the lane's
+  records: twenty-three files adapted from the
+  Round 77 machinery by exact pairs (the
+  application programming interface helper
+  verbatim among them), every adapted file
+  stale-checked and read back byte for byte,
+  and the adaptation driver written at this
+  lane's hand; the one charged change beyond
+  renumbering stands stated in that driver's
+  docstring in the open, the setup's
+  blob-count assertion moving from 153 to 267
+  because the intervening v1.1.0 landings grew
+  the base tree, and the battery2 cell label
+  S13-ft77-nonutf8-argv standing verbatim as
+  the fixed cell identifier it has been since
+  the Round 76 drivers. This round stands in
+  two seatings at this writing, stated whole:
+  the first seating banked the campaign whole,
+  pushed the chain's first three steps, and
+  assembled the closure tree, then died in a
+  daemon restart wave; the completion seating
+  adopted the banked state under its own
+  re-verification (the pushed chain re-walked
+  through the application programming
+  interface, every banked stage log read
+  whole) and carries the closure. The campaign
+  runner was launched bare (the runner flocks
+  the lane lock internally per heavy stage;
+  the Round 60 deadlock lesson) at
+  2026-12-31T09:23:36Z and banked eight stages
+  on their first attempts (setup, gate-base,
+  calib, digest, identity, validate, battery,
+  battery2); its differential stage's first
+  attempt then completed at exit 0 with the
+  true figure of 34 diverged against the
+  campaign marker's standing 30, the
+  correction charged at FT-484, and this lane
+  stopped the runner by its exact process
+  identifier during the stage's second attempt
+  and corrected the marker to the evidence
+  with the course disclosed in the lane's
+  attempts ledger; the relaunch at
+  2026-12-31T09:41:35Z banked the differential
+  whole under the corrected marker and then
+  volume, golden, and the pin suite on their
+  first attempts, ALL STAGES BANKED standing
+  at 2026-12-31T09:47:04Z. The mutation bite
+  was taken at this lane's hand after the
+  campaign under a caller-held flock on the
+  lane lock. The chain's first three steps
+  stand pushed in order, one commit per
+  family, CONTRACT.md alone in each, the
+  signed-off-by trailer standing exactly once
+  in each commit message, every push made with
+  the parent head asserted before it and the
+  pushed tree read back and diffed against the
+  local expectation: step 1 (FT-482, the
+  settlement) as commit
+  7bffb553a0fa3aeeccb5705f795245ce89a06f88 on
+  tree
+  670fd69317a780c65ffdf32bd5752b85f4c41376,
+  the contract 1,086,526 to 1,103,250 bytes;
+  step 2 (FT-483, the base gate and depth law)
+  as commit
+  daf03ce7c05a1f611fa867cbca7b8f127c173703 on
+  tree
+  5acba5335b22271f65fd061fd434981c4a7e645a,
+  the contract 1,103,250 to 1,106,130 bytes;
+  and step 3 (FT-484 to FT-485, the harnesses
+  and volume) as commit
+  150448c64af9626ad40da71c25b111c7facfffe1 on
+  tree
+  2f9b45106ae5dc23d0f5a69382912e0c835eeadf,
+  the contract 1,106,130 to 1,110,398 bytes,
+  every read-back taken through the Git Blobs
+  route, the contract standing past the
+  Contents API's 1 MiB content boundary. The
+  closure gate's first run was launched by the
+  first seating on the first assembly of the
+  closure tree at target-closure-v1 and failed
+  whole on the volume: every failing leg
+  stands at no space left on device (os error
+  28), build, test, and clippy each at exit
+  101 on refused writes, fmt and the codepoint
+  scan clean, CLOSURE GATE FAIL FLAG: 1, no
+  test failing anywhere in the log and the
+  closure binary never produced, the failure
+  the box's full disk and not the round. The
+  completion seating pruned the spent target
+  directories of the landed rounds' scratches
+  (the flighttape Round 55 to Round 77 review
+  scratches and the secondtake Round 76 and 77
+  scratches among them; their logs and records
+  stand untouched), cleared the two download
+  caches, and removed the failed run's partial
+  target directory, free space standing at
+  3.1G against 823M at its start, and re-ran
+  the first run whole on the first assembly at
+  target-closure-v1: the re-run's first
+  attempt failed on the build leg alone, a
+  transient write fault refusing one rmeta
+  write (os error 2) while its test, clippy,
+  fmt, and scan legs all passed, and its
+  second attempt, executed under the lane's
+  own lock after the shared build slot stood
+  queued past its bound behind a sibling
+  lane's realistic battery, stands as the run
+  of record: build, test, clippy, and fmt all
+  passing and the codepoint scan clean over
+  the closure tree, CLOSURE GATE FAIL FLAG: 0,
+  259 tests passed over 22 result lines, the
+  run's binary carrying md5
+  6c5317f39c3a4e79269607a9788e8d01, the
+  contract then standing at 1,110,398 bytes on
+  the pushed chain; the gate's second run, on
+  the final tree at target-closure-final,
+  stands charged to FT-487.
