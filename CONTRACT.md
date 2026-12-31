@@ -27065,3 +27065,61 @@ held to the standard of the surface it feeds.
   66's a656c11c, Round 65's f418e6df, Round
   64's fe863a2a, Round 63's a98afff4, Round
   62's 0e9750ef, and Round 61's 789337eb.
+
+- FT-494. Machinery and execution course. The
+  machinery stands at twenty-three files (the
+  campaign runner, the setup, the base gate
+  script, the two closure gate scripts, the
+  scan, the text scan, the pin and oracle
+  verification, the corpus guards, the
+  assembler, the chain pusher, the pin suite,
+  the golden, the bite, the PR opener, the
+  body patcher, the final extractor, and the
+  six drivers) adapted from the Round 78
+  lane's standing set by exact string pairs
+  only, every adapted file verified free of
+  stale markers and read back byte for byte
+  before the next was touched, the API helper
+  carried over verbatim; no charged change
+  stands beyond renumbering this round, the
+  setup's blob-count assertion standing at 267
+  because the base tree stands at the same
+  count, and the battery2 cell label
+  S13-ft77-nonutf8-argv standing verbatim as
+  the fixed cell identifier it has been since
+  the Round 76 drivers. The execution course
+  stands as follows. The settlement of PR 139
+  was verified firsthand through the live
+  application programming interface before any
+  item was drafted, the coordination read
+  taken from the fleet-records clone pulled
+  fresh, and the first chain step (the
+  settlement, FT-490) was pushed before the
+  campaign launched. The campaign then ran in
+  one launch, launched bare, its heavy stages
+  taking this lane's own lock internally on
+  the standing precedent form: all twelve
+  stages (setup, gate-base, calib, digest,
+  identity, validate, battery, battery2,
+  differential, volume, golden, pingsuite)
+  banked on their first attempts, no stage
+  retried, each stage's write-window probe
+  opening on its first probe. The corpus
+  guards and the oracle comparison were taken
+  at this lane's own hand outside the
+  campaign, and the mutation bite at this
+  lane's hand after the pin suite banked,
+  under a caller-held flock on the lane lock.
+  Disk relief at the lane's start, disclosed:
+  the spent target directory of the Round 78
+  lane's scratch (405 megabytes) was pruned
+  before the campaign launched, its logs and
+  records untouched, the volume standing at
+  6.4 gigabytes free and 99 percent full at
+  the lane's start and through the campaign.
+  The chain's second and third steps were
+  pushed as their items were drafted and
+  scanned clean, each item scanned with the
+  planted control counted first (two em dashes
+  and one en dash) before its own zero counts
+  were taken.
