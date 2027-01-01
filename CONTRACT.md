@@ -28302,3 +28302,24 @@ held to the standard of the surface it feeds.
   changes between the two assemblies. The
   contract at closure stands at 1,192,797
   bytes. Round 82 opens at FT-511.
+
+- FT-511. Round 81 closes. The closure gate
+  ran twice from the same closure-tree source
+  path, run one on the first assembly under
+  target-closure-v1 and run two on the final
+  tree under target-closure-final, each run
+  printing FAIL FLAG 0 and the closing pair
+  standing equal, the two runs' flighttape
+  binary md5s standing identical to each other
+  at 12d5d4a717170d4e087c5f6d87cfbd79, binary
+  md5s standing as build-path scoped
+  throughout this contract, the contracted
+  property being the pair's equality. The
+  pushed closure tree stands extracted fresh
+  through the application programming
+  interface and verified byte-identical to the
+  gated assembly over its 267 files. The
+  contract at closure stands at 1,192,797
+  bytes with SHA-256
+  fe7a9e83958d45f32781c14eaea837ccc3b7351a980afa2c68b83cdaaaa55dfc.
+  Round 82 opens at FT-512.
