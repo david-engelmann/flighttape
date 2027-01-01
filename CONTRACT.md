@@ -28570,3 +28570,65 @@ held to the standard of the surface it feeds.
   notice beyond the owner's own claim names
   Round 82's surface, and no notice flags this
   lane's assembled gate inputs.
+
+- FT-513. Base gate and depth law, re-verified
+  whole on the current main
+  (c91d5cbb0db41672ddfd7efd4ce5264e933dc276,
+  tree
+  b16f3b7bbb5c0545ce56d749188c004a13908eca),
+  assembled fresh through the application
+  programming interface at this lane's own
+  worktree with every one of its 267 blobs
+  verified by git blob identity and the
+  worktree's write-tree asserted equal to the
+  base tree before any gate ran. The base gate
+  stands clean: build exit 0, test exit 0 at
+  259 tests passed and 0 failed over the 22
+  targets in target order (library 7, binary
+  unit 0, cli 27, compare 19, convert 34,
+  convert harnesses 4, digest cli 5, export
+  html 1, identity 13, json 8, mcp 1, play 17,
+  redaction 12, robustness 15, rollup 22,
+  scale 3, schema 6, screen 15, slice 24,
+  timestamps 1, validate 25, doc 0), clippy
+  with warnings denied exit 0, rustfmt check
+  exit 0, and the tree codepoint scan clean.
+  The count stands at the 259 over 22 that the
+  v1.1.0 landing set, restated in the Round 78
+  settlement at FT-490: the two test targets
+  that landing added stand in the tree, and no
+  round of this programme has added a test
+  since; the base binary's md5 stands at
+  0e2bbc006a7d088d49708483a0497f50 at this
+  lane's target path, binary md5s standing as
+  build-path scoped throughout this contract,
+  the contracted property being equality
+  across a round's closing pair and never
+  identity with an earlier round's figure. The
+  depth law stands whole: the three arms agree
+  at one nested array
+  (139e9b91dd25a5e76fafe7866df0659869617f72586febf40c700a9298461085),
+  at ten
+  (ea8256cc957972acb6166f967cdbe57a24c3abf9f83bfa4669803865444eac80),
+  and at one hundred
+  (6acd59fa347c189687a0d618dc2ea127355b95433c728d7bb8664d1fa34a8038,
+  the calibration digest, CALIB OK). The
+  digest seams stand at wrap zero, binary
+  accepts 997 and refuses 998, standard arm
+  991 and 992, module arm 989 and 990, and at
+  wrap four each shifted by exactly four
+  (binary 993 and 994, standard 987 and 988,
+  module 985 and 986). Identity stands
+  byte-identical across the three arms through
+  depth 989, and at 997 the binary prints a
+  digest beginning c8aea7c35b5ac54eed01b941
+  while both oracle arms refuse. Binary
+  validate stands uncapped through 200,000
+  nested arrays with no failures; the oracle
+  validate seams stand at wrap zero, standard
+  arm 9,994 and 9,995, module arm 9,991 and
+  9,992, and at wrap four, standard 9,990 and
+  9,991, module 9,987 and 9,988. The corpus
+  guards stand exact: the timestamp corpus at
+  371 nonempty lines and the number sweep at
+  6,284 lines.
