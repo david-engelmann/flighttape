@@ -28913,3 +28913,289 @@ held to the standard of the surface it feeds.
   FT-517 stands as gated, on the closure head
   it names; the repair-record census stands at
   twenty with this record.
+
+- FT-520. Settlement of Round 82. PR 147 is
+  read whole at this lane's hand: its body at
+  12,754 characters with the bot appendix
+  preserved byte for byte at offset 12,180
+  spanning 574, the pair summing exactly; the
+  body's own appendix sentence stands at the
+  same figures (offset 12180 spanning 574
+  characters), and the appendix carries three
+  colons (the bot's own marker characters), no
+  semicolon, and no dash of either kind, named
+  in the body. The pull request was opened by
+  the Round 82 build lane at
+  2027-01-01T11:25:26Z on its holding body;
+  the full body was posted in one patch on the
+  pre-repair final head and read back
+  byte-identical at 10,915 characters, and
+  after the repair commit the body was
+  re-finished in one patch on the repaired
+  head and read back byte-identical at 12,754
+  characters. Its census stands in merged form
+  at four issue comments, one review, and no
+  review comments. The Trunk note (comment
+  8279928402) was created 2027-01-01T11:25:30Z
+  and stood at 403 characters in its open
+  form; it reached its final merged form at
+  228 characters, its last edit
+  2027-01-01T20:42:20Z, its text recording the
+  submission at 2027-01-01 20:24:57 UTC and
+  the merge at 2027-01-01 20:42:20 UTC. The
+  review shell (comment 8279930587) reaches
+  its TRUE FINAL FORM at this read: 7,282
+  characters, created 2027-01-01T11:25:37Z and
+  last edited 2027-01-01T14:27:04Z, unmoved
+  since through the merge and through this
+  read; it stood at 10,502 characters on the
+  pre-repair head at the build lane's final
+  read, last edited 2027-01-01T11:27:16Z in
+  that form, and after the repair push it
+  re-rendered to 7,318 characters at the
+  repair lane's read and then to its final
+  form at 7,282, the course characterized at
+  this hand by this lane's own diffs against
+  the 10,502 form: the recent-review-status
+  block stands gone, the Merge Risk badge
+  stands in its plain form with coverage at
+  the repaired head
+  0b6eb6c3e26d0b636becc32593eb124b12f2fa6b in
+  both the source and covered positions at
+  kind reviewed, its one sentence holding that
+  this documentation-only update to
+  CONTRACT.md changes no runtime behavior and
+  no merge-blocking problem was found, the
+  walkthrough stands re-rendered in three rows
+  (Settlement and verification; Campaign and
+  closure; and Post-closure corrections, the
+  third row stating the deviation-count and
+  pointer correction truly), the change
+  assessment stands at effort 2 (Simple),
+  about 10 minutes, Change: Other, priority
+  p3, pinned to the repaired head 0b6eb6c3, a
+  Possibly related PRs block stands naming PR
+  145 accurately as the Round 81 settlement
+  this round continues, the pre-merge checks
+  stand at three passed and one failed in the
+  final form, and no review-info block stands
+  in the shell's final form, the incremental
+  review's Run ID standing in the formal
+  review instead. The one failed check is the
+  Title check in its failed rendering: its
+  explanation holds that the changeset only
+  adds a Round 81 settlement and verification
+  record to CONTRACT.md, including a repair
+  record, and its resolution recommends a
+  retitle on that account; that
+  characterization stands graded a misread of
+  the incremental range at both of the round's
+  delta axes, the increment
+  628f45f52919c8c5ff21799406da898bb707ef7d to
+  0b6eb6c3e26d0b636becc32593eb124b12f2fa6b
+  adding FT-519 alone, a repair record on
+  Round 82's own items, and the Round 81
+  phrasing tracing to the bot's own summary
+  text rather than the increment. The Title
+  check's standing disposition applies, in one
+  line: the title stands in the standing
+  mirror form read live from PR 147 and names
+  its round and its span correctly, so no
+  action stands owed on it. The remaining
+  checks stand passed in the final form:
+  Linked Issues check (passed; its details
+  from the previous assessment unavailable),
+  Out of Scope Changes check (passed; its
+  details likewise unavailable), and
+  Description Check (passed, skipped,
+  CodeRabbit's high-level summary is enabled).
+  Its Finishing Touches stand at the one
+  unticked Autofix checkbox. The one formal
+  review (review 6583922308) stands COMMENTED
+  at 4,551 characters, submitted
+  2027-01-01T14:24:44Z on the repaired head
+  0b6eb6c3e26d0b636becc32593eb124b12f2fa6b:
+  the bot's incremental review of the range
+  between the pre-repair head and the repaired
+  head, carrying no inline comments and no
+  comment on the repair's substance, its one
+  failed check the Title check alone in the
+  same failed rendering, dispositioned with no
+  action in the standing form; its review info
+  stands in the review itself: Run ID
+  34e3ac33-c648-4b21-b17f-b7f04322fbba, the
+  run recorded under review profile CHILL and
+  plan Advanced, reviewing between
+  628f45f52919c8c5ff21799406da898bb707ef7d and
+  0b6eb6c3e26d0b636becc32593eb124b12f2fa6b
+  with files selected for processing one
+  (CONTRACT.md) and the included allowance
+  used with none remaining after it. No review
+  comments stand on the pull request. The
+  owner's gate record (comment 8290159249)
+  stands at 942 characters, created
+  2027-01-01T20:24:53Z and never edited: the
+  gate fully CLEAN on the repaired head
+  0b6eb6c3e26d0b636becc32593eb124b12f2fa6b
+  (tree
+  79c38062689f56a353102749c864ba93d05a914d);
+  spec fidelity PASS clean on the pre-repair
+  head (11,143 chars); standards APPROVE with
+  one Minor F-1 (7,941 chars); red team
+  APPROVE clean (12,823 chars); F-1 upheld in
+  substance and discharged by repair record
+  FT-519, FT-516 unrewritten, repair census
+  twenty, pointer restated at FT-520; both
+  delta axes grading the discharge clean, spec
+  delta PASS (7,763 chars) and standards delta
+  APPROVE (6,301 chars); hosted CI on the
+  repaired head at the gate read at 16 runs,
+  15 success and 1 skipped, none failed, no
+  completed test-bearing job failed on any
+  test; and the merge enqueueing through the
+  Trunk queue. The enqueue (comment
+  8290159498) stands at 12 characters, "/trunk
+  merge", created 2027-01-01T20:24:54Z, the
+  last created of the census, and never
+  edited. The queue pull request (PR 148,
+  branch
+  trunk-merge/pr-147/d4c119af-5ab8-4667-9871-939ac0d7fa76,
+  base main at
+  c91d5cbb0db41672ddfd7efd4ce5264e933dc276,
+  head
+  5b245464e497dfa0cc2abd4dd3d168815d9941ce,
+  eight commits, +590 lines and -0 lines on
+  the one file) stands closed and unmerged. PR
+  147 merged 2027-01-01T20:42:19Z as
+  c5f104fb8b6d7721f04c002b59ec54f766385100
+  with the single parent
+  c91d5cbb0db41672ddfd7efd4ce5264e933dc276;
+  its merge tree
+  79c38062689f56a353102749c864ba93d05a914d
+  stands identical to the reviewed repaired
+  head's tree, and carries the CONTRACT blob
+  2bc5c477911ab2ebabf2873130ec91db3d8d3058 at
+  1,218,627 bytes, byte-identical to the
+  repaired head's tree's CONTRACT blob,
+  verified at this hand by this lane's own
+  fetch of both trees. Hosted CI on the head
+  stands at seventeen check runs at this read,
+  sixteen at success and one skipped, and five
+  workflow runs all at success (docs, ci, and
+  clean-install on the pull_request event,
+  bench on the push event, and the CodeQL
+  dynamic run on the pull_request event), one
+  check run appended after the owner's gate
+  read of sixteen, and the standing appending
+  note applies to this figure: further runs
+  may append on later pushes naming the head,
+  and the count stands as read here. Hosted CI
+  on the merge commit stands at fourteen check
+  runs at this read, all at success, and five
+  workflow runs (bench, docs, clean-install,
+  and ci on the push event and the CodeQL Push
+  on main dynamic run) all at success, and the
+  standing appending note applies to this
+  figure likewise. Round 82's gate stands
+  graded fully CLEAN on the repaired head at
+  this settlement from the reports in the
+  ft82-reviews folder of the lane's records:
+  spec fidelity PASS (11,143 chars) clean on
+  the pre-repair head, standards APPROVE with
+  one Minor F-1 (7,941 chars), red team
+  APPROVE (12,823 chars) clean executed whole,
+  spec delta PASS (7,763 chars) clean, and
+  standards delta APPROVE (6,301 chars) clean,
+  the one finding of the gate standing
+  sustained in substance and discharged in the
+  round, as the next sentences record. The F-1
+  course stands stated plainly: the standards
+  axis graded FT-516's deviation account a
+  Minor at its own tracing, FT-516 having
+  recorded the disclosed deviations as
+  standing at two, naming the chain pusher's
+  stops at its second step on its first run
+  and at its fourth step on its second,
+  against the round's own record of four stops
+  of the identical kind and cause (steps 2, 4,
+  6, and 7 on runs 1 to 4, each for the next
+  item not yet drafted), stated alike in the
+  lane's attempts ledger and the pull request
+  body's attempt-history section; the repair
+  lane appended FT-519 correcting the total on
+  the record, FT-516 and FT-518 unrewritten,
+  the repair census standing at twenty with
+  that record, and FT-519 restating the
+  pointer its number consumed: Round 83 opens
+  at FT-520. The seed course stands stated
+  plainly: Round 82's volume run took the seed
+  20281224, and this round's volume run takes
+  the seed 20290107, fourteen days after
+  20281224 in the calendrical sequence,
+  confirmed against the contract's own
+  sequence at this hand (the landed contract's
+  seed statements stepping fourteen calendar
+  days at every step, 20281210 named by FT-504
+  and 20281224 taken in FT-512 and FT-515) and
+  named for this round by the owner's round
+  brief and standing in the owner's Round 83
+  claim; the fresh seed 20290107 occurs no
+  times in the landed contract, and the Round
+  82 seed 20281224 occurs three times (two
+  inside FT-512 and one inside FT-515). No
+  landing followed the merge on main: current
+  main stands at the Round 82 merge itself,
+  c5f104fb8b6d7721f04c002b59ec54f766385100 on
+  tree
+  79c38062689f56a353102749c864ba93d05a914d
+  with 267 blobs, and it is this round's base
+  of record. FT-83 stands re-read in its
+  present shape on the current tree, each home
+  read at this hand: the repository
+  description carries the line "Canonical JSON
+  flight tapes for finished AI agent runs:
+  convert, validate, play back, digest,
+  compare, slice, screen, and serve via MCP.",
+  the storefront README's lede (its line 15)
+  carries the same line, and Cargo.toml's
+  description field carries the same line, the
+  three homes byte-identical at the one
+  136-character line, its ground closed in
+  fact on the current tree: the three
+  description homes have stood byte-identical
+  at the one line, the homepage stands set to
+  the Pages URL in both its homes, and the
+  README the item named carries no rounds
+  count, the count now standing in this
+  contract alone at this settlement; FT-83
+  stands carried open by name for its formal
+  disposition, which is David's alone. The
+  repair-record census stands at twenty,
+  re-verified at this hand on the landed
+  contract: FT-146, FT-195, FT-202, FT-203,
+  FT-240, FT-247, FT-290, FT-297, FT-328,
+  FT-365, FT-396, FT-433, FT-434, FT-465,
+  FT-472, FT-473, FT-481, FT-489, FT-504, and
+  FT-519 are the whole of the items headed
+  "Repair record" in the contract, FT-519
+  appended after Round 82's closure on the
+  same pull request and standing outside the
+  span FT-512 to FT-517, the contract's items
+  running FT-1 to FT-519. The coordination
+  read stands as follows: the fleet-records
+  tree stands read at its main
+  b7dcaa85b23c5e8c934eed53257c33e0e85850cd
+  through the git trees route at this seating
+  (the notices directory exceeding one
+  thousand files), with 5,669 notice files of
+  which 96 name flighttape; the owner's Round
+  82 landing notice (20260101T214100Z) and the
+  owner's Round 83 CLAIM (20260101T214200Z)
+  stand read whole, the claim naming this
+  round's surface (Round 83 contract items
+  FT-520 onward on base
+  c5f104fb8b6d7721f04c002b59ec54f766385100)
+  and its volume seed step; no notice beyond
+  the owner's own claim names Round 83's
+  surface, and no notice flags this lane's
+  assembled gate inputs.
