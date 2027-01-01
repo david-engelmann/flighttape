@@ -28813,3 +28813,40 @@ held to the standard of the surface it feeds.
   drafted, the standing course, the script
   skipping pushed steps on re-run. No other
   deviation stands.
+
+- FT-517. The round closes on the closure gate
+  in two runs from the same source path. The
+  closure tree stands assembled at this lane's
+  closure-tree directory from the pushed
+  head's contract and the base tree's
+  remaining files, its difference from the
+  base worktree standing at CONTRACT.md alone.
+  Run one runs on the first assembly under the
+  lane's target-closure-v1 build directory and
+  run two on the final tree under
+  target-closure-final, both runs building
+  from that same closure-tree source path, and
+  the two runs' contract test totals stand
+  equal. Each run carries the full gate: build
+  exit 0, test exit 0 at 259 tests passed and
+  0 failed over the 22 targets, clippy with
+  warnings denied exit 0, rustfmt check exit
+  0, the tree codepoint scan clean, and the
+  digest and command batteries at 40 cells and
+  14 cells with 0 failures on the closure
+  build, cell S13 at exit 2 under the amended
+  FT-77 expectation. Each run prints FAIL FLAG
+  0, and the closing pair stands equal, the
+  two runs' flighttape binary md5s standing
+  identical to each other, binary md5s
+  standing as build-path scoped throughout
+  this contract, the contracted property being
+  the pair's equality. The closure item
+  carries the pre-round contract size as a
+  placeholder until the fixed point solves,
+  the stated figure and the measured figure
+  standing equal at the fixed point, and this
+  item's own text is the only text that
+  changes between the two assemblies. The
+  contract at closure stands at 1,215,981
+  bytes. Round 83 opens at FT-518.
