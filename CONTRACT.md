@@ -27711,3 +27711,46 @@ held to the standard of the surface it feeds.
   bytes with SHA-256
   6eb6003b3c8b08c276c72edc199b3b0b9bf2ace81e439f13a3ebdde13296b034.
   Round 81 opens at FT-504.
+
+- FT-504. Repair record: FT-497 and FT-500
+  each record the fresh volume seed 20281140
+  as the next fourteen-day step after
+  20281126. The contract's seed sequence
+  stands calendrical at every month boundary
+  in its own history (20280123 to 20280206,
+  20280220 to 20280305, 20280723 to 20280806,
+  and 20281029 to 20281112), and fourteen days
+  after 26 November 2028 stands at 10 December
+  2028, the date-form seed 20281210; 20281140
+  is the integer step, not a date in the
+  sequence, and the step statements in FT-497
+  and FT-500 therefore stand corrected in this
+  record: the volume battery ran at the seed
+  20281140 as executed, its long-haul digest
+  e5660a9e79893305b4ad88692764147aca68b3e253e2add76e275562e8c78f8d
+  standing as recorded at FT-500, and the seed
+  stands marked as a deviation from the
+  fourteen-day sequence. The sequence resumes
+  from the last date-form seed: Round 81's
+  volume run takes the seed 20281210, fourteen
+  days after 20281126, and the deviation does
+  not propagate. The bot's Step 0 finding on
+  this pull request (review comment
+  5114451904) names the deviation at the
+  items' own lines, and the finding stands
+  sustained in substance at this lane's hand
+  against the contract's own seed history.
+  FT-497's and FT-500's original texts stand
+  unrewritten. FT-503's closing statement
+  names FT-504 as the item at which Round 81
+  opens; that number stands consumed by this
+  record, and the pointer stands restated in
+  this record: Round 81 opens at FT-505.
+  FT-503's original text stands unrewritten.
+  This record stands appended after the
+  post-closure record on the same pull
+  request, outside the closed span FT-497 to
+  FT-502; the closure record at FT-502 stands
+  as gated, on the closure head it names; the
+  repair-record census stands at nineteen with
+  this record.
