@@ -27480,3 +27480,98 @@ held to the standard of the surface it feeds.
   guards stand exact: the timestamp corpus at
   371 nonempty lines and the number sweep at
   6,284 lines.
+
+- FT-499. Verification family, re-verified
+  whole on the base build. The digest battery
+  stands at 40 cells and 0 failures, and the
+  command battery at 14 cells and 0 failures,
+  cell S13-ft77-nonutf8-argv passing at exit 2
+  with usage text and no digest under the
+  amended FT-77 expectation, FT-77's original
+  text unrewritten and its disposition
+  standing at FT-399. The differential stands
+  at 117 cases with 34 diverged and 0 file
+  divergences: 17 of the 34 diverge on stdout
+  and 18 on stderr, case 64 counted in both,
+  and over the remaining 33 the split stands
+  at 16 on stdout and 17 on stderr, each of
+  the 33 on exactly one stream; case 64 stands
+  as the contracted exception, the slice case
+  at depth 600, the binary exiting 1 against
+  the oracle's 0 with both streams differing,
+  and it stands alone in diverging on exit
+  code, the remaining 33 diverging on exactly
+  one stream at equal exit codes. The four
+  divergences that stand above Round 77's
+  thirty are cases 14, 108, 109, and 110, each
+  on stderr alone, each an argument-error case
+  whose error line both arms print identically
+  at exit 2 while the usage line differs, the
+  binary's convert and convert-dir usage
+  carrying the v1.1.0 options --harness and
+  --classify-tools. The oracle comparison
+  stands at 0 mismatches over the eleven
+  src/flighttape files of the oracle tree
+  eca7b60dac2114ff026f8856fd19de05867d7304, a
+  tree reachable only through the local
+  clone's object store and never through the
+  network. The pin suite stands at 241 passed
+  and 0 failed over exactly 19 result lines at
+  the fleet pin
+  74a83298aeb31c82e62b9fb0c613f5bc8600799e
+  (tree
+  afd4d7d13520411e003762548fc79082a1b9cf6e, 50
+  blobs), the summary counting 18 and the
+  Doc-tests line the nineteenth, the pin
+  tree's own library unittests standing at 3
+  as recorded at FT-290. The golden stands by
+  digest alone: the fixture at 1,661 bytes
+  converts to the tape at 1,663 bytes,
+  byte-identical across the three arms, with
+  the golden digest
+  cc9c4e01fca418dcc33114caf75fae1f6bf0d401f297b5d61f6776903fa955a3
+  on all three arms. The mutation bite stands
+  taken at this lane's hand after the pin
+  suite banked, under the lane lock: byte
+  17800 of the pin tree's tests/convert.rs
+  flipped from c to d and verified landed by
+  read-back, the pin tree's convert suite then
+  reporting 33 passed and 1 failed at exit
+  101, the byte then restored and the file's
+  blob identity verified back at
+  3d15c928fffc57ad74fadfa83a301ffea53d2467. No
+  behavioral divergence stands anywhere in
+  this round's verification outside the
+  contracted case 64 exception and the 34
+  accounted differential divergences, each of
+  which stands explained in the contract's
+  standing account.
+
+- FT-500. Volume, re-verified whole at the
+  fresh seed. The corpus stands at the
+  standing shape at every seed: 21,035 lines,
+  7,736,621 bytes, 27 sessions, deepest
+  nesting 122, widest object 500. The battery
+  stands at 19 cells and 0 failures at the
+  fresh seed 20281140, the next fourteen-day
+  step after 20281126, the seed occurring zero
+  times in the landed contract as recorded at
+  FT-497. The long-haul tape stands at 7,500
+  events with run totals of 750,000 tokens in,
+  135,000 out, 0 cache creation, 748,500 cache
+  read, 1,500 tool calls, and 4,500 messages,
+  and its digest at this round's seed stands
+  reproduced in full:
+  e5660a9e79893305b4ad88692764147aca68b3e253e2add76e275562e8c78f8d.
+  The long-haul digests of the earlier rounds
+  stand in their recorded short forms: Round
+  79's b8c61177, Round 78's 66ef0aae, Round
+  77's 22841b39, Round 76's e5eabda5, Round
+  75's 791ed9f1, Round 74's dd07b890, Round
+  73's 2a7c044a, Round 72's bdb5ab89, Round
+  71's ebe70703, Round 70's 3ee0d435, Round
+  69's a016ade3, Round 68's 66d2d1b7, Round
+  67's 529e0870, Round 66's a656c11c, Round
+  65's f418e6df, Round 64's fe863a2a, Round
+  63's a98afff4, Round 62's 0e9750ef, and
+  Round 61's 789337eb.
