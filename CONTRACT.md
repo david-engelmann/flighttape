@@ -28871,3 +28871,45 @@ held to the standard of the surface it feeds.
   bytes with SHA-256
   f3b16538f849074c5c5d57389531090a1c993cc191139bbd1e06d7eff7e2f827.
   Round 83 opens at FT-519.
+
+- FT-519. Repair record: FT-516 records the
+  disclosed deviations from the planned course
+  as standing at two, naming the chain
+  pusher's stops at its second step on its
+  first run and at its fourth step on its
+  second, and closes that no other deviation
+  stands. The round's own record stands
+  against that total: the lane's attempts
+  ledger records four stops of the identical
+  kind and cause, the chain pusher stopped at
+  its second step on its first run, at its
+  fourth step on its second, at its sixth step
+  on its third, and at its seventh step on its
+  fourth, each time for the next item not yet
+  drafted, the script skipping pushed steps on
+  re-run, and the pull request body's
+  attempt-history section states the same four
+  stops in the same terms. The two stops
+  FT-516 names are true stops; the disclosed
+  deviations from the planned course stand at
+  four, and FT-516's total of two and its
+  closing sentence stand corrected in this
+  record. The standards axis of this round's
+  gate graded FT-516's deviation account a
+  Minor finding at its own tracing of the
+  ledger and the body, and the finding stands
+  sustained in substance at this lane's hand
+  against the round's own record. FT-516's
+  original text stands unrewritten. FT-518's
+  closing statement names FT-519 as the item
+  at which Round 83 opens; that number stands
+  consumed by this record, and the pointer
+  stands restated in this record: Round 83
+  opens at FT-520. FT-518's original text
+  stands unrewritten. This record stands
+  appended after the post-closure record on
+  the same pull request, outside the closed
+  span FT-512 to FT-517; the closure record at
+  FT-517 stands as gated, on the closure head
+  it names; the repair-record census stands at
+  twenty with this record.
