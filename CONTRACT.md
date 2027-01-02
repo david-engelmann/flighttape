@@ -30537,3 +30537,121 @@ held to the standard of the surface it feeds.
   Round 65's f418e6df, Round 64's fe863a2a,
   Round 63's a98afff4, Round 62's 0e9750ef,
   and Round 61's 789337eb.
+
+- FT-538. Machinery and execution course of
+  this round, disclosed whole. The round's
+  machinery stands adapted from the Round 84
+  lane's set by exact string pairs, every file
+  carrying a stale-marker check and read back
+  after writing: twenty-five adapted files
+  (the campaign runner, the setup, the base
+  gate script, the two closure gate scripts,
+  the scan, the text scan, the pin and oracle
+  verification, the corpus guards, the
+  assembler, the chain pusher, the pin suite,
+  the golden, the bite, the PR opener, the
+  body patcher, the final extractor, the
+  settle reader, the PR reader, and the six
+  drivers, the digest battery, the command
+  battery, the depth probe, the differential
+  driver, its shell runner, and the volume
+  battery), the application programming
+  interface helper copied verbatim, the adapt
+  script itself written fresh for this round,
+  and the coordination reader written fresh
+  for this round, twenty-eight machinery files
+  in all. The item renumber pairs stand
+  applied in descending source order, this
+  round's targets (FT-534 to FT-541)
+  overlapping its sources (FT-527 to FT-534)
+  at FT-534 alone, so each target stands above
+  every source not yet applied when its pair
+  runs and no target could be rewritten by a
+  later source, in contrast to the Round 83
+  course at FT-524, whose targets stood wholly
+  above its sources and whose pairs applied in
+  ascending order. Every input this round
+  executed was assembled fresh through the
+  application programming interface at this
+  lane's own target paths and verified
+  blob-for-blob and mode-for-mode before
+  reliance: the setup verified all 267 blobs
+  of the base tree by git blob identity with
+  the worktree's write-tree asserted equal to
+  the base tree, the pin tree at 50 blobs, the
+  oracle tree at 50 blobs, and the golden
+  fixture at its recorded size. The campaign
+  ran as one runner of twelve stages, each
+  stage probing for a sustained write window
+  before it ran and each heavy stage running
+  under the lane lock the runner holds itself:
+  the setup, the base gate, the calibration,
+  the digest seams, the identity walk, the
+  validate walk, the digest battery, the
+  command battery, the differential, the
+  volume battery, the golden, and the pin
+  suite. Eleven of the twelve stages banked on
+  their first attempts, each such stage's
+  write-window probe opening on its first
+  probe; the pin suite banked on its second
+  attempt, its first attempt not banking while
+  this box's volume stood full under other
+  lanes' builds, this lane pruning its own
+  spent target and work directories and
+  clearing its download caches in that wave,
+  every figure those directories produced
+  standing banked in this lane's records
+  before the pruning, the whole course
+  standing disclosed in the lane's attempts
+  ledger. The mutation bite ran under a
+  caller-held lock on the same lane lock file
+  after the pin suite banked. The base tree
+  codepoint scan, the corpus guards, and the
+  oracle comparison ran at this lane's own
+  hand outside the campaign, the scan over the
+  267 blobs of the base tree with the planted
+  control counted first at two of the first
+  dash and one of the second, and the tree
+  standing at zero of each. The coordination
+  read ran through the git trees route at this
+  lane's hand, no local fleet-records clone
+  standing on this box at this seating, the
+  route standing as the sanctioned alternative
+  to the directory listing the notices tree's
+  size bars. Codespaces starts stand refused
+  account-wide on billing (HTTP 402),
+  established before this round and not
+  re-attempted; the local course ran under the
+  lane lock throughout, disclosed here as the
+  standing precedent form requires. This box's
+  write fault stands in an active wave at this
+  round's seating, and the campaign's window
+  probing is the course that carried the gates
+  through it. The settlement's live reads ran
+  once each and clean, the settlement reader,
+  the PR reader, and the coordination reader,
+  and the shell's forms were diffed at this
+  lane's own hand, the build lane's
+  in-progress save at 3,780 characters and its
+  final save at 8,493, the live final form
+  standing byte-identical to that save, as
+  this settlement records it. The disclosed
+  deviations from the planned course stand as
+  follows at this item's drafting: the chain
+  pusher stopped at its second step on its
+  first run, at its third step on its second,
+  and at its fourth step on its third, each
+  time for the next item not yet drafted, the
+  standing course, the script skipping pushed
+  steps on re-run; and the pin suite's first
+  attempt not banking in the volume-full wave,
+  as stated above; the pusher's stops on its
+  later runs, each of the same kind and cause,
+  stand recorded in the lane's attempts ledger
+  and in the pull request body's
+  attempt-history section, which together with
+  this item state the round's whole deviation
+  account, no total standing in this item that
+  the round's own later record can contradict.
+  No other deviation stands at this item's
+  drafting.
